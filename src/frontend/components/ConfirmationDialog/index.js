@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton';
 import React, { useEffect, useId, useRef } from 'react';
 
 function ConfirmationDialog({ title, message, confirmLabel, danger, onClose }) {
@@ -18,10 +19,10 @@ function ConfirmationDialog({ title, message, confirmLabel, danger, onClose }) {
             <h2 id={titleId}>{title}</h2>
             <p id={messageId}>{message}</p>
             <form method="dialog" className="legacy-actions">
-                <button ref={cancel} type="submit" value="cancel" className="button button-info">Cancelar</button>
-                <button type="submit" value="confirm" className={danger ? 'button button-danger' : 'button button-success'}>
+                <ActionButton appearance="custom" ref={cancel} type="submit" value="cancel" className="button button-info">Cancelar</ActionButton>
+                <ActionButton appearance="custom" type="submit" value="confirm" className={danger ? 'button button-danger' : 'button button-success'}>
                     {confirmLabel}
-                </button>
+                </ActionButton>
             </form>
         </dialog>
     );

@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton';
 import React, { useState } from 'react';
 import styled from 'styled-components';
 
@@ -69,11 +70,11 @@ export default function DataTable({
             </ScrollRegion>
             {pageCount > 1 && (
                 <Pagination aria-label={`Paginação de ${title}`}>
-                    <button type="button" className="btn" aria-disabled={page === 1}
-                        onClick={() => setPage(Math.max(1, page - 1))}>Anterior</button>
+                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === 1}
+                        onClick={() => setPage(Math.max(1, page - 1))}>Anterior</ActionButton>
                     <span role="status">Página {page} de {pageCount} · {start + 1}–{start + visibleRows.length} de {rows.length}</span>
-                    <button type="button" className="btn" aria-disabled={page === pageCount}
-                        onClick={() => setPage(Math.min(pageCount, page + 1))}>Próxima</button>
+                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === pageCount}
+                        onClick={() => setPage(Math.min(pageCount, page + 1))}>Próxima</ActionButton>
                 </Pagination>
             )}
         </>

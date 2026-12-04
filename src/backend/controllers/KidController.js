@@ -1,15 +1,6 @@
 const Kid = require('../models/Kid');
 const { startSession } = require('../auth/session');
 const { hashPassword, verifyPassword } = require('../auth/password');
-const fs = require("fs");
-const path = require("path");
-
-
-const AWS = require('aws-sdk');
-
-
-
-const s3 = new AWS.S3();
 
 module.exports = {
 
@@ -84,7 +75,6 @@ module.exports = {
     async delete(req, res) {
         const { id } = req.params;
 
-        console.log('controller delete kid', req.params)
         try {
             const kid = await Kid.destroy({ 
                 where: {

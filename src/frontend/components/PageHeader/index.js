@@ -27,13 +27,34 @@ const HeaderContent = styled.div`
   }
 `;
 
-function PageHeader({ children, title, backTo }) {
+const HeaderTitle = styled.h1`
+  max-inline-size: 100%;
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+
+  &:is(a) {
+    color: inherit;
+  }
+
+  @media (width < 480px) {
+    text-align: center;
+  }
+`;
+
+function PageHeader({ children, title, titleAs = 'h1', titleTo, titleRef, backTo }) {
   return (
     <Header>
       <Ribbon src={ribbon} alt="" />
       <HeaderContent className="navbar navbar-light">
         {backTo && <Link className="button button-info" to={backTo}>Voltar</Link>}
-        {title && <h1>{title}</h1>}
+        {title && (
+          <HeaderTitle as={titleTo ? Link : titleAs} to={titleTo} ref={titleRef} tabIndex={titleRef ? -1 : undefined}>
+            {title}
+          </HeaderTitle>
+        )}
         {children}
       </HeaderContent>
     </Header>

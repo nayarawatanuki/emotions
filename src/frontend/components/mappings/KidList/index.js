@@ -1,5 +1,5 @@
+import { ActionButton } from '../../ActionButton';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 
 import { legacyMediaUrl } from '../../../services/api';
 import { DataRow } from '../../DataTable';
@@ -63,30 +63,20 @@ function KidList({ columns, kid, updateKid, deleteKid }) {
     ...fieldCells,
     activities: (
       <>
-        <Link to={{ pathname: '/addTask3', search: String(kid.id) }}
-          className="btn btn-sm btn-info" aria-label={`Adicionar atividade para ${kid.name}`}>
-          <i className="fas fa-plus" aria-hidden="true" />
-        </Link>
-        <Link to={{ pathname: '/Activities', search: String(kid.id) }}
-          className="btn btn-sm btn-info" aria-label={`Ver atividades de ${kid.name}`}>
-          <i className="fas fa-list" aria-hidden="true" />
-        </Link>
+        <ActionButton size="compact" icon="add" to={{ pathname: '/add-activity', search: String(kid.id) }}
+          aria-label={`Adicionar atividade para ${kid.name}`} />
+        <ActionButton size="compact" icon="list" to={{ pathname: '/activities', search: String(kid.id) }}
+          aria-label={`Ver atividades de ${kid.name}`} />
       </>
     ),
     actions: (
       <>
-        <button type="button" className="btn btn-sm btn-info" disabled={Boolean(draft)}
-          aria-label={`Editar ficha de ${kid.name}`} onClick={edit}>
-          <i className="fas fa-edit" aria-hidden="true" />
-        </button>
-        <button type="button" className="btn btn-sm btn-success" disabled={!draft || saving}
-          aria-label={`Salvar ficha de ${kid.name}`} onClick={save}>
-          <i className="fas fa-save" aria-hidden="true" />
-        </button>
-        <button type="button" className="btn btn-sm btn-danger"
-          aria-label={`Excluir ficha de ${kid.name}`} onClick={() => deleteKid(kid.id)}>
-          <i className="fas fa-trash-alt" aria-hidden="true" />
-        </button>
+        <ActionButton size="compact" variant="info" icon="edit" disabled={Boolean(draft)}
+          aria-label={`Editar cadastro de ${kid.name}`} onClick={edit} />
+        <ActionButton size="compact" variant="success" icon="save" disabled={!draft || saving}
+          aria-label={`Salvar cadastro de ${kid.name}`} onClick={save} />
+        <ActionButton size="compact" variant="danger" icon="delete"
+          aria-label={`Excluir cadastro de ${kid.name}`} onClick={() => deleteKid(kid.id)} />
       </>
     ),
   }} />;

@@ -6,9 +6,7 @@ import { Container, Content, EmotionPieces, AccessLink } from './styles';
 function Home() {
     return (
         <div>
-            <PageHeader>
-                <span className="navbar-brand">ACESSOS</span>
-            </PageHeader>
+            <PageHeader title="Acessos" titleAs="span" />
         
             <Container>
                 <Content>
@@ -17,9 +15,9 @@ function Home() {
                         <span />
                         <span />
                     </EmotionPieces>
-                    <h1>Bem-vindo(a)!</h1>
-                    <AccessLink to="/KidAcess">Acesso Criança</AccessLink>
-                    <AccessLink to="/PsycAcess">Acesso Psicólogo(a)</AccessLink>
+                    <h1>Bem-Vindo(a)!</h1>
+                    <AccessLink to="/kid-login">Acesso Criança</AccessLink>
+                    <AccessLink to="/professional-login">Acesso Psicólogo(a)</AccessLink>
                 </Content>
             </Container>
         </div>
