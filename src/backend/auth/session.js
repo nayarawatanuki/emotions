@@ -1,5 +1,5 @@
 const { randomBytes } = require('node:crypto');
-const Task = require('../models/Task');
+const Activity = require('../models/Activity');
 const Kid = require('../models/Kid');
 const Reward = require('../models/Reward');
 
@@ -87,13 +87,13 @@ function ownChild(req, res, next) {
     return role === 'professional' || String(id) === req.params.kid_id ? next() : res.sendStatus(403);
 }
 
-async function ownTask(req, res, next) {
+async function ownActivity(req, res, next) {
     const { id, role } = req.legacySession;
     if (role === 'professional' && req.method !== 'POST') return next();
     if (role !== 'child') return res.sendStatus(403);
     try {
-        const task = await Task.findOne({ where: { id: req.params.task_id, kid_id: id }, attributes: ['id'] });
-        return task ? next() : res.sendStatus(404);
+        const activity = await Activity.findOne({ where: { id: req.params.activity_id, kid_id: id }, attributes: ['id'] });
+        return activity ? next() : res.sendStatus(404);
     } catch (error) {
         return next(error);
     }
@@ -108,12 +108,12 @@ async function ownMedia(req, res, next) {
             const photo = await Kid.findOne({ where: { id, photo: mediaPath }, attributes: ['id'] });
             return photo ? next() : res.sendStatus(404);
         }
-        const activity = await Task.findOne({ where: { kid_id: id, image: mediaPath }, attributes: ['id'] });
+        const activity = await Activity.findOne({ where: { kid_id: id, image: mediaPath }, attributes: ['id'] });
         if (activity) return next();
         const reward = await Reward.findOne({
             where: { photo: mediaPath },
             attributes: ['id'],
-            include: { model: Task, as: 'tasks', where: { kid_id: id }, attributes: [] }
+            include: { model: Activity, as: 'activities', where: { kid_id: id }, attributes: [] }
         });
         return reward ? next() : res.sendStatus(404);
     } catch (error) {
@@ -123,5 +123,5 @@ async function ownMedia(req, res, next) {
 
 module.exports = {
     origin, requestOrigin, limitLogin, startSession, endSession,
-    authenticated, professional, ownChild, ownTask, ownMedia
+    authenticated, professional, ownChild, ownActivity, ownMedia
 };

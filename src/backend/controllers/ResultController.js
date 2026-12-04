@@ -1,4 +1,4 @@
-const Task = require('../models/Task');
+const Activity = require('../models/Activity');
 const Result = require('../models/Result');
 
 module.exports = {
@@ -7,7 +7,7 @@ module.exports = {
         const { kid_id } = req.params;
         const results = await Result.findAll({
             include: {
-                association: 'tasks',
+                association: 'activities',
                 attributes: [],
                 where: { kid_id }
             }
@@ -16,7 +16,7 @@ module.exports = {
     },
 
     async create(req, res) {
-        const { task_id } = req.params;
+        const { activity_id } = req.params;
         const { response, tries, time } = req.body;
         if (typeof response !== 'string' || !Number.isInteger(tries) ||
             tries < 1 || !Number.isInteger(time) || time < 0) {
@@ -24,23 +24,23 @@ module.exports = {
         }
 
         try {
-            const outcome = await Task.sequelize.transaction(async (transaction) => {
-                const task = await Task.findByPk(task_id, {
+            const outcome = await Activity.sequelize.transaction(async (transaction) => {
+                const activity = await Activity.findByPk(activity_id, {
                     transaction,
                     lock: transaction.LOCK.UPDATE
                 });
-                if (!task) return { status: 404, error: 'Task not found' };
-                if (task.status === 'realizada') {
-                    return { status: 409, error: 'Task already completed' };
+                if (!activity) return { status: 404, error: 'Activity not found' };
+                if (activity.status === 'realizada') {
+                    return { status: 409, error: 'Activity already completed' };
                 }
-                if (![task.response1, task.response2, task.response3].includes(response)) {
+                if (![activity.response1, activity.response2, activity.response3].includes(response)) {
                     return { status: 400, error: 'Invalid activity response' };
                 }
 
                 const result = await Result.create(
-                    { task_id, response, tries, time }, { transaction }
+                    { activity_id, response, tries, time }, { transaction }
                 );
-                await task.update({ status: 'realizada' }, { transaction });
+                await activity.update({ status: 'realizada' }, { transaction });
                 return { status: 201, result };
             });
             return res.status(outcome.status).json(outcome.result || { error: outcome.error });
@@ -49,29 +49,29 @@ module.exports = {
         }
     },
 
-    async update(req, res) {
-        const { id } = req.params;
-        const { type } = req.body;
-
-        console.log('controller update task', req.params, req.body);
+    async update(req, res, next) {
+        const { response, tries, time } = req.body;
+        if (typeof response !== 'string' || !Number.isInteger(tries) ||
+            tries < 1 || !Number.isInteger(time) || time < 0) {
+            return res.status(400).json({ error: 'Invalid activity result' });
+        }
         try {
-            const task = await Task.update(
-                { type },
-                {where: {
-                    id: id
-                }}
-            );
-            return res.json(task);
-        }catch(error){
-            console.log(error);
-                res.json({error: true});
+            const result = await Result.findByPk(req.params.id, { include: 'activities' });
+            if (!result) return res.sendStatus(404);
+            const { response1, response2, response3 } = result.activities;
+            if (![response1, response2, response3].includes(response)) {
+                return res.status(400).json({ error: 'Invalid activity response' });
+            }
+            await result.update({ response, tries, time });
+            return res.json({ id: result.id, activity_id: result.activity_id, response, tries, time });
+        } catch (error) {
+            return next(error);
         }
     },
 
     async delete(req, res) {
         const { id } = req.params;
 
-        console.log('controller delete task', req.params)
         try {
             const result = await Result.destroy({ 
                 where: {

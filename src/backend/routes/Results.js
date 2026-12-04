@@ -1,16 +1,16 @@
 const express = require('express');
-const { authenticated, ownChild, ownTask, professional } = require('../auth/session');
+const { authenticated, ownChild, ownActivity, professional } = require('../auth/session');
 const routes = express.Router();
 
 const ResultController = require('../controllers/ResultController');
 
 //FUNCTIONS
-routes.get('/tasks/:kid_id/listTaskResult', authenticated, ownChild, ResultController.list);
+routes.get('/api/kids/:kid_id/activity-results', authenticated, ownChild, ResultController.list);
 
-routes.post('/tasks/:task_id/createdTaskResult', authenticated, ownTask, ResultController.create)
+routes.post('/api/activities/:activity_id/results', authenticated, ownActivity, ResultController.create)
 
-routes.put('/updatedTaskResult/:id', authenticated, professional, ResultController.update);
+routes.put('/api/activity-results/:id', authenticated, professional, ResultController.update);
 
-routes.delete('/deletedTaskResult/:id', authenticated, professional, ResultController.delete);
+routes.delete('/api/activity-results/:id', authenticated, professional, ResultController.delete);
 
 module.exports = routes;

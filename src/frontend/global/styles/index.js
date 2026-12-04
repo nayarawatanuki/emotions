@@ -35,19 +35,6 @@ export default createGlobalStyle`
         flex-wrap: wrap;
     }
 
-    .navbar-brand {
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: break-word;
-    }
-
-    .navbar h1 {
-        font-size: clamp(1.25rem, 4vw, 1.75rem);
-        line-height: 1.25;
-        margin: 0;
-        max-width: 100%;
-        overflow-wrap: break-word;
-    }
 
     .legacy-skip-link {
         position: absolute;
@@ -82,10 +69,6 @@ export default createGlobalStyle`
     @media (width < 480px) {
         .navbar {
             justify-content: center;
-        }
-
-        .navbar h1 {
-            text-align: center;
         }
     }
 

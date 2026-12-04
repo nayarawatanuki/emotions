@@ -6,7 +6,7 @@ const api = Axios.create({
 })
 
 export function legacyMediaUrl(value) {
-    return typeof value === 'string' && /^\/(kidPhoto|taskImage)\//.test(value)
+    return typeof value === 'string' && /^\/(kidPhoto|activityImage|taskImage)\//.test(value)
         ? new URL(value, api.defaults.baseURL).href
         : value;
 }

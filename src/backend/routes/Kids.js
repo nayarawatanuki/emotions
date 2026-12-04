@@ -3,27 +3,27 @@ const { authenticated, professional, ownChild, limitLogin } = require('../auth/s
 const routes = express.Router();
 
 const multer = require('multer');
-const multerConfig = require('../connection/AWS/kidPhoto/multer');
+const { kidPhotoUpload } = require('../connection/localUploads');
 
 const Kids = require('../controllers/KidController');
 const Kid = require('../models/Kid');
 const { hashPassword } = require('../auth/password');
 
 //FUNCTIONS
-routes.get('/listKids', authenticated, professional, Kids.list);
+routes.get('/api/kids', authenticated, professional, Kids.list);
 
-routes.get('/:kid_id/listKid', authenticated, ownChild, Kids.listOne);
+routes.get('/api/kids/:kid_id', authenticated, ownChild, Kids.listOne);
 
-routes.post('/login', limitLogin, Kids.login);
+routes.post('/api/kids/login', limitLogin, Kids.login);
 
-routes.post('/createdKid', authenticated, professional, multer(multerConfig).single('photo'), async (req, res, next) => {
+routes.post('/api/kids', authenticated, professional, multer(kidPhotoUpload).single('photo'), async (req, res, next) => {
     const { treatment, name, user, code, rate, birth, parent, note } = req.body;
     if (typeof code !== 'string' || !/^\d{1,10}$/.test(code)) {
         return res.status(400).json({ error: 'Código de acesso inválido.' });
     }
 
-    const { key, location } = req.file || {};
-    const photo = location || (key ? '/kidPhoto/' + encodeURIComponent(key) : null);
+    const key = req.file?.filename;
+    const photo = key ? '/kidPhoto/' + encodeURIComponent(key) : null;
     try {
         const kid = await Kid.create({
             treatment, name, user, code: await hashPassword(code), rate, birth, parent, note, key, photo
@@ -36,8 +36,8 @@ routes.post('/createdKid', authenticated, professional, multer(multerConfig).sin
     }
 });
 
-routes.put('/updatedKid/:id', authenticated, professional, Kids.update);
+routes.put('/api/kids/:id', authenticated, professional, Kids.update);
 
-routes.delete('/deletedKid/:id', authenticated, professional, Kids.delete);
+routes.delete('/api/kids/:id', authenticated, professional, Kids.delete);
 
 module.exports = routes;

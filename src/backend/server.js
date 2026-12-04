@@ -1,17 +1,16 @@
 require('dotenv').config();
 
 const express = require('express');
-const path = require("path");
+const { kidPhotoDirectory, activityImageDirectory, historicalActivityDirectory } = require('./connection/localUploads');
 const cors = require('cors');
 require('./db');
 const { origin, requestOrigin, endSession, authenticated, ownMedia } = require('./auth/session');
 
-const routesAdmin = require('./routes/Admins');
+const administratorRoutes = require('./routes/Administrators');
 const routesKid = require('./routes/Kids');
-const routesTask = require('./routes/Tasks');
-const routesTaskView = require('./routes/TaskView');
-const routesTaskReward = require('./routes/Rewards');
-const routesTaskResult = require('./routes/Results');
+const routesActivity = require('./routes/Activities');
+const routesActivityReward = require('./routes/Rewards');
+const routesActivityResult = require('./routes/Results');
 
 const app = express();
 
@@ -22,21 +21,22 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
     "/kidPhoto",
     authenticated, ownMedia,
-    express.static(path.resolve(__dirname, "./uploads/images/kidPhoto"))
+    express.static(kidPhotoDirectory)
 );
 app.use(
     "/taskImage",
     authenticated, ownMedia,
-    express.static(path.resolve(__dirname, "./uploads/images/taskImage"))
+    express.static(historicalActivityDirectory)
 );
 
+app.use('/activityImage', authenticated, ownMedia, express.static(activityImageDirectory));
+
 app.post('/logout', endSession);
-app.use(routesAdmin);
+app.use(administratorRoutes);
 app.use(routesKid);
-app.use(routesTask);
-app.use(routesTaskView);
-app.use(routesTaskReward);
-app.use(routesTaskResult);
+app.use(routesActivity);
+app.use(routesActivityReward);
+app.use(routesActivityResult);
 
 app.listen(3000, () => {
     console.log('server start');

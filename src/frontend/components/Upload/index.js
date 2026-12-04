@@ -8,7 +8,7 @@ export default function Upload({ id, onUpload, label = 'Escolher imagem' }) {
 
     return (
         <>
-            <Dropzone accept="image/*" multiple={false} maxFiles={1}
+            <Dropzone accept="image/jpeg,image/jpg,image/png,image/gif" multiple={false} maxFiles={1}
                 onDropAccepted={(files) => {
                     setError('');
                     onUpload(files);
@@ -23,7 +23,7 @@ export default function Upload({ id, onUpload, label = 'Escolher imagem' }) {
                         <input {...getInputProps({ id })} />
                         {isDragReject && <UploadMessage type="error">Arquivo não suportado</UploadMessage>}
                         {isDragActive && !isDragReject && <UploadMessage type="success">Solte o arquivo aqui</UploadMessage>}
-                        {!isDragActive && <UploadMessage>Clique para escolher ou arraste a imagem até aqui</UploadMessage>}
+                        {!isDragActive && <UploadMessage>{label}</UploadMessage>}
                     </DropContainer>
                 )}
             </Dropzone>
