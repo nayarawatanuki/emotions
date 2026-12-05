@@ -33,8 +33,8 @@ consulta os resultados.
 
 | Versão | Sobre |
 | --- | --- |
-| **Legacy** | Evolução do sistema original, com revisão de componentes, navegação e apresentação das atividades. |
-| **Legacy TCC** | Versão que preserva a identidade da apresentação acadêmica, incluindo os botões dourados e o modal com confetes. |
+| **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
+| **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
 | **Modernização** | Nova implementação em TypeScript. Já inclui a base de autenticação, a ativação por convite, a administração de profissionais e o cadastro de crianças. A migração de atividades, recompensas e resultados segue em andamento. |
 
 Acompanhe a modernização pelo [roteiro técnico](MIGRATION.md) e pela
@@ -69,8 +69,8 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy | [Abrir Legacy](https://legacy.204-216-158-108.sslip.io/) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Legacy TCC | [Abrir Legacy TCC](https://tcc.204-216-158-108.sslip.io/) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
+| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
 
 O GitHub Pages hospeda a vitrine. As demos rodam por HTTPS na Oracle Cloud
