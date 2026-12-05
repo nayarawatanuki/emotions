@@ -1,0 +1,13 @@
+.activity { max-width: 40rem; }
+.activity-image { display: block; inline-size: min(100%, 24rem); block-size: auto; border-radius: .8rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0; }
+legend { font-size: 1.16rem; font-weight: 700; margin-block-end: .5rem; }
+label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding-inline-end: .8rem; }
+input { accent-color: #16515a; }
+button { background: #16515a; color: #fff; font: inherit; font-weight: 700; min-height: 2.75rem; border: 2px solid #16515a; border-radius: .55rem; padding: .4rem .8rem; cursor: pointer; }
+button:hover { background: #203237; }
+button:focus-visible, input:focus-visible { outline: 3px solid #203237; outline-offset: 3px; }
+#feedback { margin-block-start: .5rem; min-height: 1.6em; }
+dialog { max-inline-size: min(28rem, calc(100% - 2rem)); max-block-size: calc(100% - 2rem); border: 0; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem); color: #203237; }
+dialog::backdrop { background: rgb(32 50 55 / 72%); }
+dialog h2, dialog img { margin-block-end: 1rem; }
