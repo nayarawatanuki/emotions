@@ -16,5 +16,3 @@ article p { margin-bottom: .5rem; }
 a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; border: 2px solid #16515a; border-radius: .55rem; padding: .4rem .8rem; color: #16515a; font-weight: 700; text-underline-offset: .15em; }
 a:hover, a:focus-visible { color: #fff; background: #16515a; }
 a:focus-visible { outline: 3px solid #203237; outline-offset: 3px; }
-
-section + section { margin-block-start: 1rem; }
