@@ -7,13 +7,11 @@ const KidProvider = ({ children }) => {
     const [kid_name, setKid_name] = useState();
     const [kid_photo, setKid_photo] = useState();
 
-    console.log("kid ", kid_id);
 
     useEffect(() => {
         const savedKid = window.sessionStorage.getItem('kid');
         if(savedKid) {
             const {id, name, photo} = JSON.parse(savedKid);
-            console.log('id: ', id, name, photo);
             setKid_id(id);
             setKid_name(name);
             setKid_photo(photo);
