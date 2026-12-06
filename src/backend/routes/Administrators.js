@@ -1,4 +1,4 @@
-const { apiRoutes } = require('../../routes');
+const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
 

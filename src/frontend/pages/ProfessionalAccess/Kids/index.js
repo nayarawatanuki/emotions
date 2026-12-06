@@ -1,4 +1,4 @@
-import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes';
+import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import { ActionButton, DirectoryActions } from '../../../components/ActionButton';
 import DataTable from '../../../components/DataTable';
@@ -55,17 +55,15 @@ function Kids() {
             buttons: ["Cancelar", "Excluir cadastro"]
           }).then((willDeletar) => {
             if(willDeletar) {
-                console.log("id delete", id);
                 api.delete(routeWithParams(apiRoutes.kid, { kid_id: id }))
-                .then((response) => {
-                    console.log(response.data);
+                .then(() => {
                     swal("Cadastro excluído.");
 
                     const newList = kids.filter((kid) => kid.id !== id);
                     setKids(newList);
                 })
-                .catch((error)=>{
-                    console.log(error);
+                .catch(() => {
+                    swal('Não foi possível excluir o cadastro.');
                 });
             }
           });

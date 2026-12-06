@@ -1,9 +1,9 @@
-const { apiRoutes } = require('../../routes');
+const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
 
 const multer = require('multer');
-const multerConfig = require("../connection/AWS/activityImage/multer");
+const { activityImageUpload } = require('../connection/localUploads');
 
 const RewardController = require('../controllers/RewardController');
 const Activity = require("../models/Activity");
@@ -12,10 +12,10 @@ const Reward = require('../models/Reward');
 //FUNCTIONS
 routes.get(apiRoutes.activityRewards,  RewardController.list);
 
-routes.post(apiRoutes.activityRewards, multer(multerConfig).single("photo"), async (req, res) => {
+routes.post(apiRoutes.activityRewards, multer(activityImageUpload).single("photo"), async (req, res) => {
 
-    const { key, location } = req.file || {};
-    const photo = location || (key && `/activityImage/${encodeURIComponent(key)}`);
+    const { filename: key } = req.file || {};
+    const photo = (key && `/activityImage/${encodeURIComponent(key)}`);
     if (!photo) return res.status(400).json({ error: 'Image required' });
     const { activity_id: activityId } = req.params;
     const { message } = req.body;

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Switch, Route, useLocation } from 'react-router-dom';
 import App from './App';
 import useArrowNavigation from './frontend/global/useArrowNavigation';
-import { pageRoutes } from './routes';
+import { pageRoutes } from './routes.mjs';
 
 import NotFound from './frontend/pages/NotFound';
 

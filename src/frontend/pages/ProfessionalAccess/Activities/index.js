@@ -1,4 +1,4 @@
-import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes';
+import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import { ActionButton, DirectoryActions } from '../../../components/ActionButton';
 import DataTable from '../../../components/DataTable';
@@ -48,28 +48,6 @@ function KidActivities() {
         return () => { active = false; };
     }, [kidId]);
 
-    async function updateActivity({id, name, type, emotion}){ 
-
-        if(name !== "" && type !== "" && emotion !== ""){
-            await api.put(routeWithParams(apiRoutes.activity, { activity_id: id }),
-              { name, type, emotion }
-            )
-            .then(response => {
-                console.log(response);
-                console.log(JSON.stringify({
-                    "tratamento": name,
-                    "codigo": type,
-                    "nome": emotion
-                }));
-                console.log("Atividade atualizada!");
-                swal('Atividade atualizada!');
-                //document.getElementById("rows").style.backgroundColor = "#fff";
-            });
-        }else{
-            window.alert('Prencha todos os campos')
-        }
-    }
-
     async function deleteActivity(id){
         swal({
             title: 'Tem certeza que deseja excluir a atividade?',
@@ -78,18 +56,16 @@ function KidActivities() {
             buttons: ["Não", "Excluir"]
           }).then((willDeletar) => {
             if(willDeletar) {
-                console.log("id delete", id);
 
                 api.delete(routeWithParams(apiRoutes.activity, { activity_id: id }))
-                .then((response) => {
-                    console.log(response.data);
+                .then(() => {
                     swal("Atividade apagada!");
 
                     const newList = list.filter((activity) => activity.id !== id);
                     setList(newList);
                 })
-                .catch((error)=>{
-                    console.log(error);
+                .catch(() => {
+                    swal('Não foi possível excluir a atividade.');
                 });
             }
           })
@@ -122,7 +98,7 @@ function KidActivities() {
                             renderRow={(activity) => (
                                 <ActivityList key={activity.id} activity={activity}
                                     result={result.find((item) => String(item.activity_id) === String(activity.id))}
-                                    updateActivity={updateActivity} deleteActivity={deleteActivity} />
+                                    deleteActivity={deleteActivity} />
                             )} />
                     </form>
                 </Content>

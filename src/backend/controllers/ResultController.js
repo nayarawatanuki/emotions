@@ -53,7 +53,6 @@ module.exports = {
         const { id } = req.params;
         const { type } = req.body;
 
-        console.log('controller update activity', req.params, req.body);
         try {
             const activity = await Activity.update(
                 { type },
@@ -63,7 +62,7 @@ module.exports = {
             );
             return res.json(activity);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
     },
@@ -71,7 +70,6 @@ module.exports = {
     async delete(req, res) {
         const { id } = req.params;
 
-        console.log('controller delete activity', req.params)
         try {
             const result = await Result.destroy({ 
                 where: {
@@ -80,7 +78,7 @@ module.exports = {
             });
             return res.json(result);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
     }

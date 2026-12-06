@@ -22,9 +22,9 @@ module.exports = {
             }
         });
         if (administrator === null) {
-            console.log('Not found!');
+
         } else {
-            console.log(administrator.id);
+
         }
 
         return res.json(administrator.id);
@@ -33,7 +33,7 @@ module.exports = {
     async create(req, res) {
 
         const { name, user, password } = req.body;
-        //console.log("test ", req.body)
+
 
 
         const administrator = Administrator.create(
@@ -42,7 +42,7 @@ module.exports = {
             return res.json(response);
             
         }).catch(() => {
-            console.log(err);
+
                 return res.status(400).json({
                 err: true,
                 message: "erro"
@@ -61,7 +61,6 @@ module.exports = {
             password
         } = req.body;
 
-        console.log('controller update administrator', req.params, req.body)
         try {
             const administrator = await Administrator.update({
                     name,
@@ -79,7 +78,7 @@ module.exports = {
             return res.json(administrator);
 
         } catch (error) {
-            console.log(error.message);
+
             res.json({
                 error: true
             });
@@ -100,7 +99,7 @@ module.exports = {
                 (await administrator).destroy;
             }
         } catch {
-            console.log(error.message);
+
             res.json({
                 error: true
             });
