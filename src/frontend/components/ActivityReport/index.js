@@ -50,7 +50,6 @@ function ReportContent({ activity, child, results, rewards, headingId }) {
 
 export default function ActivityReport({ activity, child, results, rewards, onClose }) {
   const dialog = useRef(null);
-  const printArea = useRef(null);
   const headingId = useId();
   const report = { activity, child, results, rewards: rewards.filter((item) => item.photo) };
 
@@ -59,26 +58,19 @@ export default function ActivityReport({ activity, child, results, rewards, onCl
   }, []);
 
   async function printReport() {
-    const images = [...printArea.current.querySelectorAll('img')];
+    const images = [...dialog.current.querySelectorAll('img')];
     await Promise.allSettled(images.map((image) => image.decode()));
-    if (printArea.current) window.print();
+    if (dialog.current?.open) window.print();
   }
 
-  return (
-    <>
-      <dialog className="legacy-dialog activity-report-preview" ref={dialog} aria-labelledby={headingId} onClose={onClose}>
-        <ReportContent {...report} headingId={headingId} />
-        <footer className="legacy-actions">
-          <button type="button" className="btn" onClick={printReport}>Imprimir ou salvar em PDF</button>
-          <button type="button" className="btn" onClick={() => dialog.current.close()}>Fechar relatório</button>
-        </footer>
-      </dialog>
-      {createPortal(
-        <div className="activity-report-print" ref={printArea}>
-          <ReportContent {...report} />
-        </div>,
-        document.body,
-      )}
-    </>
+  return createPortal(
+    <dialog className="legacy-dialog activity-report-preview" ref={dialog} aria-labelledby={headingId} onClose={onClose}>
+      <ReportContent {...report} headingId={headingId} />
+      <footer className="legacy-actions">
+        <button type="button" className="btn" onClick={printReport}>Imprimir ou salvar em PDF</button>
+        <button type="button" className="btn" onClick={() => dialog.current.close()}>Fechar relatório</button>
+      </footer>
+    </dialog>,
+    document.body,
   );
 }
