@@ -1,9 +1,10 @@
+import { DataCell } from '../../DataTable';
 import { legacyMediaUrl } from '../../../services/api';
 import { ActionButton } from '../../ActionButton';
 import React, { useId, useState } from "react";
 
 import './style.css';
-import { Preview, Input } from './styles';
+import { Preview } from './styles';
 
 function ActivityList({ activity, result, deleteActivity }){
 
@@ -14,61 +15,33 @@ function ActivityList({ activity, result, deleteActivity }){
     setOpenDetails((open) => open === section ? null : section);
   }
 
-  const [name, setName] = useState(activity.name);
-  const [emotion, setEmotion] = useState(activity.emotion);
-  const [response1, setResponse1] = useState(activity.response1);
-  const [response2, setResponse2] = useState(activity.response2);
-  const [response3, setResponse3] = useState(activity.response3);
-  const [image, setImage] = useState(activity.image);
-  const [status, setStatus] = useState(activity.status);
   
-  const [isReadOnly, setReadOnly] = useState(true);
+  const { name, emotion, response1, response2, response3, image, status } = activity;
 
   return(
-    <tr className="tr">
-      <td>
+    <tr role="row" className="tr">
+      <DataCell label="Imagem">
         <Preview
           src={legacyMediaUrl(image)}
           role={activity.image_description ? 'img' : undefined}
           aria-label={activity.image_description || undefined}
           aria-hidden={!activity.image_description}
         />  
-      </td>
+      </DataCell>
       
-      <td justify = "content">
-        <Input
-          aria-label="Nome da atividade"
-          className="input"
-          type="text"
-          defaultValue={name}
-          onChange={(e) => setName(e.target.value)}
-          readOnly={isReadOnly}
-        />
-      </td>
+      <DataCell label="Nome">
+        {name}
+      </DataCell>
 
-      <td>
-        <Input
-          aria-label="Emoção"
-          className="input"
-          type="text"
-          defaultValue={emotion}
-          onChange={(e) => setEmotion(e.target.value)}
-          readOnly={isReadOnly}
-        />
-      </td>
+      <DataCell label="Emoção">
+        {emotion}
+      </DataCell>
 
-      <td>
-        <Input
-          aria-label="Situação"
-          className="input"
-          type="text"
-          value={isReadOnly && status === 'realizada' ? 'Realizada' : status}
-          onChange={(e) => setStatus(e.target.value)}
-          readOnly={isReadOnly}
-        />
-      </td>
+      <DataCell label="Situação">
+        {status === 'realizada' ? 'Realizada' : status}
+      </DataCell>
 
-      <td>
+      <DataCell label="Alternativas de resposta">
         <div className="result" fit-content='true'>
             <ActionButton size="compact"
                 type="button"
@@ -82,9 +55,9 @@ function ActivityList({ activity, result, deleteActivity }){
               resposta3: {response3}
             </div>
         </div>
-      </td>
+      </DataCell>
       
-      <td>
+      <DataCell label="Resultado">
         {result && (
           <div className="result" fit-content='true'>
               <ActionButton size="compact"
@@ -100,9 +73,9 @@ function ActivityList({ activity, result, deleteActivity }){
               </div>
           </div>
         )}
-      </td>
+      </DataCell>
 
-      <td>
+      <DataCell label="Ações">
         <ActionButton size="compact"
           type="button"
           aria-label={`Excluir atividade ${name}`}
@@ -110,7 +83,7 @@ function ActivityList({ activity, result, deleteActivity }){
             e.preventDefault();
             deleteActivity(activity.id);
           }} icon="delete" variant="danger" />
-      </td>
+      </DataCell>
     </tr>
   )
 }

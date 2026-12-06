@@ -114,7 +114,7 @@ function KidActivities() {
                             </DirectoryActions>
                         )}
 
-                        <DataTable key={kidId} title="Atividades"
+                        <DataTable compactRows key={kidId} title="Atividades"
                             columns={['Imagem', 'Nome', 'Emoção', 'Situação', 'Alternativas de resposta',
                                 'Resultado', 'Ações']}
                             rows={list} loading={loading} error={loadError}
