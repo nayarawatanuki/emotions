@@ -27,7 +27,7 @@
     "filesize": "^8.0.6",
     "lodash": "^4.17.21",
     "multer": "^1.4.3",
-    "mysql2": "^2.3.3",
+    "mysql2": "3.24.6",
     "pg-hstore": "^2.3.4",
     "react": "^19.3.0",
     "react-circular-progressbar": "^2.0.4",

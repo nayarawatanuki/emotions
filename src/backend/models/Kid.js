@@ -14,7 +14,8 @@ class Kid extends Model {
             key: DataTypes.STRING,
             photo: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'kids',
         })
     }
 
