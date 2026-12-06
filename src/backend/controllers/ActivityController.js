@@ -47,7 +47,7 @@ module.exports = {
             return res.json(activity);
 
         } catch (error) {
-            console.log(error.message);
+
             res.json({
                 error: true
             });
@@ -65,7 +65,7 @@ module.exports = {
             });
             return res.json(activity);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
     }

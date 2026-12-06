@@ -57,45 +57,51 @@
   white-space: pre-wrap;
 }
 
-.activity-report-print {
-  display: none;
-}
-
 @media print {
-  @page activity-report {
+  @page {
     size: A4;
     margin: 18mm;
   }
 
-  body:has(> .activity-report-print) {
+  body:has(> .activity-report-preview[open]) {
     min-height: 0;
     background: #fff;
   }
 
-  body:has(> .activity-report-print) > #root {
+  body:has(> .activity-report-preview[open]) > #root,
+  .activity-report-preview > .legacy-actions,
+  .activity-report-preview::backdrop {
     display: none;
   }
 
-  body:has(> .activity-report-print) > .activity-report-print {
-    display: block;
-    page: activity-report;
+  .legacy-dialog.activity-report-preview[open] {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
     font-size: 11pt;
     line-height: 1.4;
   }
 
-  .activity-report-print .activity-report {
+  .activity-report-preview .activity-report {
     color: #000;
   }
 
-  .activity-report-print :is(h2, h3) {
+  .activity-report-preview :is(h2, h3) {
     break-after: avoid;
   }
 
-  .activity-report-print tr {
+  .activity-report-preview tr {
     break-inside: avoid;
   }
 
-  .activity-report-print img {
+  .activity-report-preview img {
     max-height: 42mm;
   }
 }

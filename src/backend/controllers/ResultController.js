@@ -80,7 +80,7 @@ module.exports = {
             });
             return res.json(result);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
     }
