@@ -3,6 +3,16 @@ import { createGlobalStyle } from 'styled-components';
 import 'react-circular-progressbar/dist/styles.css';
 
 export default createGlobalStyle`
+    .form-check > label[for] {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+    }
+
+    :root {
+        --theme-accent: #105c66;
+    }
+
     * {
         margin: 0;
         padding: 0;
@@ -11,7 +21,7 @@ export default createGlobalStyle`
     }
 
     body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-        outline: 3px solid #003841;
+        outline: 3px solid var(--theme-accent);
         outline-offset: 3px;
         scroll-margin-block: 1rem;
     }
@@ -34,12 +44,36 @@ export default createGlobalStyle`
         }
     }
 
+    #tcc-content:focus {
+        outline: none;
+    }
+
+    .tcc-skip-link {
+        position: fixed;
+        z-index: 1000;
+        inset-block-start: 1rem;
+        inset-inline-start: 1rem;
+        transform: translateY(calc(-100% - 2rem));
+        padding: 0.5rem 0.75rem;
+        background: #fff;
+        color: var(--theme-accent);
+    }
+
+    .tcc-skip-link:focus {
+        transform: none;
+    }
+
+    .tcc-skip-link:focus-visible {
+        box-shadow: 0 0 0 6px #fff;
+    }
+
     .form-control {
+        min-block-size: 44px;
         border-color: #647d83;
     }
 
     .form-control:focus {
-        border-color: #003841;
+        border-color: var(--theme-accent);
     }
 
     .form-control::placeholder {

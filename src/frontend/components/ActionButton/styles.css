@@ -1,5 +1,5 @@
 .action-icon {
-    --action-color: #105c66;
+    --action-color: var(--theme-accent);
     --action-hover: #0e4d57;
     display: inline-flex;
     align-items: center;
@@ -66,26 +66,22 @@ body .action-icon:focus-visible {
 }
 
 .action-outline {
-    --action-ink: #105c66;
-    --action-border: #1b9cad;
+    --action-ink: var(--theme-accent);
     --action-tint: #edf8f7;
 }
 
 .action-outline--success {
     --action-ink: #295d2b;
-    --action-border: #459f49;
     --action-tint: #edf6ec;
 }
 
 .action-outline--danger {
     --action-ink: #992a22;
-    --action-border: #f44336;
     --action-tint: #fff0f3;
 }
 
 .action-outline--warning {
     --action-ink: #6a5003;
-    --action-border: #b48805;
     --action-tint: #fff6e2;
 }
 
@@ -95,7 +91,7 @@ body .action-outline.button {
     justify-content: center;
     min-block-size: 44px;
     max-inline-size: 100%;
-    border: 2px solid var(--action-frame, var(--action-border));
+    border: 2px solid var(--action-frame, currentColor);
     background: var(--action-surface, #fff);
     color: var(--action-ink);
     text-decoration: none;
@@ -104,7 +100,7 @@ body .action-outline.button {
 
 body .action-outline.button:is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]) {
     background: var(--action-surface, var(--action-tint));
-    border-color: var(--action-frame, var(--action-ink));
+    border-color: var(--action-frame, currentColor);
     color: var(--action-ink);
 }
 
@@ -189,7 +185,7 @@ body .action-outline.button.action-compact {
 body .action-outline.action-compact > .action-face {
     padding: .2rem .65rem;
     background: #fff;
-    border-color: var(--action-border);
+    border-color: currentColor;
 }
 
 .action-icon.action-compact:is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]) > .action-face {
@@ -198,7 +194,7 @@ body .action-outline.action-compact > .action-face {
 
 body .action-outline.action-compact:is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]) > .action-face {
     background: var(--action-tint);
-    border-color: var(--action-ink);
+    border-color: currentColor;
 }
 
 .action-icon.action-compact:active:not(:disabled):not([aria-disabled="true"]),

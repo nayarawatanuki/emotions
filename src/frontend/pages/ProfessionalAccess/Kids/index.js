@@ -30,30 +30,20 @@ function Kids() {
         return () => { active = false; };
     }, []);
 
-    async function updateKid(){
+    async function updateKid({ id, ...fields }) {
+        if ([fields.name, fields.rate, fields.birth, fields.parent, fields.note].some(value => value === '')) {
+            window.alert('Preencha todos os campos.');
+            return false;
+        }
 
-        if(name !== "" && rate !== "" && birth !== "" && parent !== "" && note !== ""){
-            await api.put(routeWithParams(apiRoutes.kid, { kid_id: id }),
-              { treatment, name, user, code, rate, birth, parent, note }
-            )
-            .then(response => {
-                console.log(response);
-                console.log(JSON.stringify({
-                    "tratamento": treatment,
-                    "nome": name,
-                    "user": user,
-                    "codigo": code,
-                    "grau": rate,
-                    "data de nascimento": birth,
-                    "responsavel": parent,
-                    "observações": note
-                }));
-                console.log("Criança atualizada!");
-                window.alert('Criança atualizada!');
-                document.getElementById("rows").style.backgroundColor = "#fff";
-            });
-        }else{
-            window.alert('Prencha todos oss campos')
+        try {
+            const { data } = await api.put(routeWithParams(apiRoutes.kid, { kid_id: id }), fields);
+            if (data?.error) throw new Error('Falha ao atualizar o cadastro.');
+            setKids(previous => previous.map(kid => kid.id === id ? { ...kid, ...fields } : kid));
+            return true;
+        } catch {
+            window.alert('Não foi possível salvar o cadastro.');
+            return false;
         }
     }
 
@@ -96,7 +86,7 @@ function Kids() {
                             </div>
                             <ActionButton to={pageRoutes.addKid} icon="add" aria-label="Adicionar criança" />
                         </DirectoryActions>
-                        <DataTable title="Crianças"
+                        <DataTable compactRows title="Crianças"
                             columns={['Foto', 'Acompanhamento', 'Usuário', 'Código', 'Nome', 'Grau', 'Nascimento',
                                 'Responsável', 'Observações', 'Atividades', 'Ações']}
                             rows={kids} loading={loading} error={error} emptyMessage="Nenhuma criança cadastrada."

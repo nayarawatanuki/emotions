@@ -6,6 +6,7 @@ const path = require("path");
 const { existsSync } = require('node:fs');
 const cors = require('cors');
 require('./db');
+const { origin, requestOrigin, authenticated, ownMedia, endSession } = require('./auth/session');
 
 const administratorRoutes = require('./routes/Administrators');
 const kidRoutes = require("./routes/Kids");
@@ -14,24 +15,38 @@ const activityRewardRoutes = require('./routes/Rewards');
 const activityResultRoutes = require('./routes/Results');
 
 const app = express();
+const demoMode = process.env.EMOTIONS_DEMO_MODE === 'true';
+if (demoMode) {
+    if (!origin) throw new Error('LEGACY_FRONTEND_ORIGIN is required for demonstration mode');
+    app.set('trust proxy', 'loopback');
+}
 
-app.use(cors());
+app.use(demoMode ? cors({ origin: origin || false, credentials: true }) : cors());
+if (demoMode) app.use(requestOrigin);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
     "/kidPhoto",
+    ...(demoMode ? [authenticated, ownMedia] : []),
     express.static(path.resolve(__dirname, "./uploads/images/kidPhoto"))
 );
 app.use(
     activityMedia.urlPath,
+    ...(demoMode ? [authenticated, ownMedia] : []),
     express.static(activityMedia.directory)
 );
 
-app.use(administratorRoutes);
-app.use(kidRoutes);
-app.use(activityRoutes);
-app.use(activityRewardRoutes);
-app.use(activityResultRoutes);
+if (demoMode) app.post('/logout', endSession);
+
+if (demoMode) {
+    app.use('/api', require('./routes/Demo'));
+} else {
+    app.use(administratorRoutes);
+    app.use(kidRoutes);
+    app.use(activityRoutes);
+    app.use(activityRewardRoutes);
+    app.use(activityResultRoutes);
+}
 
 const frontendBuild = path.resolve(__dirname, '../../build');
 const frontendIndex = path.join(frontendBuild, 'index.html');
@@ -45,6 +60,6 @@ if (existsSync(frontendIndex)) {
     });
 }
 
-app.listen(3000, 'localhost', () => {
+app.listen(process.env.PORT || 3000, process.env.BIND_HOST || 'localhost', () => {
     console.log('server start');
 })

@@ -1,7 +1,8 @@
+import { DataCell } from '../../DataTable';
 import { pageRoutes } from '../../../../routes';
 import { legacyMediaUrl } from '../../../services/api';
 import { ActionButton } from '../../ActionButton';
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Preview, Input } from './styles';
 
@@ -10,8 +11,7 @@ import { useKidContext } from "../../../context/kidContext";
 function KidList({ kid, updateKid, deleteKid }){ 
 
     const {saveId, saveName, savePhoto} = useKidContext();
-    const [id, setId] = useState(kid.id)
-    const [photo, setPhoto] = useState(kid.photo);
+    const photo = kid.photo;
     const [careActive, setCareActive] = useState(kid.treatment);
     const [user, setUser] = useState(kid.user);
     const [code, setCode] = useState(kid.code);
@@ -21,97 +21,114 @@ function KidList({ kid, updateKid, deleteKid }){
     const [parent, setParent] = useState(kid.parent);
     const [note, setNote] = useState(kid.note);
     
-    const [isReadOnly, setReadOnly] = useState(true);
+    const [isEditing, setEditing] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const editButton = useRef(null);
+    const firstField = useRef(null);
+
+    useEffect(() => {
+      if (isEditing) firstField.current?.focus();
+      else editButton.current?.focus();
+    }, [isEditing]);
     
     return(
-      <tr className='tr'>
-        <td>
+      <tr role="row" className='tr'>
+        <DataCell label="Foto">
           <Preview
             src={legacyMediaUrl(photo)}
             aria-hidden="true"
           />  
-        </td>
-        <td>
-          <Input
-            aria-label="Acompanhamento"
-            className="input"
-            type="text"
-            defaultValue={careActive}
-            onChange={(e) => setCareActive(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Usuário"
-            className="input"
-            type="text"
-            defaultValue={user}
-            onChange={(e) => setUser(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Código de acesso"
-            className="input"
-            type="text"
-            defaultValue={code}
-            onChange={(e) => setCode(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Nome"
-            className="input"
-            type="text"
-            defaultValue={name}
-            onChange={(e) => setName(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Grau"
-            className="input"
-            type="text"
-            defaultValue={grade}
-            onChange={(e) => setGrade(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Nascimento"
-            className="input"
-            type="text"
-            defaultValue={birth}
-            onChange={(e) => setBirth(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Responsável"
-            className="input"
-            type="text"
-            defaultValue={parent}
-            onChange={(e) => setParent(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
-          <Input
-            aria-label="Observações"
-            className="input"
-            type="text"
-            defaultValue={note}
-            onChange={(e) => setNote(e.target.value)}
-            readOnly={isReadOnly}
-          />
-        </td>
-        <td>
+        </DataCell>
+        <DataCell label="Acompanhamento">
+          {isEditing ? (
+            <Input
+              ref={firstField}
+              aria-label="Acompanhamento"
+              className="input"
+              type="text"
+              value={careActive}
+              onChange={(e) => setCareActive(e.target.value)}
+            />
+          ) : careActive}
+        </DataCell>
+        <DataCell label="Usuário">
+          {isEditing ? (
+            <Input
+              aria-label="Usuário"
+              className="input"
+              type="text"
+              value={user}
+              onChange={(e) => setUser(e.target.value)}
+            />
+          ) : user}
+        </DataCell>
+        <DataCell label="Código">
+          {isEditing ? (
+            <Input
+              aria-label="Código de acesso"
+              className="input"
+              type="text"
+              value={code ?? ''}
+              onChange={(e) => setCode(e.target.value)}
+            />
+          ) : code}
+        </DataCell>
+        <DataCell label="Nome">
+          {isEditing ? (
+            <Input
+              aria-label="Nome"
+              className="input"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          ) : name}
+        </DataCell>
+        <DataCell label="Grau">
+          {isEditing ? (
+            <Input
+              aria-label="Grau"
+              className="input"
+              type="text"
+              value={grade}
+              onChange={(e) => setGrade(e.target.value)}
+            />
+          ) : grade}
+        </DataCell>
+        <DataCell label="Nascimento">
+          {isEditing ? (
+            <Input
+              aria-label="Nascimento"
+              className="input"
+              type="text"
+              value={birth}
+              onChange={(e) => setBirth(e.target.value)}
+            />
+          ) : birth}
+        </DataCell>
+        <DataCell label="Responsável">
+          {isEditing ? (
+            <Input
+              aria-label="Responsável"
+              className="input"
+              type="text"
+              value={parent}
+              onChange={(e) => setParent(e.target.value)}
+            />
+          ) : parent}
+        </DataCell>
+        <DataCell label="Observações">
+          {isEditing ? (
+            <Input
+              aria-label="Observações"
+              className="input"
+              type="text"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          ) : note}
+        </DataCell>
+        <DataCell label="Atividades">
           <ActionButton size="compact" to={{ pathname: pageRoutes.addActivity, search: String(kid.id) }}
             aria-label={`Adicionar atividade para ${kid.name}`}
             onClick={() => saveId(kid.id)} icon="add" />
@@ -122,22 +139,26 @@ function KidList({ kid, updateKid, deleteKid }){
               saveName(kid.name);
               savePhoto(kid.photo);
             }} icon="list" />
-        </td>
-        <td>
+        </DataCell>
+        <DataCell label="Ações">
           <ActionButton size="compact"
             type="button"
             aria-label={`Editar cadastro de ${kid.name}`}
+            disabled={isEditing}
             onClick={(e) => {
               e.preventDefault(); 
-              setReadOnly(false);
+              editButton.current = e.currentTarget;
+              setEditing(true);
             }} icon="edit" />
           <ActionButton size="compact"
             type="button"
             aria-label={`Salvar cadastro de ${kid.name}`}
-            disabled={isReadOnly}
-            onClick={(e) => {
+            disabled={!isEditing || saving}
+            onClick={async (e) => {
               e.preventDefault();
-              updateKid({
+              if (saving) return;
+              setSaving(true);
+              const saved = await updateKid({
                 id: kid.id,
                 treatment: careActive,
                 name,
@@ -148,7 +169,9 @@ function KidList({ kid, updateKid, deleteKid }){
                 parent,
                 note
               });
-              setReadOnly(true);
+              setSaving(false);
+              if (saved) setEditing(false);
+              else firstField.current?.focus();
             }} icon="save" variant="success" />
           <ActionButton size="compact"
             type="button"
@@ -157,7 +180,7 @@ function KidList({ kid, updateKid, deleteKid }){
               e.preventDefault();
               deleteKid(kid.id);
             }} icon="delete" variant="danger" />
-        </td>
+        </DataCell>
       </tr>
     )
 }

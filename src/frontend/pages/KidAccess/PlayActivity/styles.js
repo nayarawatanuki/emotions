@@ -40,7 +40,7 @@ export const Answers = styled.fieldset`
 `;
 
 export const Answer = styled.button`
-    min-height: 30px;
+    min-height: 44px;
     min-width: 0;
     overflow-wrap: anywhere;
     border: 5px double #ae8625;

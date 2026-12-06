@@ -1,5 +1,5 @@
 import { ActionButton } from '../ActionButton';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const Table = styled.table`
@@ -7,9 +7,49 @@ const Table = styled.table`
     margin-top: 4%;
     text-align: center;
 
+    .table-cell-label {
+        display: none;
+    }
+
+    @media (max-width: 95rem) {
+        &[data-compact-rows], &[data-compact-rows] tbody {
+            display: block;
+            width: 100%;
+        }
+
+        &[data-compact-rows] thead {
+            position: absolute;
+            inline-size: 1px;
+            block-size: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        &[data-compact-rows] tbody > tr {
+            display: block;
+            margin-block-end: 0.75rem;
+        }
+
+        &[data-compact-rows].table td {
+            display: block;
+            text-align: start;
+            overflow-wrap: anywhere;
+        }
+
+        &[data-compact-rows] :is(input, img) {
+            max-inline-size: 100%;
+        }
+
+        &[data-compact-rows] .table-cell-label {
+            display: block;
+            font-weight: 700;
+        }
+    }
+
     &.table th,
     &.table td {
         vertical-align: middle;
+        overflow-wrap: anywhere;
     }
 `;
 
@@ -18,6 +58,10 @@ const ScrollRegion = styled.div`
     inline-size: 100%;
     max-inline-size: 100%;
     overflow-x: auto;
+
+    &:focus-visible {
+        outline-offset: -3px;
+    }
 
     .btn {
         min-inline-size: 24px;
@@ -33,34 +77,61 @@ const Pagination = styled.nav`
     gap: 0.5rem;
 `;
 
+export function DataCell({ label, children }) {
+    return (
+        <td role="cell">
+            <span className="table-cell-label" aria-hidden="true">{label}</span>
+            {children}
+        </td>
+    );
+}
+
 const pageSize = 10;
 
-export default function DataTable({ title, columns, rows, renderRow, loading, error, emptyMessage }) {
+export default function DataTable({ title, columns, rows, renderRow, loading, error, emptyMessage, compactRows = false }) {
     const [requestedPage, setPage] = useState(1);
+    const scrollRegion = useRef(null);
+    const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
+    const hasRows = !loading && !error && rows.length > 0;
+
+    useEffect(() => {
+        if (!hasRows) return;
+
+        const region = scrollRegion.current;
+        const updateOverflow = () => setHasHorizontalOverflow(region.scrollWidth > region.clientWidth);
+        const observer = new ResizeObserver(updateOverflow);
+        observer.observe(region);
+        observer.observe(region.firstElementChild);
+        updateOverflow();
+
+        return () => observer.disconnect();
+    }, [hasRows]);
+
     const pages = Math.max(1, Math.ceil(rows.length / pageSize));
     const page = Math.min(requestedPage, pages);
     if (!loading && !error && page !== requestedPage) setPage(page);
 
-    if (loading || error || !rows.length) {
+    if (!hasRows) {
         return <p role={error ? 'alert' : 'status'}>{loading ? 'Carregando…' : error || emptyMessage}</p>;
     }
 
     const start = (page - 1) * pageSize;
     return (
         <>
-            <ScrollRegion className="table-responsive" role="region" aria-label={title} tabIndex={0}>
-            <Table className="table table-selectable">
+            <ScrollRegion className="table-responsive" role="region" aria-label={title}
+                ref={scrollRegion} tabIndex={!compactRows && hasHorizontalOverflow ? 0 : -1}>
+            <Table className="table table-selectable" role="table" data-compact-rows={compactRows || undefined}>
                 <caption className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>{title}</caption>
-                <thead>
-                    <tr>
+                <thead role="rowgroup">
+                    <tr role="row">
                         {columns.map((column) => (
-                            <th key={column} scope="col">
+                            <th role="columnheader" key={column} scope="col">
                                 {column === 'Ações' ? <span className="sr-only">{column}</span> : column}
                             </th>
                         ))}
                     </tr>
                 </thead>
-                <tbody>{rows.slice(start, start + pageSize).map(renderRow)}</tbody>
+                <tbody role="rowgroup">{rows.slice(start, start + pageSize).map(renderRow)}</tbody>
             </Table>
             </ScrollRegion>
             {pages > 1 && (

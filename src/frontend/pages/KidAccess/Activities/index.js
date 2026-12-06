@@ -36,9 +36,14 @@ export default function KidActivities() {
         return () => { active = false; };
     }, [kidId, kidName]);
 
+    const profileName = kid?.name;
+    const heading = profileName === 'Criança'
+        ? 'Atividades da Criança'
+        : profileName ? `Atividades de ${profileName}` : 'Atividades';
+
     return (
         <App>
-            <PageHeader title={kid?.name ? `Atividades de ${kid.name}` : 'Atividades'} heading />
+            <PageHeader title={heading} heading />
             <Container>
                 <Content>
                     {kid && (

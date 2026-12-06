@@ -12,6 +12,22 @@ import GlobalStyle from '../../../global/styles';
 import { Container, Content, Answer, Answers, ActivityImage, FinishActions } from './styles';
 import { useActivityContext } from "../../../context/activityContext";
 
+const arrowSteps = new Map([
+  ['ArrowLeft', -1], ['ArrowUp', -1], ['ArrowRight', 1], ['ArrowDown', 1],
+]);
+
+function moveAnswerFocus(event) {
+  const step = arrowSteps.get(event.key);
+  if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const answers = Array.from(event.currentTarget.querySelectorAll('button:not(:disabled):not([aria-disabled="true"])'));
+  const current = answers.indexOf(event.target);
+  if (current < 0) return;
+
+  event.preventDefault();
+  answers[(current + step + answers.length) % answers.length].focus();
+}
+
 function rewardConfetti() {
   const content = document.createElement('div');
   const confetti = document.createElement('div');
@@ -33,6 +49,25 @@ function rewardConfetti() {
   });
   content.append(confetti, toggle);
   return content;
+}
+
+function handleRewardKey(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    swal.close();
+    return;
+  }
+
+  if (event.key !== 'Tab') return;
+  const dialog = document.querySelector('.tcc-reward-modal');
+  if (!dialog?.contains(document.activeElement)) return;
+  const controls = [...dialog.querySelectorAll('button:not([disabled])')]
+    .filter(button => button.getClientRects().length > 0);
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (!first || document.activeElement !== (event.shiftKey ? first : last)) return;
+  event.preventDefault();
+  (event.shiftKey ? last : first).focus();
 }
 
 function PlayActivity() {
@@ -99,9 +134,11 @@ function PlayActivity() {
         dialog?.setAttribute('aria-modal', 'true');
         dialog?.setAttribute('aria-label', reward.message || 'Recompensa');
         dialog?.querySelector('.swal-icon img')?.setAttribute('alt', 'Imagem da recompensa');
+        document.addEventListener('keydown', handleRewardKey, true);
         try {
           await closed;
         } finally {
+          document.removeEventListener('keydown', handleRewardKey, true);
           dialog?.removeAttribute('role');
           dialog?.removeAttribute('aria-modal');
           dialog?.removeAttribute('aria-label');
@@ -166,7 +203,7 @@ function PlayActivity() {
                   chooseAnswer(answer);
                 }}
               />
-              <Answers aria-label="Qual é a emoção?">
+              <Answers aria-label="Qual é a emoção?" onKeyDown={moveAnswerFocus}>
                 {[activity.response1, activity.response2, activity.response3].map((answer, index) => (
                   <Answer key={index} type="button" aria-disabled={busy}
                     onClick={() => chooseAnswer(answer)}

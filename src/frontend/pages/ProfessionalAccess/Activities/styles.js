@@ -27,5 +27,10 @@ export const Content = styled.div`
     border-radius: 10px;
     box-shadow: 20px 20px 0px rgba(0, 0, 0, 0.1);
     padding: 30px;
+
+    @media (max-width: 48rem) {
+        width: 100%;
+        padding: clamp(1rem, 4vw, 1.875rem);
+    }
     resize: auto;
 `;
