@@ -1,3 +1,13 @@
+/* Keep the reward controls legible from the moment the dialog opens. */
+.swal-overlay:has(.tcc-reward-modal) {
+    transition: none;
+}
+
+.swal-overlay--show-modal .swal-modal.tcc-reward-modal {
+    animation: none;
+    transition: none;
+}
+
 .swal-modal.tcc-reward-modal {
     position: relative;
     max-height: calc(100vh - 2rem);
@@ -31,7 +41,7 @@
 .tcc-reward-modal .swal-button--confirm {
     background: #fff;
     color: #11626d;
-    border: 2px solid #1ca3b5;
+    border: 2px solid currentColor;
 }
 
 .tcc-reward-modal .swal-button--confirm:focus {
@@ -46,19 +56,17 @@
 .tcc-reward-modal .swal-button--confirm:hover,
 .tcc-reward-modal .swal-button--confirm:focus-visible {
     background: #edf8f7;
-    border-color: #11626d;
     color: #105964;
 }
 
 .tcc-reward-modal .swal-button--confirm:active {
     background: #dcefeb;
-    border-color: #105964;
     color: #0e4d57;
 }
 
 .tcc-reward-modal .tcc-confetti-toggle {
     position: relative;
-    min-height: 32px;
+    min-height: 44px;
     margin-top: .5rem;
     padding: .25rem .65rem;
     background: #fff;
