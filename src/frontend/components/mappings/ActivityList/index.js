@@ -1,4 +1,4 @@
-import { pageRoutes } from '../../../../routes';
+import { pageRoutes } from '../../../../routes.mjs';
 import { ActionButton } from '../../ActionButton';
 import React, { useState } from "react";
 import swal from "sweetalert";

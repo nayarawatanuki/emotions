@@ -12,7 +12,6 @@ const KidProvider = ({ children }) => {
         const savedKid = window.sessionStorage.getItem('kid');
         if(savedKid) {
             const {id, name, photo} = JSON.parse(savedKid);
-            console.log('id: ', id, name, photo);
             setKidId(id);
             setKidName(name);
             setKidPhoto(photo);

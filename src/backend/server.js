@@ -23,6 +23,10 @@ if (demoMode) {
 
 app.use(demoMode ? cors({ origin: origin || false, credentials: true }) : cors());
 if (demoMode) app.use(requestOrigin);
+app.use((_req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
@@ -52,13 +56,23 @@ const frontendBuild = path.resolve(__dirname, '../../build');
 const frontendIndex = path.join(frontendBuild, 'index.html');
 if (existsSync(frontendIndex)) {
     app.use(express.static(frontendBuild));
-    app.get('*', (req, res, next) => {
+    app.get('/{*path}', (req, res, next) => {
         if (req.path.startsWith('/api/') || req.path === '/api' ||
             req.path.startsWith(activityMedia.urlPath + '/') ||
             req.path.startsWith('/kidPhoto/')) return next();
         return res.sendFile(frontendIndex);
     });
 }
+
+app.use((error, _req, res, next) => {
+    if (res.headersSent) return next(error);
+    if (error.code === 'LIMIT_FILE_SIZE') return res.sendStatus(413);
+    const status = error.status;
+    if (Number.isInteger(status) && status >= 400 && status < 500) {
+        return res.sendStatus(status);
+    }
+    return res.sendStatus(500);
+});
 
 app.listen(process.env.PORT || 3000, process.env.BIND_HOST || 'localhost', () => {
     console.log('server start');

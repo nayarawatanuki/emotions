@@ -1,5 +1,5 @@
 import { DataCell } from '../../DataTable';
-import { pageRoutes } from '../../../../routes';
+import { pageRoutes } from '../../../../routes.mjs';
 import { legacyMediaUrl } from '../../../services/api';
 import { ActionButton } from '../../ActionButton';
 import React, { useEffect, useRef, useState } from "react";

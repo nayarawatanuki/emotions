@@ -1,4 +1,4 @@
-import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes';
+import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import { ActionButton, FormActions } from '../../../components/ActionButton';
 import swal from 'sweetalert';

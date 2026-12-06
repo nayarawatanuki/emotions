@@ -1,4 +1,4 @@
-import { apiRoutes, routeWithParams } from '../../../../routes';
+import { apiRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import React, { useEffect, useState } from 'react';
 

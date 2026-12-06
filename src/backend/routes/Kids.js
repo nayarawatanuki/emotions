@@ -1,9 +1,9 @@
-const { apiRoutes } = require('../../routes');
+const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
 
 const multer = require('multer');
-const multerConfig = require("../connection/AWS/kidPhoto/multer");
+const { kidPhotoUpload } = require('../connection/localUploads');
 
 const kids = require("../controllers/KidController");
 
@@ -14,13 +14,12 @@ routes.get(apiRoutes.kid, kids.listOne);
 
 routes.post(apiRoutes.kidLogin, kids.login);
 
-routes.post(apiRoutes.kids, multer(multerConfig).single("photo"), (req, res) => {
+routes.post(apiRoutes.kids, multer(kidPhotoUpload).single("photo"), (req, res) => {
     
-    const { key, location } = req.file || {};
-    const photo = location || (key && `/kidPhoto/${encodeURIComponent(key)}`);
+    const { filename: key } = req.file || {};
+    const photo = (key && `/kidPhoto/${encodeURIComponent(key)}`);
     if (!photo) return res.status(400).json({ error: 'Image required' });
     const { treatment: careActive, name, user, code, rate: grade, birth, parent, note } = req.body;
-    //console.log("test ", req.body)
 
     const Kid = require("../models/Kid");
 

@@ -20,10 +20,10 @@ module.exports = {
 
         const activity = await Activity.findOne({ where: { id: activityId } });
         if (activity === null) {
-            console.log('Not found!');
+
         } else {
-            //console.log(kid instanceof Kid); // true
-            console.log(activity); // 'My Title'
+
+
         }
 
         return res.json(activity);
@@ -38,7 +38,6 @@ module.exports = {
             name, emotion, response1, response2, response3, status
         } = req.body;
 
-        console.log('controller update kid', req.params, req.body)
         try {
             const activity = await Activity.update({
                 name, emotion, response1, response2, response3, status
@@ -54,7 +53,7 @@ module.exports = {
             return res.json(activity);
 
         } catch (error) {
-            console.log(error.message);
+
             res.json({
                 error: true
             });
@@ -64,7 +63,6 @@ module.exports = {
     async delete(req, res) {
         const { activity_id: id } = req.params;
 
-        console.log('controller delete activity', req.params)
         try {
             const activity = await Activity.destroy({
                 where: {
@@ -73,7 +71,7 @@ module.exports = {
             });
             return res.json(activity);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
     }
