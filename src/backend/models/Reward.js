@@ -6,7 +6,8 @@ class Reward extends Model {
             photo: DataTypes.STRING,
             message: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'rewards',
         })
     }
 
