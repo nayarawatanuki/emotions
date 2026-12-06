@@ -52,7 +52,10 @@ routes.get('/kids/:kid_id/activity-results', ownChild, handle(async (req, res) =
     });
     return res.json([...results, ...(req.legacySession.results?.values() || [])]);
 }));
-routes.get('/activities/:activity_id', ownActivity, handle(async (req, res) => {
+routes.get('/activities/:activity_id', handle(async (req, res) => {
+    const { role, id } = req.legacySession;
+    if (role !== 'professional' && id !== childId) return res.sendStatus(404);
+
     const activity = await Activity.findOne({ where: { id: req.params.activity_id, kid_id: childId } });
     return activity ? res.json(withProgress(activity, req.legacySession)) : res.sendStatus(404);
 }));
@@ -63,8 +66,12 @@ routes.get('/activities/:activity_id/rewards', ownActivity, handle(async (req, r
     });
     return res.json(rewards);
 }));
-routes.post('/activities/:activity_id/results', ownActivity, handle(async (req, res) => {
-    const { response, tries, time } = req.body;
+routes.post('/activities/:activity_id/results', handle(async (req, res) => {
+    const session = req.legacySession;
+    if (session.role !== 'child') return res.sendStatus(403);
+    if (session.id !== childId) return res.sendStatus(404);
+
+    const { response, tries, time } = req.body || {};
     if (typeof response !== 'string' || !Number.isSafeInteger(tries) || tries < 1 ||
         !Number.isSafeInteger(time) || time < 0) return res.sendStatus(400);
 
@@ -74,7 +81,7 @@ routes.post('/activities/:activity_id/results', ownActivity, handle(async (req, 
         return res.sendStatus(400);
     }
 
-    const results = req.legacySession.results ??= new Map();
+    const results = session.results ??= new Map();
     if (activity.status === 'realizada' || results.has(activity.id)) return res.sendStatus(409);
     const result = {
         id: -activity.id, activity_id: activity.id, response, tries, time,

@@ -8,6 +8,8 @@ const kidPhotoDirectory = path.join(root, 'kidPhoto');
 const activityImageDirectory = path.join(root, 'activityImage');
 const historicalActivityDirectory = path.join(root, 'taskImage');
 
+const maxImageSize = 5 * 1024 * 1024;
+
 const extensions = new Map([
     ['image/jpeg', '.jpg'],
     ['image/jpg', '.jpg'],
@@ -18,6 +20,7 @@ const extensions = new Map([
 
 function localImages(directory) {
     return {
+        limits: { fileSize: maxImageSize },
         storage: multer.diskStorage({
             destination: (_request, _file, done) => {
                 mkdir(directory, { recursive: true }, (error) => done(error, directory));
@@ -27,7 +30,9 @@ function localImages(directory) {
             },
         }),
         fileFilter: (_request, file, done) => {
-            if (!extensions.has(file.mimetype)) return done(new Error('Invalid file type.'));
+            if (!extensions.has(file.mimetype)) {
+                return done(Object.assign(new Error('Invalid file type.'), { status: 415 }));
+            }
             return done(null, true);
         },
     };

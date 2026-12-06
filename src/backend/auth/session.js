@@ -4,7 +4,7 @@ const Kid = require('../models/Kid');
 const Reward = require('../models/Reward');
 
 const production = process.env.NODE_ENV === 'production';
-const origin = process.env.LEGACY_FRONTEND_ORIGIN || (!production && 'http://localhost:3000');
+const origin = process.env.LEGACY_FRONTEND_ORIGIN || (!production && 'http://localhost:3001');
 const cookieName = production ? '__Host-emotions_legacy' : 'emotions_legacy';
 const cookieOptions = { httpOnly: true, secure: production, sameSite: 'strict', path: '/' };
 const lifetime = 60 * 60 * 1000;
