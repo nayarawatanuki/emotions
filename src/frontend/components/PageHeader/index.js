@@ -36,6 +36,9 @@ const HeaderTitle = styled.h1`
   overflow-wrap: anywhere;
 
   &:is(a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
     color: inherit;
   }
 

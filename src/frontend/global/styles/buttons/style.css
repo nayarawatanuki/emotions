@@ -10,7 +10,7 @@
     min-block-size: 44px;
     max-inline-size: 100%;
     padding: 0.55rem 0.9rem;
-    border: 2px solid #237484;
+    border: 2px solid currentColor;
     border-radius: 0.65rem;
     background: #edf7f8;
     color: #153f48;
@@ -30,7 +30,6 @@
 #legacy-content .button-success,
 #legacy-content .button-save,
 #legacy-content .btn-success {
-    border-color: #38774f;
     background: #eaf6ed;
     color: #234e33;
 }
@@ -38,13 +37,11 @@
 #legacy-content .button-danger,
 #legacy-content .btn-danger,
 .swal-modal .swal-button--danger {
-    border-color: #a33d52;
     background: #fff0f3;
     color: #792d3c;
 }
 
 #legacy-content .btn-warning {
-    border-color: #8a6329;
     background: #fff4db;
     color: #654414;
 }
@@ -56,7 +53,7 @@
 
 #legacy-content :is(.button, .btn, .legacy-disclosure):focus-visible,
 .swal-modal .swal-button:focus-visible {
-    outline: 3px solid #003841;
+    outline: 3px solid var(--theme-accent);
     outline-offset: 3px;
     box-shadow: none;
 }

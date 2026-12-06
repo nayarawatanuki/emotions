@@ -65,16 +65,20 @@ export const EmotionPieces = styled.div`
 export const AccessLink = styled(Link)`
     display: block;
     padding: 0.75rem 1rem;
-    border: 1px solid #537b83;
+    appearance: none;
+    border: 2px solid var(--theme-accent);
     border-radius: 0.6rem;
-    color: #23434a;
+    color: var(--theme-accent);
     font-weight: 600;
     text-align: center;
     text-decoration: none;
+    background: #fff;
+    font-family: inherit;
+    font-size: inherit;
 
     &:hover {
-        background: #eaf3f4;
-        color: #23434a;
+        background: #edf5f4;
+        color: var(--theme-accent);
         text-decoration: none;
     }
 `;
