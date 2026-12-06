@@ -10,6 +10,7 @@ export const Preview = styled.img`
 `;
 
 export const Input = styled.input`
+    min-block-size: 44px;
     font: inherit;
     color: inherit;
 `;

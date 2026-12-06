@@ -82,9 +82,14 @@ function Activities() {
     }
 
   
+    const profileName = kid_name;
+    const heading = profileName === 'Criança'
+        ? 'Atividades da Criança'
+        : profileName ? `Atividades de ${profileName}` : 'Atividades';
+
     return (
         <App>
-            <PageHeader title={kid_name ? `Atividades de ${kid_name}` : 'Atividades'} titleRef={title} />
+            <PageHeader title={heading} titleRef={title} />
 
             <Container>
                 <Content>
