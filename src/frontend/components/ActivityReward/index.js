@@ -6,6 +6,7 @@ import './styles.css';
 function ActivityReward({ title, rewards, celebrate, buttonLabel, onClose }) {
   const dialog = useRef(null);
   const heading = useRef(null);
+  const closeButton = useRef(null);
   const headingId = useId();
 
   useEffect(() => {
@@ -13,8 +14,14 @@ function ActivityReward({ title, rewards, celebrate, buttonLabel, onClose }) {
     heading.current.focus();
   }, []);
 
+  function keepFocusInReward(event) {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    closeButton.current.focus();
+  }
+
   return (
-    <dialog ref={dialog} className="legacy-dialog activity-reward" aria-labelledby={headingId} onClose={onClose}>
+    <dialog ref={dialog} className="legacy-dialog activity-reward" aria-labelledby={headingId} onClose={onClose} onKeyDown={keepFocusInReward}>
       {celebrate && (
         <div className="activity-confetti" aria-hidden="true">
           <span />
@@ -29,7 +36,7 @@ function ActivityReward({ title, rewards, celebrate, buttonLabel, onClose }) {
         </section>
       ))}
       <footer className="activity-reward-footer">
-        <button type="button" className="activity-reward-button" onClick={() => dialog.current.close()}>
+        <button type="button" className="activity-reward-button" ref={closeButton} onClick={() => dialog.current.close()}>
           {buttonLabel}
         </button>
       </footer>

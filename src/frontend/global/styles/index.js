@@ -6,14 +6,24 @@ import './buttons/style.css';
 import './dialog.css';
 
 export default createGlobalStyle`
+    .form-check > label[for] {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+    }
+
+    :root {
+        --theme-accent: #175b4b;
+    }
+
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
     }
 
-    :focus-visible {
-        outline: 3px solid #003841;
+    body :focus-visible {
+        outline: 3px solid var(--theme-accent);
         outline-offset: 3px;
         scroll-margin-block: 1rem;
     }
@@ -36,6 +46,10 @@ export default createGlobalStyle`
     }
 
 
+    #legacy-content:focus {
+        outline: none;
+    }
+
     .legacy-skip-link {
         position: absolute;
         top: 0.5rem;
@@ -44,7 +58,7 @@ export default createGlobalStyle`
         transform: translateY(-200%);
         padding: 0.65rem 1rem;
         background: #fff;
-        color: #003841;
+        color: var(--theme-accent);
     }
 
     .legacy-skip-link:focus {
@@ -79,7 +93,7 @@ export default createGlobalStyle`
     }
 
     @media (forced-colors: active) {
-        :focus-visible {
+        body :focus-visible {
             outline-color: Highlight;
         }
     }

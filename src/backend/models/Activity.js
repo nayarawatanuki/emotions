@@ -12,7 +12,8 @@ class Activity extends Model {
             image_description: DataTypes.TEXT,
             status: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'activities',
         })
     }
 

@@ -37,7 +37,7 @@
 }
 
 .activity-reward-button:focus-visible {
-  outline: 2px solid #153447;
+  outline: 2px solid var(--theme-accent);
   outline-offset: 3px;
 }
 

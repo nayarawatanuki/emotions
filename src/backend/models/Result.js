@@ -7,7 +7,8 @@ class Result extends Model {
             tries: DataTypes.STRING,
             time: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'results',
         })
     }
 

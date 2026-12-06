@@ -32,7 +32,7 @@ export const Answer = styled.button`
     min-height: 48px;
     max-width: 100%;
     padding: 0.5rem 0.9rem;
-    border: 2px solid var(--emotion-border, #537b83);
+    border: 2px solid var(--theme-accent);
     border-radius: 0.8rem;
     background: var(--emotion-background, #edf7f8);
     color: #203237;
@@ -47,19 +47,19 @@ export const Answer = styled.button`
         line-height: 1;
     }
 
-    &[data-emotion='joy'] { --emotion-background: #fff3cd; --emotion-border: #875a13; }
-    &[data-emotion='anger'] { --emotion-background: #ffe9e7; --emotion-border: #9b3c38; }
-    &[data-emotion='sadness'] { --emotion-background: #e8f1ff; --emotion-border: #345e93; }
-    &[data-emotion='fear'] { --emotion-background: #f2eaff; --emotion-border: #694b95; }
-    &[data-emotion='surprise'] { --emotion-background: #ffefdf; --emotion-border: #8c4c23; }
-    &[data-emotion='disgust'] { --emotion-background: #e9f5dd; --emotion-border: #4a682a; }
+    &[data-emotion='joy'] { --emotion-background: #fff3cd; }
+    &[data-emotion='anger'] { --emotion-background: #ffe9e7; }
+    &[data-emotion='sadness'] { --emotion-background: #e8f1ff; }
+    &[data-emotion='fear'] { --emotion-background: #f2eaff; }
+    &[data-emotion='surprise'] { --emotion-background: #ffefdf; }
+    &[data-emotion='disgust'] { --emotion-background: #e9f5dd; }
 
     &:is(button) {
         cursor: pointer;
     }
 
     &:is(button):hover {
-        box-shadow: inset 0 0 0 1px currentColor;
+        box-shadow: inset 0 0 0 1px var(--theme-accent);
     }
 
     &[aria-disabled='true'] {

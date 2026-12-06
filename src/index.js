@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Switch, Route, useLocation } from 'react-router-dom';
 import App from './App';
+import useArrowNavigation from './frontend/global/useArrowNavigation';
 import GlobalStyle from './frontend/global/styles';
 import PageHeader from './frontend/components/PageHeader';
 import { Card, Container } from './frontend/global/styles/card';
@@ -40,11 +41,17 @@ const pageTitles = {
 };
 
 function PageTitle() {
+  useArrowNavigation('legacy-content');
   const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
     const route = pathname.replace(/\/$/, '').toLowerCase() || '/';
     document.title = `${pageTitles[route] || 'Página não encontrada'} — Emotions`;
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      document.getElementById('legacy-content')?.focus();
+    }
   }, [pathname]);
 
   return null;

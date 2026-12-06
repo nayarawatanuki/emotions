@@ -48,7 +48,7 @@ function limitLogin(req, res, next) {
     return next();
 }
 
-function startSession(req, res, role, id) {
+function startSession(req, res, role, id, payload = id) {
     const now = Date.now();
     prune(sessions, now);
     sessions.delete(cookieToken(req));
@@ -57,7 +57,7 @@ function startSession(req, res, role, id) {
     sessions.set(token, { role, id, expires: now + lifetime });
     res.cookie(cookieName, token, { ...cookieOptions, maxAge: lifetime });
     res.set('Cache-Control', 'no-store');
-    return res.json(id);
+    return res.json(payload);
 }
 
 function endSession(req, res) {

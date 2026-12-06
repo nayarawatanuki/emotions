@@ -21,7 +21,7 @@ function moveAnswerFocus(event) {
   const step = arrowSteps.get(event.key);
   if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-  const answers = Array.from(event.currentTarget.querySelectorAll('button:not([aria-disabled="true"])'));
+  const answers = Array.from(event.currentTarget.querySelectorAll('button:not(:disabled):not([aria-disabled="true"])'));
   const current = answers.indexOf(event.target);
   if (current < 0) return;
 
@@ -35,7 +35,7 @@ export default function EmotionActivity({ activity, getAnswerProps, imageEvents 
   return (
     <>
       <Heading>Associe a emoção à imagem</Heading>
-      <p>Arraste ou clique na emoção que combina com a imagem. Se usar o teclado, vá até a opção com Tab e pressione Enter.</p>
+      <p>Arraste ou clique na emoção que combina com a imagem. No teclado, use Tab para chegar às opções, as setas para navegar e Enter para responder.</p>
       {activity.image && (
         <ActivityImage src={legacyMediaUrl(activity.image)}
           alt={activity.image_description || 'Imagem da atividade sem descrição disponível.'}
