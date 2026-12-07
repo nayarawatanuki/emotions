@@ -5,18 +5,19 @@ const versions = {
 const launcher = new URL(document.currentScript.src);
 const probeTimeoutMs = 3500;
 
-function oracleResponds(versionUrl) {
-  return new Promise(resolve => {
-    const image = new Image();
-    const timer = setTimeout(() => resolve(false), probeTimeoutMs);
-    const finish = available => {
-      clearTimeout(timer);
-      resolve(available);
-    };
-    image.onload = () => finish(true);
-    image.onerror = () => finish(false);
-    image.src = new URL('spectrum-ribbon.png?probe=' + Date.now(), versionUrl).href;
-  });
+async function oracleResponds(versionUrl) {
+  try {
+    // The public demos are cross-origin. This probe checks connectivity only.
+    await fetch(versionUrl, {
+      mode: 'no-cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(probeTimeoutMs),
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function openVersion(version, fromLauncher = false) {
