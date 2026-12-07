@@ -1,10 +1,13 @@
 <h1 align="center">
-  <img src="https://nayarawatanuki.github.io/emotions/spectrum-ribbon.png#vitrinedev" width="80" alt="Fitinha colorida do Emotions">
+  <img src="https://nayarawatanuki.github.io/emotions/spectrum-ribbon.png" width="80" alt="Fitinha colorida do Emotions">
   <br>
   Emotions 🦋🩵
 </h1>
 
 <p align="center"><strong>Cada emoção, uma descoberta.</strong> ✨</p>
+
+> **Você está na branch de modernização (`chore/typescript-migration`).** Esta versão reúne a implementação em TypeScript em andamento.
+> [Repositório principal · `main`](https://github.com/nayarawatanuki/emotions/tree/main)
 
 ### Índice
 
@@ -37,7 +40,7 @@ consulta os resultados.
 | **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
 | **Modernização** | Nova implementação em TypeScript. Já inclui a base de autenticação, a ativação por convite, a administração de profissionais e o cadastro de crianças. A migração de atividades, recompensas e resultados segue em andamento. |
 
-Acompanhe a modernização pelo [roteiro técnico](MIGRATION.md) e pela
+Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawatanuki/emotions/blob/chore/typescript-migration/MIGRATION.md) e pela
 [issue Reviving Emotions 🦋🩵](https://github.com/nayarawatanuki/emotions/issues/2).
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
@@ -73,10 +76,10 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
 
-O GitHub Pages hospeda a vitrine. As demos rodam por HTTPS na Oracle Cloud
-e usam as bases privadas `emotions_legacy` e `emotions_tcc`, com um usuário
-MySQL por aplicação. Os ajustes implantados nas duas demos ainda aguardam
-revisão nas branches do GitHub.
+O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
+cada demo abre sua versão conectada a uma base MySQL privada. Quando o
+servidor fica indisponível, a vitrine abre as mesmas telas com dados de
+exemplo. O acesso público à demo dispensa login no console da Oracle.
 
 ## :rocket: Abrir e rodar o projeto
 
@@ -121,7 +124,7 @@ executar a **modernização** localmente, use **Node.js 24** e **Yarn Classic
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy e Legacy TCC:** React, React Router, Express, Sequelize e MySQL.
+- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
   TypeORM e MySQL.
 - **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
