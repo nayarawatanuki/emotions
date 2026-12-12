@@ -12,7 +12,8 @@
 .brand-mark {
   width: 42px;
   height: 42px;
-  color: #225f5b;
+  flex: none;
+  object-fit: contain;
 }
 
 .brand-dot {
