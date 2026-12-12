@@ -56,6 +56,6 @@
     "vitest": "^4.1.2"
   },
   "resolutions": {
-    "@nestjs/cli/minimatch": "11.0.3"
+    "@nestjs/cli/minimatch": "11.0.12"
   }
 }
