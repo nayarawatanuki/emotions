@@ -1,30 +1,35 @@
+const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
 
 const multer = require('multer');
-const { taskImageUpload, saveWithImage } = require('../connection/localUploads');
+const { activityImageUpload } = require('../connection/localUploads');
 
 const RewardController = require('../controllers/RewardController');
-const Task = require('../models/Task');
+const Activity = require("../models/Activity");
 const Reward = require('../models/Reward');
 
 //FUNCTIONS
-routes.get('/tasks/:task_id/listRewards',  RewardController.list);
+routes.get(apiRoutes.activityRewards,  RewardController.list);
 
-routes.post('/tasks/:task_id/createdReward', multer(taskImageUpload).single('photo'), async (req, res) => {
+routes.post(apiRoutes.activityRewards, multer(activityImageUpload).single("photo"), async (req, res) => {
+
+    const { filename: key } = req.file || {};
+    const photo = (key && `/activityImage/${encodeURIComponent(key)}`);
+    if (!photo) return res.status(400).json({ error: 'Image required' });
+    const { activity_id: activityId } = req.params;
     const { message } = req.body;
-    const { task_id } = req.params;
-    const reward = await saveWithImage(req, '/taskImage', async (photo) => {
-        if (!await Task.findByPk(task_id)) {
-            throw Object.assign(new Error('Task not found.'), { status: 400 });
-        }
-        return Reward.create({ task_id, photo, message });
-    });
-    return res.json(reward);
-});
 
-routes.put('/updatedTaskReward/:id', RewardController.update);
+    try {
+        if (!await Activity.findByPk(activityId)) return res.status(404).json({ error: 'Activity not found' });
+        return res.json(await Reward.create({ activity_id: activityId, photo, message }));
+    } catch {
+        return res.status(400).json({ error: 'Could not save reward' });
+    }
+})
 
-routes.delete('/deletedTaskReward/:id', RewardController.delete);
+routes.put(apiRoutes.reward, RewardController.update);
+
+routes.delete(apiRoutes.reward, RewardController.delete);
 
 module.exports = routes;

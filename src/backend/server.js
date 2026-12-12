@@ -1,20 +1,28 @@
+const activityMedia = require('./connection/activityMedia');
 require('dotenv').config();
 
 const express = require('express');
-const { kidPhotoDirectory, taskImageDirectory } = require("./connection/localUploads");
+const path = require("path");
+const { existsSync } = require('node:fs');
 const cors = require('cors');
 require('./db');
+const { origin, requestOrigin, authenticated, ownMedia, endSession } = require('./auth/session');
 
-const routesAdmin = require('./routes/Admins');
-const routesKid = require('./routes/Kids');
-const routesTask = require('./routes/Tasks');
-const routesTaskView = require('./routes/TaskView');
-const routesTaskReward = require('./routes/Rewards');
-const routesTaskResult = require('./routes/Results');
+const administratorRoutes = require('./routes/Administrators');
+const kidRoutes = require("./routes/Kids");
+const activityRoutes = require("./routes/Activities");
+const activityRewardRoutes = require('./routes/Rewards');
+const activityResultRoutes = require('./routes/Results');
 
 const app = express();
+const demoMode = process.env.EMOTIONS_DEMO_MODE === 'true';
+if (demoMode) {
+    if (!origin) throw new Error('LEGACY_FRONTEND_ORIGIN is required for demonstration mode');
+    app.set('trust proxy', 'loopback');
+}
 
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3001' }));
+app.use(demoMode ? cors({ origin: origin || false, credentials: true }) : cors());
+if (demoMode) app.use(requestOrigin);
 app.use((_req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
     next();
@@ -23,27 +31,49 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
     "/kidPhoto",
-    express.static(kidPhotoDirectory)
+    ...(demoMode ? [authenticated, ownMedia] : []),
+    express.static(path.resolve(__dirname, "./uploads/images/kidPhoto"))
 );
 app.use(
-    "/taskImage",
-    express.static(taskImageDirectory)
+    activityMedia.urlPath,
+    ...(demoMode ? [authenticated, ownMedia] : []),
+    express.static(activityMedia.directory)
 );
 
-app.use(routesAdmin);
-app.use(routesKid);
-app.use(routesTask);
-app.use(routesTaskView);
-app.use(routesTaskReward);
-app.use(routesTaskResult);
+if (demoMode) app.post('/logout', endSession);
+
+if (demoMode) {
+    app.use('/api', require('./routes/Demo'));
+} else {
+    app.use(administratorRoutes);
+    app.use(kidRoutes);
+    app.use(activityRoutes);
+    app.use(activityRewardRoutes);
+    app.use(activityResultRoutes);
+}
+
+const frontendBuild = path.resolve(__dirname, '../../build');
+const frontendIndex = path.join(frontendBuild, 'index.html');
+if (existsSync(frontendIndex)) {
+    app.use(express.static(frontendBuild));
+    app.get('/{*path}', (req, res, next) => {
+        if (req.path.startsWith('/api/') || req.path === '/api' ||
+            req.path.startsWith(activityMedia.urlPath + '/') ||
+            req.path.startsWith('/kidPhoto/')) return next();
+        return res.sendFile(frontendIndex);
+    });
+}
 
 app.use((error, _req, res, next) => {
     if (res.headersSent) return next(error);
     if (error.code === 'LIMIT_FILE_SIZE') return res.sendStatus(413);
     const status = error.status;
-    return res.sendStatus(Number.isInteger(status) && status >= 400 && status < 500 ? status : 500);
+    if (Number.isInteger(status) && status >= 400 && status < 500) {
+        return res.sendStatus(status);
+    }
+    return res.sendStatus(500);
 });
 
-app.listen(process.env.PORT || 3000, 'localhost', () => {
+app.listen(process.env.PORT || 3000, process.env.BIND_HOST || 'localhost', () => {
     console.log('server start');
 })

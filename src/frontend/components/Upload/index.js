@@ -11,25 +11,26 @@ export default class Upload extends Component {
         }
 
         if(isDragReject) {
-            return <UploadMessage type="error">Arquivo náo suportado</UploadMessage>
+            return <UploadMessage type="error">Arquivo não suportado</UploadMessage>
         }
 
         return <UploadMessage type="success">Solte o arquivo aqui</UploadMessage>
     };
     
     render() {
-        const { onUpload } = this.props;
+        const { id, onUpload, label = 'Escolher imagem' } = this.props;
 
         return (
             <Dropzone accept="image/*" onDropAccepted={onUpload} multiple={false} maxFiles={1}>
                 { ({ getRootProps, getInputProps, isDragActive, isDragReject}) => (
                     <DropContainer
-                        {...getRootProps()}
+                        {...getRootProps({ role: 'button', 'aria-labelledby': `${id}-upload-message ${id}-upload-purpose` })}
                         isDragActive={isDragActive}
                         isDragReject={isDragReject}
                     >
-                        <input {... getInputProps()} />
-                        {this.renderDragMessage(isDragActive, isDragReject)}
+                        <input {...getInputProps({ id })} />
+                        <span id={`${id}-upload-purpose`} hidden>{label}</span>
+                        <div id={`${id}-upload-message`}>{this.renderDragMessage(isDragActive, isDragReject)}</div>
                     </DropContainer>
                 ) }
             </Dropzone>
