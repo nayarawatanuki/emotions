@@ -70,7 +70,7 @@ export class ChildrenService {
       .addSelect('account.name', 'name')
       .addSelect('account.username', 'username')
       .addSelect('child.dateOfBirth', 'dateOfBirth')
-      .addSelect('child.treatmentActive', 'treatmentActive')
+      .addSelect('child.careActive', 'treatmentActive')
       .addSelect('child.archivedAt', 'archivedAt')
       .where('professional.accountId = :owner', { owner: context.user.id })
       .andWhere('professional.archivedAt IS NULL')
@@ -99,7 +99,7 @@ export class ChildrenService {
   ): Promise<ChildView> {
     const row = await this.ownedQuery(context, manager)
       .addSelect('child.guardianName', 'guardianName')
-      .addSelect('child.reportedLevel', 'reportedLevel')
+      .addSelect('child.reportedGrade', 'reportedLevel')
       .addSelect('child.notes', 'notes')
       .addSelect('child.photoFileId', 'photoFileId')
       .addSelect(
@@ -173,8 +173,8 @@ export class ChildrenService {
         professionalId: professional.id,
         dateOfBirth: input.dateOfBirth,
         guardianName: input.guardianName,
-        treatmentActive: input.treatmentActive,
-        reportedLevel: input.reportedLevel,
+        careActive: input.careActive,
+        reportedGrade: input.reportedGrade,
         notes: input.notes,
         photoFileId: null,
         archivedAt: null,
@@ -225,8 +225,8 @@ export class ChildrenService {
         await manager.getRepository(ChildEntity).update(child.id, {
           dateOfBirth: input.dateOfBirth,
           guardianName: input.guardianName,
-          treatmentActive: input.treatmentActive,
-          reportedLevel: input.reportedLevel,
+          careActive: input.careActive,
+          reportedGrade: input.reportedGrade,
           notes: input.notes,
           updatedAt: now,
         });

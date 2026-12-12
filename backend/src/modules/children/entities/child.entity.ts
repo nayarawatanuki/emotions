@@ -6,8 +6,8 @@ export interface Child extends RecordFields {
   professionalId: string;
   accountId: string;
   accountRole: 'administrator' | 'professional' | 'child';
-  treatmentActive: boolean;
-  reportedLevel: string | null;
+  careActive: boolean;
+  reportedGrade: string | null;
   dateOfBirth: string;
   guardianName: string;
   notes: string | null;
@@ -28,12 +28,12 @@ export const ChildEntity = new EntitySchema<Child>({
       enum: ['administrator', 'professional', 'child'],
       default: 'child',
     },
-    treatmentActive: {
+    careActive: {
       name: 'treatment_active',
       type: 'boolean',
       default: false,
     },
-    reportedLevel: {
+    reportedGrade: {
       name: 'reported_level',
       type: 'varchar',
       length: 255,

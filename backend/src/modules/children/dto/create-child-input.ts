@@ -5,8 +5,8 @@ export interface CreateChildInput {
   username: string;
   dateOfBirth: string;
   guardianName: string;
-  treatmentActive: boolean;
-  reportedLevel: string | null;
+  careActive: boolean;
+  reportedGrade: string | null;
   notes: string | null;
 }
 function label(value: unknown, optional = false): string | null {
@@ -73,8 +73,8 @@ export function parseCreateChildInput(body: unknown): CreateChildInput {
     username: username!,
     dateOfBirth: body.dateOfBirth,
     guardianName: label(body.guardianName)!,
-    treatmentActive: body.treatmentActive,
-    reportedLevel: label(body.reportedLevel, true),
+    careActive: body.treatmentActive,
+    reportedGrade: label(body.reportedLevel, true),
     notes,
   };
 }

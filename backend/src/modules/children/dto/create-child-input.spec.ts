@@ -11,8 +11,11 @@ const valid = {
 };
 describe('child registration input', () => {
   it('normalizes identity while preserving a civil date and multiline notes', () => {
+    const { treatmentActive, reportedLevel, ...fields } = valid;
     expect(parseCreateChildInput(valid)).toEqual({
-      ...valid,
+      ...fields,
+      careActive: treatmentActive,
+      reportedGrade: reportedLevel,
       name: 'Synthetic child',
       username: 'fixture-child',
       guardianName: 'Synthetic guardian',
@@ -55,6 +58,6 @@ describe('child registration input', () => {
         notes: '🎀'.repeat(2000),
         reportedLevel: ' ',
       }),
-    ).toMatchObject({ reportedLevel: null });
+    ).toMatchObject({ reportedGrade: null });
   });
 });
