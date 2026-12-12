@@ -2,7 +2,7 @@ const express = require('express');
 const routes = express.Router();
 
 const multer = require('multer');
-const multerConfig = require('../connection/AWS/taskImage/multer');
+const { taskImageUpload, saveWithImage } = require('../connection/localUploads');
 
 const RewardController = require('../controllers/RewardController');
 const Task = require('../models/Task');
@@ -11,29 +11,17 @@ const Reward = require('../models/Reward');
 //FUNCTIONS
 routes.get('/tasks/:task_id/listRewards',  RewardController.list);
 
-routes.post('/tasks/:task_id/createdReward', multer(multerConfig).single("photo"), (req, res) => {
-
-    const { location: photo = " "} = req.file;
-    const { message, task_id } = req.body;
-    
-    const task = Task.findByPk(task_id);
-        if(!task) {
-            return res.status(400).json({ error: 'Task not found'});
+routes.post('/tasks/:task_id/createdReward', multer(taskImageUpload).single('photo'), async (req, res) => {
+    const { message } = req.body;
+    const { task_id } = req.params;
+    const reward = await saveWithImage(req, '/taskImage', async (photo) => {
+        if (!await Task.findByPk(task_id)) {
+            throw Object.assign(new Error('Task not found.'), { status: 400 });
         }
-
-    const reward = Reward.create(
-        { task_id, photo, message }
-    ).then((response) => {
-        return res.json(response);
-        
-    }).catch(() => {
-        console.log(err);
-            return res.status(400).json({
-            err: true,
-            message: "erro"
-        }) 
+        return Reward.create({ task_id, photo, message });
     });
-})
+    return res.json(reward);
+});
 
 routes.put('/updatedTaskReward/:id', RewardController.update);
 

@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
-const path = require("path");
+const { kidPhotoDirectory, taskImageDirectory } = require("./connection/localUploads");
 const cors = require('cors');
 require('./db');
 
@@ -14,16 +14,20 @@ const routesTaskResult = require('./routes/Results');
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3001' }));
+app.use((_req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
     "/kidPhoto",
-    express.static(path.resolve(__dirname, "./uploads/images/kidPhoto"))
+    express.static(kidPhotoDirectory)
 );
 app.use(
     "/taskImage",
-    express.static(path.resolve(__dirname, "./uploads/images/taskImage"))
+    express.static(taskImageDirectory)
 );
 
 app.use(routesAdmin);
@@ -33,6 +37,13 @@ app.use(routesTaskView);
 app.use(routesTaskReward);
 app.use(routesTaskResult);
 
-app.listen(3000, () => {
+app.use((error, _req, res, next) => {
+    if (res.headersSent) return next(error);
+    if (error.code === 'LIMIT_FILE_SIZE') return res.sendStatus(413);
+    const status = error.status;
+    return res.sendStatus(Number.isInteger(status) && status >= 400 && status < 500 ? status : 500);
+});
+
+app.listen(process.env.PORT || 3000, 'localhost', () => {
     console.log('server start');
 })

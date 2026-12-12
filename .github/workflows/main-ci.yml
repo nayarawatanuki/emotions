@@ -41,3 +41,7 @@ jobs:
           while IFS= read -r -d '' file; do
             node --check "$file"
           done < <(git ls-files -z -- 'src/backend/*.js')
+      - name: Install pinned dependencies
+        run: yarn install --frozen-lockfile --non-interactive
+      - name: Build historical frontend
+        run: yarn build
