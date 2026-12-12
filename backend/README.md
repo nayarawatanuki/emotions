@@ -2,6 +2,34 @@
 
 API NestJS com TypeScript e Express, organizada por módulos de funcionalidade.
 
+## Modernização no Supabase
+
+O `.env.example` lista apenas as variáveis usadas para conectar a API ao
+PostgreSQL. Em um ambiente privado, preencha `DB_DRIVER=postgres`,
+`DB_SCHEMA=emotions_modern` e `DB_NAME=postgres`. Use o host do **Session
+pooler** em `DB_HOST`, o usuário de serviço em `DB_USER` e a senha em
+`DB_PASSWORD`. Informe o caminho da CA do Supabase em `DB_CA_FILE`.
+A porta padrão do PostgreSQL é 5432 e TLS é habilitado por padrão.
+Defina `DB_ENABLED=true` após preencher esses campos.
+
+Para o MySQL local existente, configure `DB_DRIVER=mysql` e os dados da
+conexão local. Quando necessário, `DB_PORT` e `DB_TLS` podem sobrescrever
+os padrões. A desativação de TLS é restrita a loopback fora de produção.
+
+O schema deve ser provisionado com uma conta de manutenção separada da API.
+A migration PostgreSQL cria as tabelas, chaves e índices com RLS. Aplique
+[as permissões da API](database/setup/provision-postgres-app.sql) no Supabase
+e configure o login e a senha do papel de serviço por um canal administrativo.
+O papel tem acesso às tabelas da aplicação, com leitura, inserção e atualização.
+O histórico de migrations é privado e deve ser consultado com a conta de
+manutenção. Os comandos `yarn migration:run` e `yarn migration:status` no
+PostgreSQL usam `MIGRATION_DB_USER` e `MIGRATION_DB_PASSWORD` do ambiente
+privado de manutenção. O schema inclui armazenamento de imagens. As rotas autenticadas serão
+integradas nas próximas etapas.
+
+Referências oficiais: [TypeORM com PostgreSQL](https://typeorm.io/docs/drivers/postgres/)
+e [conexão PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).
+
 ## Ambiente e comandos
 
 Use Node.js 24 LTS e Yarn Classic 1.22.22. Dentro de `backend/`:
@@ -12,8 +40,8 @@ yarn start:dev
 ```
 
 O padrão é `http://127.0.0.1:3000`. Esta etapa publica a base da API e a
-rota de liveness `GET /health`. As etapas seguintes integram a persistência
-e o frontend moderno.
+rota de liveness `GET /health`. A persistência é opcional para o liveness. As etapas seguintes acrescentam
+a autenticação e os fluxos da aplicação.
 Copie `.env.example` para `.env` se precisar personalizar o ambiente. O arquivo
 real é ignorado pelo Git. Os scripts de execução carregam `.env` pelo suporte
 nativo do Node, sem sobrescrever variáveis já definidas no processo.
