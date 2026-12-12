@@ -2,9 +2,10 @@ const express = require('express');
 const routes = express.Router();
 
 const multer = require('multer');
-const multerConfig = require('../connection/AWS/kidPhoto/multer');
+const { kidPhotoUpload, saveWithImage } = require('../connection/localUploads');
 
 const Kids = require('../controllers/KidController');
+const Kid = require('../models/Kid');
 
 //FUNCTIONS
 routes.get('/listKids', Kids.list);
@@ -13,27 +14,13 @@ routes.get('/:kid_id/listKid', Kids.listOne);
 
 routes.post('/login', Kids.login);
 
-routes.post('/createdKid', multer(multerConfig).single("photo"), (req, res) => {
-    
-    const {key: key,  location: photo} = req.file;
+routes.post('/createdKid', multer(kidPhotoUpload).single('photo'), async (req, res) => {
     const { treatment, name, user, code, rate, birth, parent, note } = req.body;
-    //console.log("test ", req.body)
-
-    const Kid = require('../models/Kid');
-
-    const kid = Kid.create(
-        { treatment, name, user, code, rate, birth, parent, note, key, photo }
-    ).then((response) => {
-        return res.json(response);
-        
-    }).catch(() => {
-        console.log(err);
-            return res.status(400).json({
-            err: true,
-            message: "erro"
-        }) 
-    });
-})
+    const kid = await saveWithImage(req, '/kidPhoto', (photo) => Kid.create({
+        treatment, name, user, code, rate, birth, parent, note, key: req.file.filename, photo,
+    }));
+    return res.json(kid);
+});
 
 routes.put('/updatedKid/:id', Kids.update);
 

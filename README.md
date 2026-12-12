@@ -86,6 +86,18 @@ exemplo. O acesso público à demo dispensa login no console da Oracle.
 Para experimentar as atividades, escolha uma demo na tabela acima. Para
 rodar o código localmente, use a documentação da branch correspondente.
 
+Para compilar a versão histórica desta branch, use Node.js 24 e Yarn Classic:
+
+```bash
+yarn install --frozen-lockfile
+yarn build
+```
+
+Para executar a API local, copie [`.env.example`](.env.example) para `.env`,
+configure uma base MySQL local e rode `yarn startBack`. Em outro terminal,
+rode `yarn start` e abra http://localhost:3001. Novas imagens são armazenadas
+localmente em `src/backend/uploads/images`.
+
 ## :keyboard: Tecnologias utilizadas
 
 - **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
