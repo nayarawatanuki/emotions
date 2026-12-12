@@ -92,7 +92,7 @@
   font-size: 1.1rem;
 }
 .child-identity p {
-  color: #526461;
+  color: #455452;
   font-size: 0.9rem;
   margin-block: 4px;
 }
@@ -105,7 +105,7 @@
   border-radius: 6px;
   padding: 3px 9px;
   background: #dcece0;
-  color: #2e5543;
+  color: #2d5342;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -178,25 +178,32 @@
   margin-top: 16px;
 }
 
-.care-directory-filter {
+.care-directory-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 8px;
   margin-block: 16px;
-  border: 1px solid #768b85;
-  border-radius: 10px;
-  padding: 12px;
 }
-.care-directory-filter label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  cursor: pointer;
+
+.care-directory-tabs [role="tab"] {
+  color: #105964;
+  border-color: #1a99aa;
 }
-.care-directory-filter input {
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  margin: 0;
+
+.care-directory-tabs [role="tab"]:hover:not(:disabled),
+.care-directory-tabs [role="tab"]:active:not(:disabled) {
+  border-color: currentColor;
+}
+
+.care-directory-tabs [aria-selected="true"] {
+  border-color: currentColor;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+@media (forced-colors: none) {
+  .care-directory-tabs [role="tab"]:focus-visible {
+    outline-color: #105964;
+  }
 }

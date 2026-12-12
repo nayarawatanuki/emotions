@@ -20,12 +20,12 @@ export function childInputError(
   if (!isCivilDate(input.dateOfBirth) || input.dateOfBirth > today)
     return 'Informe uma data de nascimento válida, que não esteja no futuro.'
   if (
-    input.reportedLevel !== null &&
-    (input.reportedLevel.length > 510 ||
-      Array.from(input.reportedLevel.trim()).length > 255 ||
-      /[\p{Cc}\p{Cs}]/u.test(input.reportedLevel))
+    input.reportedGrade !== null &&
+    (input.reportedGrade.length > 510 ||
+      Array.from(input.reportedGrade.trim()).length > 255 ||
+      /[\p{Cc}\p{Cs}]/u.test(input.reportedGrade))
   )
-    return 'O nível informado deve ter até 255 caracteres válidos.'
+    return 'O grau informado deve ter até 255 caracteres válidos.'
   if (
     input.notes !== null &&
     (input.notes.length > 4000 ||

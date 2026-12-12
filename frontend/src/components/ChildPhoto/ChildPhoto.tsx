@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import {
@@ -14,13 +15,13 @@ function uploadError(failure: unknown) {
       case 400:
         return 'O arquivo está vazio ou a imagem está inválida.'
       case 409:
-        return 'A ficha mudou. Atualize as informações antes de tentar novamente.'
+        return 'O cadastro mudou. Atualize as informações antes de tentar novamente.'
       case 413:
         return 'A foto deve ter até 5 MiB.'
       case 415:
         return 'Escolha uma imagem estática JPEG, PNG ou WebP.'
       case 404:
-        return 'O envio de fotos está indisponível para esta ficha.'
+        return 'O envio de fotos está indisponível para este cadastro.'
     }
   }
   return requestError(failure)
@@ -103,7 +104,7 @@ export function ChildPhoto({
       await onUpload(file)
       form.reset()
       focusSubmit.current = true
-      setNotice('Foto salva na ficha.')
+      setNotice('Foto salva no cadastro.')
     } catch (failure) {
       setConflict(failure instanceof ApiError && failure.status === 409)
       setNotice('')
@@ -121,7 +122,7 @@ export function ChildPhoto({
       await onReload()
       setConflict(false)
       focusSubmit.current = true
-      setNotice('Ficha atualizada. Você pode tentar enviar a foto novamente.')
+      setNotice('Cadastro atualizado. Você pode tentar enviar a foto novamente.')
     } catch (failure) {
       setError(requestError(failure))
     } finally {
@@ -131,29 +132,29 @@ export function ChildPhoto({
 
   return (
     <section className="child-photo" aria-labelledby={id + '-title'}>
-      <h3 id={id + '-title'}>Foto da ficha</h3>
+      <h3 id={id + '-title'}>Foto do cadastro</h3>
       {preview.status === 'ready' && (
         <img
           src={preview.url}
-          alt="Foto da criança cadastrada nesta ficha"
+          alt="Foto da criança"
           onError={() => setPreview({ status: 'error' })}
         />
       )}
       <output>
         {preview.status === 'loading' && 'Carregando foto…'}
-        {preview.status === 'empty' && 'Nenhuma foto disponível nesta ficha.'}
+        {preview.status === 'empty' && 'Nenhuma foto disponível neste cadastro.'}
       </output>
       {preview.status === 'error' && (
         <div>
           <p role="alert">Não conseguimos mostrar a foto.</p>
-          <button
+          <ActionButton
             type="button"
-            className="secondary-button"
+            variant="secondary"
             disabled={disabled}
             onClick={() => setAttempt((value) => value + 1)}
           >
             Tentar carregar a foto novamente
-          </button>
+          </ActionButton>
         </div>
       )}
       <form onSubmit={submit}>
@@ -170,23 +171,23 @@ export function ChildPhoto({
         <p id={id + '-hint'} className="form-hint">
           JPEG, PNG ou WebP estático, até 5 MiB. O envio substitui a foto atual.
         </p>
-        <button
+        <ActionButton
           ref={submitButton}
           type="submit"
-          className="secondary-button"
+          variant="secondary"
           aria-disabled={disabled || working || conflict}
         >
           Salvar foto
-        </button>
+        </ActionButton>
         {conflict && (
-          <button
+          <ActionButton
             type="button"
-            className="secondary-button"
+            variant="secondary"
             disabled={disabled || working}
             onClick={reload}
           >
-            Atualizar informações da ficha
-          </button>
+            Atualizar informações do cadastro
+          </ActionButton>
         )}
         <output>{notice}</output>
         <p className="form-feedback" role="alert">{error}</p>

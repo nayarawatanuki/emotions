@@ -1,5 +1,6 @@
 .child-photo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-block: 1.25rem;
 }
@@ -13,6 +14,7 @@
 
 .child-photo form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   justify-items: start;
   min-inline-size: 0;

@@ -1,3 +1,4 @@
+import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { ProfessionalCare } from '../ProfessionalCare/ProfessionalCare'
 import './Workspace.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -57,16 +58,16 @@ export function Workspace() {
             Não conseguimos conferir sua sessão. Seu acesso precisa ser
             confirmado para continuar.
           </p>
-          <button className="access-button" onClick={refresh}>
+          <ActionButton variant="primary" onClick={refresh}>
             Tentar novamente
-          </button>
+          </ActionButton>
         </div>
       )}
       {session && (
         <div hidden={status !== 'ready'}>
           <p className="eyebrow">
             {session.user.role === 'administrator'
-              ? 'Área administrativa'
+              ? 'Administração'
               : 'Área profissional'}
           </p>
           <div className="workspace-heading">
@@ -78,13 +79,13 @@ export function Workspace() {
                   : 'Um espaço para acolher e acompanhar cada percurso.'}
               </p>
             </div>
-            <button
-              className="secondary-button"
+            <ActionButton
+              variant="secondary"
               onClick={leave}
               disabled={busy}
             >
               {busy ? 'Aguarde…' : 'Sair da conta'}
-            </button>
+            </ActionButton>
           </div>
           <p className="form-feedback" role="alert">
             {error}

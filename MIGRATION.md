@@ -615,6 +615,18 @@ Nenhum registro ou arquivo antigo será migrado automaticamente.
 - A quinta migration amplia a restrição de papéis em `account_tokens`. A reversão é recusada se houver convites infantis registrados.
 - A migration foi aplicada no MySQL local de desenvolvimento e verificada pelo comando de status e pela restrição registrada no esquema.
 
+### Revisão integrada do cadastro infantil
+
+- As cinco migrations foram aplicadas em uma instância MySQL descartável.
+- No Chrome, o profissional criou uma ficha, editou o grau, gerou um convite e
+  arquivou e desarquivou o cadastro. A edição preservou os dados da ficha.
+- A criança ativou a conta e entrou no espaço infantil. O login foi recusado
+  enquanto a ficha ficou arquivada. A administração abriu o diretório profissional.
+- As setas moveram o foco entre **Ativas** e **Arquivadas**, e Enter ativou a aba
+  focada. O cadastro e a edição usam **Salvar**.
+- A validação usou contas sintéticas. Atividades, alternativas, recompensas e
+  resultados seguem na próxima etapa da modernização.
+
 ### Verificações gerais
 
 - TypeScript e lint sem erros; build de produção funcionando.

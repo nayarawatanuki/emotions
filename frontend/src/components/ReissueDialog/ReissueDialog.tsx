@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useEffect, useRef, useState } from 'react'
 import type { ProfessionalSummary } from '../../features/professionals/professionals-api'
 import { ApiError, requestError } from '../../services/api'
@@ -41,9 +42,9 @@ export function ReissueDialog({
     } catch (failure) {
       setError(
         failure instanceof ApiError && [404, 409].includes(failure.status)
-          ? 'Não é possível reemitir neste estado. Atualize a lista para conferir se a conta já foi ativada ou alterada.'
+          ? 'Não é possível gerar outro convite agora. Atualize a lista para conferir se a conta já foi ativada ou alterada.'
           : requestError(failure) +
-              ' Se a solicitação foi concluída, o convite anterior já pode estar inválido. Uma nova reemissão substituirá o link atual.'
+              ' Se a solicitação foi concluída, o convite anterior já pode estar inválido. Ao gerar outro convite, o link atual deixará de funcionar.'
       )
       requestAnimationFrame(() => feedback.current?.focus())
     } finally {
@@ -72,21 +73,21 @@ export function ReissueDialog({
         {error}
       </p>
       <div className="admin-actions">
-        <button
+        <ActionButton
           ref={cancelButton}
-          className="secondary-button"
+          variant="secondary"
           disabled={busy}
           onClick={onCancel}
         >
           Cancelar
-        </button>
-        <button
-          className="access-button admin-primary"
+        </ActionButton>
+        <ActionButton
+          variant="primary" className="admin-primary"
           disabled={busy}
           onClick={confirm}
         >
-          {busy ? 'Gerando…' : 'Confirmar reemissão'}
-        </button>
+          {busy ? 'Gerando…' : 'Gerar outro convite'}
+        </ActionButton>
       </div>
       <output className="visually-hidden">
         {busy ? 'Gerando um novo convite.' : ''}

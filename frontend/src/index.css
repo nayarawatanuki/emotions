@@ -70,7 +70,7 @@ h1, h2, h3, p {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #48645c;
+  color: #3e5650;
   font-size: .8rem;
   font-weight: 650;
   letter-spacing: .06em;
@@ -85,7 +85,7 @@ h1, h2, h3, p {
   padding: 12px 22px;
   margin-top: 30px;
   border-radius: 12px;
-  background: #276f6a;
+  background: #225f5b;
   color: white;
   text-decoration: none;
   font-weight: 600;

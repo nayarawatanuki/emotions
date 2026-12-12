@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useEffect, useRef, useState } from 'react'
 import type { ChildView } from '../../features/children/children-api'
 import { ApiError, requestError } from '../../services/api'
@@ -50,9 +51,9 @@ export function ChildArchiveDialog({
     } catch (failure) {
       setError(
         failure instanceof ApiError && [404, 409].includes(failure.status)
-          ? 'A ficha mudou ou não está mais disponível. Consulte a versão atual antes de tentar novamente.'
+          ? 'O cadastro mudou ou não está mais disponível. Consulte a versão atual antes de tentar novamente.'
           : requestError(failure) +
-              ' O resultado da operação pode não ter sido confirmado. Consulte a ficha atual antes de tentar novamente.'
+              ' O resultado da operação pode não ter sido confirmado. Consulte o cadastro atual antes de tentar novamente.'
       )
       requestAnimationFrame(() => feedback.current?.focus())
     } finally {
@@ -85,7 +86,7 @@ export function ChildArchiveDialog({
           <>
             O cadastro de <strong>{child.name}</strong> ficará disponível na
             lista de arquivados, apenas para consulta. O acesso infantil será
-            bloqueado. A ficha, as atividades e os resultados serão preservados.
+            bloqueado. O cadastro será preservado, junto com as atividades e os resultados.
           </>
         )}
       </p>
@@ -93,32 +94,32 @@ export function ChildArchiveDialog({
         {error}
       </p>
       <div className="care-detail-actions">
-        <button
+        <ActionButton
           ref={cancel}
-          className="secondary-button"
+          variant="secondary"
           disabled={busy}
           onClick={onCancel}
         >
           Cancelar
-        </button>
+        </ActionButton>
         {error ? (
-          <button
-            className="access-button care-primary"
+          <ActionButton
+            variant="primary" className="care-primary"
             disabled={busy}
             onClick={() => perform(onReload)}
           >
-            Consultar ficha atual
-          </button>
+            Consultar cadastro atual
+          </ActionButton>
         ) : (
-          <button
-            className="access-button care-primary"
+          <ActionButton
+            variant="primary" className="care-primary"
             disabled={busy}
             onClick={() => perform(onConfirm)}
           >
             {child.archived
               ? 'Confirmar desarquivamento'
               : 'Confirmar arquivamento'}
-          </button>
+          </ActionButton>
         )}
       </div>
       <output className="care-status">

@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useRef, useState, type FormEvent } from 'react'
 import { professionalInputError } from '../../features/professionals/professional-input'
 import { ApiError, requestError } from '../../services/api'
@@ -98,13 +99,13 @@ export function ProfessionalForm({
         >
           {error}
         </p>
-        <button
-          className="access-button admin-primary"
+        <ActionButton
+          variant="primary" className="admin-primary"
           disabled={disabled}
           type="submit"
         >
           {disabled ? 'Aguarde…' : 'Cadastrar e gerar convite'}
-        </button>
+        </ActionButton>
       </form>
     </section>
   )

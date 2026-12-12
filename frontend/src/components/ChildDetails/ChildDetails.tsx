@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useEffect, useRef, type ReactNode } from 'react'
 import {
   formatCivilDate,
@@ -57,11 +58,11 @@ export function ChildDetails({
         </div>
         <div>
           <dt>Acompanhamento ativo</dt>
-          <dd>{child.treatmentActive ? 'Sim' : 'Não'}</dd>
+          <dd>{child.careActive ? 'Sim' : 'Não'}</dd>
         </div>
         <div>
-          <dt>Nível informado</dt>
-          <dd>{child.reportedLevel ?? 'Não informado'}</dd>
+          <dt>Grau</dt>
+          <dd>{child.reportedGrade ?? 'Não informado'}</dd>
         </div>
         <div className="care-full">
           <dt>Observações</dt>
@@ -73,30 +74,30 @@ export function ChildDetails({
       {children}
       <div className="care-detail-actions">
         {onArchive && (
-          <button
-            className="secondary-button"
+          <ActionButton
+            variant="secondary"
             disabled={disabled}
             onClick={(event) => onArchive(event.currentTarget)}
           >
             {child.archived ? 'Desarquivar cadastro' : 'Arquivar cadastro'}
-          </button>
+          </ActionButton>
         )}
         {!child.archived && onEdit && (
-          <button
-            className="access-button care-primary"
+          <ActionButton
+            variant="primary" className="care-primary"
             disabled={disabled}
             onClick={onEdit}
           >
             Editar cadastro
-          </button>
+          </ActionButton>
         )}
-        <button
-          className="secondary-button"
+        <ActionButton
+          variant="secondary"
           disabled={disabled}
           onClick={onClose}
         >
           Fechar informações
-        </button>
+        </ActionButton>
       </div>
     </section>
   )

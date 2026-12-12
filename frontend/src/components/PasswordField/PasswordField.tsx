@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useState } from 'react'
 
 export function PasswordField({
@@ -31,7 +32,7 @@ export function PasswordField({
           aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
         />
-        <button
+        <ActionButton
           type="button"
           className="password-toggle"
           aria-controls={id}
@@ -41,7 +42,7 @@ export function PasswordField({
         >
           {visible ? 'Ocultar' : 'Mostrar'}
           <span className="visually-hidden"> {label.toLowerCase()}</span>
-        </button>
+        </ActionButton>
       </div>
     </div>
   )

@@ -5,13 +5,13 @@ export interface ChildSummary {
   name: string
   username: string
   dateOfBirth: string
-  treatmentActive: boolean
+  careActive: boolean
   archived: boolean
 }
 export interface ChildView extends ChildSummary {
   revision: string
   guardianName: string
-  reportedLevel: string | null
+  reportedGrade: string | null
   notes: string | null
 }
 export interface CreateChildInput {
@@ -19,8 +19,8 @@ export interface CreateChildInput {
   username: string
   dateOfBirth: string
   guardianName: string
-  treatmentActive: boolean
-  reportedLevel: string | null
+  careActive: boolean
+  reportedGrade: string | null
   notes: string | null
 }
 export interface ChildPage {
@@ -56,7 +56,7 @@ export function parseChildSummary(value: unknown): ChildSummary {
     name: value.name,
     username: value.username,
     dateOfBirth: value.dateOfBirth,
-    treatmentActive: value.treatmentActive,
+    careActive: value.treatmentActive,
     archived: value.archived
   }
 }
@@ -77,7 +77,7 @@ export function parseChild(value: unknown): ChildView {
     ...identity,
     revision: value.revision,
     guardianName: value.guardianName,
-    reportedLevel: value.reportedLevel,
+    reportedGrade: value.reportedLevel,
     notes: value.notes
   }
 }
@@ -117,11 +117,15 @@ export async function loadChild(id: string): Promise<ChildView> {
   if (!uuid.test(id)) throw new ApiError(400)
   return parseChild(await apiRequest('/children/' + id))
 }
+function childRequestBody({ careActive, reportedGrade, ...fields }: CreateChildInput) {
+  return { ...fields, treatmentActive: careActive, reportedLevel: reportedGrade }
+}
+
 export async function createChild(
   input: CreateChildInput,
   csrfToken: string
 ): Promise<ChildView> {
-  return parseChild(await apiRequest('/children', { body: input, csrfToken }))
+  return parseChild(await apiRequest('/children', { body: childRequestBody(input), csrfToken }))
 }
 export function formatCivilDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(
@@ -140,7 +144,7 @@ export async function updateChild(
   return parseChild(
     await apiRequest('/children/' + id, {
       method: 'PATCH',
-      body: { ...input, revision },
+      body: { ...childRequestBody(input), revision },
       csrfToken
     })
   )

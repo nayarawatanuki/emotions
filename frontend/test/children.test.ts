@@ -16,7 +16,7 @@ import {
   formatCivilDate
 } from '../src/features/children/children-api.ts'
 import { childInputError } from '../src/features/children/child-input.ts'
-const input = {
+const requestInput = {
   name: 'Synthetic child',
   username: 'synthetic-child',
   dateOfBirth: '2020-02-29',
@@ -25,12 +25,15 @@ const input = {
   reportedLevel: null,
   notes: 'Line one\nLine two'
 }
+const { treatmentActive, reportedLevel, ...inputFields } = requestInput
+const input = { ...inputFields, careActive: treatmentActive, reportedGrade: reportedLevel }
 const view = {
-  ...input,
+  ...requestInput,
   id: randomUUID(),
   archived: false,
   revision: 'a'.repeat(64)
 }
+const expectedView = { ...input, id: view.id, archived: view.archived, revision: view.revision }
 test('civil dates preserve the day independently of device timezone', () => {
   assert.equal(isCivilDate('2020-02-29'), true)
   assert.equal(isCivilDate('2000-02-29'), true)
@@ -61,7 +64,7 @@ test('child input checks identities, actual date, future birth and bounded notes
     { dateOfBirth: '2021-02-29' },
     { notes: 'a'.repeat(2001) },
     { notes: 'a\u0000b' },
-    { reportedLevel: 'a'.repeat(256) }
+    { reportedGrade: 'a'.repeat(256) }
   ])
     assert.ok(childInputError({ ...input, ...change }, '2026-11-12'))
 })
@@ -69,13 +72,13 @@ test('summary projects only list fields and details validate optional clinical t
   const summary = parseChildSummary(view)
   assert.deepEqual(Object.keys(summary).sort(), [
     'archived',
+    'careActive',
     'dateOfBirth',
     'id',
     'name',
-    'treatmentActive',
     'username'
   ])
-  assert.deepEqual(parseChild(view), view)
+  assert.deepEqual(parseChild(view), expectedView)
   for (const change of [
     { id: '../other' },
     { dateOfBirth: '2021-02-29' },
@@ -93,7 +96,7 @@ test('client uses canonical IDs, exact registration fields and CSRF; list exclud
     calls.push({ path: String(path), options: options! })
     return Response.json(
       String(path) === '/api/children' && options?.method === 'GET'
-        ? { items: [parseChildSummary(view)], nextCursor: null }
+        ? { items: [view], nextCursor: null }
         : view
     )
   }
@@ -102,7 +105,7 @@ test('client uses canonical IDs, exact registration fields and CSRF; list exclud
     await loadChild(view.id)
     const page = await loadChildren(null, new AbortController().signal)
     assert.equal(calls[0].path, '/api/children')
-    assert.equal(calls[0].options.body, JSON.stringify(input))
+    assert.deepEqual(JSON.parse(String(calls[0].options.body)), requestInput)
     assert.equal(
       (calls[0].options.headers as Record<string, string>)['X-CSRF-Token'],
       'fixture-csrf'
@@ -148,7 +151,7 @@ test('update preserves revision, uses PATCH/CSRF, and rejects missing version be
       'fixture-csrf'
     )
     assert.deepEqual(JSON.parse(String(options?.body)), {
-      ...input,
+      ...requestInput,
       revision: view.revision
     })
     return Response.json(view)
@@ -222,7 +225,7 @@ test('photo transport uses private WebP reads and revision-protected binary writ
     return new Response(new Blob(['webp'], { type: 'image/webp' }))
   })
   assert.equal((await loadChildPhoto(view.id, signal))?.type, 'image/webp')
-  assert.deepEqual(await uploadChildPhoto(view, file, 'csrf'), view)
+  assert.deepEqual(await uploadChildPhoto(view, file, 'csrf'), expectedView)
   await assert.rejects(
     uploadChildPhoto(view, new File(['text'], 'fixture.txt', { type: 'text/plain' }), 'csrf'),
     (failure) => failure instanceof ApiError && failure.status === 415

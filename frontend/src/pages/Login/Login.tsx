@@ -1,3 +1,4 @@
+import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { AccessLayout } from '../../components/AccessLayout/AccessLayout'
@@ -45,7 +46,7 @@ export function Login({ child = false }: { child?: boolean }) {
         failure instanceof ApiError && [400, 401, 403].includes(failure.status)
           ? child
             ? 'Confira seu usuário e sua senha. Para o primeiro acesso, use o convite entregue pelo profissional.'
-            : 'Não foi possível entrar. Confira usuário e senha. Se ainda não ativou sua conta, use o convite recebido do ADM.'
+            : 'Não foi possível entrar. Confira usuário e senha. Se ainda não ativou sua conta, use o convite recebido da administração.'
           : requestError(failure)
       )
       requestAnimationFrame(() => feedback.current?.focus())
@@ -103,16 +104,16 @@ export function Login({ child = false }: { child?: boolean }) {
         <output className="visually-hidden">
           {busy ? 'Conferindo seu acesso.' : ''}
         </output>
-        <button className="access-button" type="submit" disabled={busy}>
+        <ActionButton variant="primary" type="submit" disabled={busy}>
           {busy ? 'Entrando…' : 'Entrar'}
-        </button>
+        </ActionButton>
       </form>
       <div className="access-help">
         <h2>É seu primeiro acesso?</h2>
         <p>
           {child
             ? 'Peça ajuda ao seu responsável para abrir o convite entregue pelo profissional.'
-            : 'Abra o link de ativação entregue pelo ADM. Se precisar de outro convite, fale com a administração.'}
+            : 'Abra o link de ativação entregue pela administração. Se precisar de outro convite, fale com a administração.'}
         </p>
       </div>
       <Link className="access-home-link" to="/">

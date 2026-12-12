@@ -1,3 +1,4 @@
+import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { useRef, useState } from 'react'
 import { Navigate } from 'react-router'
 import { AccessLayout } from '../../components/AccessLayout/AccessLayout'
@@ -37,16 +38,16 @@ export function ChildSpace() {
         <>
           <h1>Seu espaço</h1>
           <p role="alert">Não foi possível abrir seu espaço.</p>
-          <button className="access-button" onClick={refresh}>Tentar de novo</button>
+          <ActionButton variant="primary" onClick={refresh}>Tentar de novo</ActionButton>
         </>
       ) : !session ? (
         <output>Carregando seu espaço…</output>
       ) : (
         <>
           <h1>Olá, {session.user.name}!</h1>
-          <button className="access-button" disabled={busy || status === 'checking'} onClick={leave}>
+          <ActionButton variant="primary" disabled={busy || status === 'checking'} onClick={leave}>
             {busy ? 'Saindo…' : 'Sair'}
-          </button>
+          </ActionButton>
           {error && <p role="alert">{error}</p>}
         </>
       )}

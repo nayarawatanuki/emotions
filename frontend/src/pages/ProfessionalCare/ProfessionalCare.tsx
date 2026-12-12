@@ -1,3 +1,4 @@
+import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { InvitationCard } from '../../components/InvitationCard/InvitationCard'
 import type { ActivationInvitation } from '../../features/auth/invitation'
 import { useEffect, useRef, useState } from 'react'
@@ -208,8 +209,8 @@ export function ProfessionalCare({
                   requestAnimationFrame(() => document.getElementById('child-details-title')?.focus())
                 }} />
             ) : (
-              <button className="secondary-button" disabled={disabled || archiveRequest !== null}
-                onClick={() => { void invite(detail) }}>Gerar convite de acesso</button>
+              <ActionButton variant="secondary" disabled={disabled || archiveRequest !== null}
+                onClick={() => { void invite(detail) }}>Gerar convite de acesso</ActionButton>
             )
           )}
           {!detail.archived && (

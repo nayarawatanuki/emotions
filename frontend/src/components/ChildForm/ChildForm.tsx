@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useRef, useState, type FormEvent } from 'react'
 import type {
   CreateChildInput,
@@ -34,8 +35,8 @@ export function ChildForm({
       username: value('username'),
       dateOfBirth: value('dateOfBirth'),
       guardianName: value('guardianName'),
-      treatmentActive: fields.has('treatmentActive'),
-      reportedLevel: value('reportedLevel') || null,
+      careActive: fields.has('careActive'),
+      reportedGrade: value('reportedGrade') || null,
       notes: value('notes') || null
     }
     const invalid = childInputError(input)
@@ -51,7 +52,7 @@ export function ChildForm({
         name: input.name.trim(),
         username: input.username.trim().toLowerCase(),
         guardianName: input.guardianName.trim(),
-        reportedLevel: input.reportedLevel?.trim() || null,
+        reportedGrade: input.reportedGrade?.trim() || null,
         notes: input.notes?.trim() || null
       })
       if (!initial) form.reset()
@@ -59,13 +60,13 @@ export function ChildForm({
       setError(
         failure instanceof ApiError && failure.status === 409
           ? initial
-            ? 'A ficha mudou ou esse usuário já está em uso. Seu rascunho foi mantido.'
+            ? 'O cadastro mudou ou esse usuário já está em uso. Seu rascunho foi mantido.'
             : 'Esse usuário já está em uso. Escolha outro para a criança.'
           : failure instanceof ApiError && failure.status === 400
             ? 'Confira os campos e a data de nascimento.'
             : requestError(failure) +
               (initial
-                ? ' O salvamento pode ter sido concluído. Seu rascunho foi mantido; confira a ficha antes de repetir.'
+                ? ' O salvamento pode ter sido concluído. Seu rascunho foi mantido; confira o cadastro antes de repetir.'
                 : ' O cadastro pode ter sido concluído. Confira a lista antes de repetir.')
       )
       requestAnimationFrame(() => feedback.current?.focus())
@@ -80,7 +81,7 @@ export function ChildForm({
       await onReload()
     } catch {
       setError(
-        'Não foi possível consultar a ficha atual. Seu rascunho foi mantido.'
+        'Não foi possível consultar o cadastro atual. Seu rascunho foi mantido.'
       )
       requestAnimationFrame(() => feedback.current?.focus())
     } finally {
@@ -91,7 +92,7 @@ export function ChildForm({
     <section className="care-panel" aria-labelledby="child-form-title">
       <p className="eyebrow">Cada percurso é único</p>
       <h2 id="child-form-title" tabIndex={-1}>
-        {initial ? 'Editar cadastro' : 'Cadastrar criança'}
+        {initial ? 'Editar cadastro' : 'Adicionar criança'}
       </h2>
       <p className="form-hint">
         {initial
@@ -159,23 +160,23 @@ export function ChildForm({
             />
           </div>
           <div className="form-field">
-            <label htmlFor="child-level">Nível informado (opcional)</label>
+            <label htmlFor="child-grade">Grau (opcional)</label>
             <input
-              id="child-level"
-              name="reportedLevel"
-              defaultValue={initial?.reportedLevel ?? ''}
+              id="child-grade"
+              name="reportedGrade"
+              defaultValue={initial?.reportedGrade ?? ''}
               maxLength={510}
               autoComplete="off"
             />
           </div>
           <div className="form-field care-checkbox">
             <input
-              id="child-treatment"
-              name="treatmentActive"
-              defaultChecked={initial?.treatmentActive ?? false}
+              id="child-care"
+              name="careActive"
+              defaultChecked={initial?.careActive ?? false}
               type="checkbox"
             />
-            <label htmlFor="child-treatment">Acompanhamento ativo</label>
+            <label htmlFor="child-care">Acompanhamento ativo</label>
           </div>
           <div className="form-field care-full">
             <label htmlFor="child-notes">Observações (opcional)</label>
@@ -202,36 +203,32 @@ export function ChildForm({
         >
           {error}
         </p>
-        <button
-          className="access-button care-primary"
+        <ActionButton
+          variant="primary" className="care-primary"
           type="submit"
           disabled={disabled}
         >
-          {disabled
-            ? 'Aguarde…'
-            : initial
-              ? 'Salvar alterações'
-              : 'Cadastrar criança'}
-        </button>
+          {disabled ? 'Aguarde…' : 'Salvar'}
+        </ActionButton>
         {initial && error && onReload && (
-          <button
-            className="secondary-button care-cancel"
+          <ActionButton
+            variant="secondary" className="care-cancel"
             type="button"
             disabled={disabled}
             onClick={reload}
           >
-            Descartar rascunho e consultar ficha atual
-          </button>
+            Descartar rascunho e consultar cadastro atual
+          </ActionButton>
         )}
         {initial && (
-          <button
-            className="secondary-button care-cancel"
+          <ActionButton
+            variant="secondary" className="care-cancel"
             type="button"
             disabled={disabled}
             onClick={onCancel}
           >
             Cancelar edição
-          </button>
+          </ActionButton>
         )}
       </form>
     </section>

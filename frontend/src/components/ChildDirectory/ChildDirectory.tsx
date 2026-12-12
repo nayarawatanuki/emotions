@@ -1,9 +1,15 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
-import { useCallback } from 'react'
+import { useCallback, useId, useRef } from 'react'
 import {
   loadChildren,
   formatCivilDate
 } from '../../features/children/children-api'
+const archiveTabs = [
+  { archived: false, label: 'Ativas' },
+  { archived: true, label: 'Arquivadas' }
+] as const
+
 export function ChildDirectory({
   revision,
   archived,
@@ -23,6 +29,8 @@ export function ChildDirectory({
   onRead: () => void
   onUnauthorized: () => void
 }) {
+  const tabsId = useId()
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const load = useCallback(
     (cursor: string | null, signal: AbortSignal) =>
       loadChildren(cursor, signal, archived),
@@ -30,40 +38,14 @@ export function ChildDirectory({
   )
   const { state, heading, page, refresh, previousPage, nextPage, reset } =
     useCursorDirectory({ revision, visible, load: load, onRead, onUnauthorized })
-  return (
-    <section className="care-panel" aria-labelledby="children-directory-title">
-      <div className="care-section-heading">
-        <div>
-          <p className="eyebrow">Percursos que você acompanha</p>
-          <h2 ref={heading} tabIndex={-1} id="children-directory-title">
-            {archived ? 'Fichas arquivadas' : 'Suas crianças'}
-          </h2>
-        </div>
-        <button
-          className="secondary-button"
-          disabled={busy || state.status === 'loading'}
-          onClick={refresh}
-        >
-          Atualizar lista
-        </button>
-      </div>
-      <fieldset className="care-directory-filter" disabled={busy}>
-        <legend>Mostrar cadastros</legend>
-        {[false, true].map((value) => (
-          <label key={String(value)}>
-            <input
-              type="radio"
-              name="children-archive-filter"
-              checked={archived === value}
-              onChange={() => {
-                reset(false)
-                onArchivedChange(value)
-              }}
-            />
-            {value ? 'Arquivados' : 'Não arquivados'}
-          </label>
-        ))}
-      </fieldset>
+  function selectTab(value: boolean) {
+    if (archived === value) return
+    reset(false)
+    onArchivedChange(value)
+  }
+
+  const directory = (
+    <>
       {state.status === 'loading' ? (
         <output className="care-status">Carregando cadastros…</output>
       ) : state.status === 'error' ? (
@@ -71,20 +53,20 @@ export function ChildDirectory({
           <p className="form-feedback" role="alert">
             Não conseguimos carregar os cadastros.
           </p>
-          <button
-            className="secondary-button"
+          <ActionButton
+            variant="secondary"
             disabled={busy}
             onClick={refresh}
           >
             Tentar novamente
-          </button>
+          </ActionButton>
         </>
       ) : (
         <>
           {state.page.items.length === 0 ? (
             <p className="form-notice">
               {archived
-                ? 'Nenhuma ficha arquivada nesta página.'
+                ? 'Nenhuma criança arquivada nesta página.'
                 : 'Nenhuma criança nesta página. Cadastre uma criança acima ou volte à primeira página da lista.'}
             </p>
           ) : (
@@ -103,42 +85,112 @@ export function ChildDirectory({
                     <span className="child-status">
                       {child.archived
                         ? 'Cadastro arquivado'
-                        : child.treatmentActive
+                        : child.careActive
                           ? 'Acompanhamento ativo'
                           : 'Acompanhamento inativo'}
                     </span>
                   </div>
-                  <button
-                    className="secondary-button"
+                  <ActionButton
+                    variant="secondary"
                     disabled={busy}
                     onClick={() => onSelect(child.id)}
                   >
                     Ver cadastro
                     <span className="visually-hidden"> de {child.name}</span>
-                  </button>
+                  </ActionButton>
                 </li>
               ))}
             </ul>
           )}
           <nav className="care-pagination" aria-label="Páginas de crianças">
-            <button
-              className="secondary-button"
+            <ActionButton
+              variant="secondary"
               disabled={busy || page === 1}
               onClick={previousPage}
             >
               Página anterior
-            </button>
+            </ActionButton>
             <span>Página {page}</span>
-            <button
-              className="secondary-button"
+            <ActionButton
+              variant="secondary"
               disabled={busy || !state.page.nextCursor}
               onClick={nextPage}
             >
               Próxima página
-            </button>
+            </ActionButton>
           </nav>
         </>
       )}
+    </>
+  )
+
+  return (
+    <section className="care-panel" aria-labelledby="children-directory-title">
+      <div className="care-section-heading">
+        <div>
+          <p className="eyebrow">Percursos que você acompanha</p>
+          <h2 ref={heading} tabIndex={-1} id="children-directory-title">
+            Crianças
+          </h2>
+        </div>
+        <ActionButton
+          variant="secondary"
+          disabled={busy || state.status === 'loading'}
+          onClick={refresh}
+        >
+          Atualizar lista
+        </ActionButton>
+      </div>
+      <div className="care-directory-tabs" role="tablist" aria-label="Cadastros de crianças">
+        {archiveTabs.map((tab, index) => (
+          <ActionButton
+            key={tab.label}
+            ref={(element) => { tabs.current[index] = element }}
+            id={`${tabsId}-tab-${index}`}
+            type="button"
+            variant="secondary"
+            role="tab"
+            aria-selected={archived === tab.archived}
+            aria-controls={`${tabsId}-panel-${index}`}
+            tabIndex={archived === tab.archived ? 0 : -1}
+            disabled={busy}
+            onClick={() => selectTab(tab.archived)}
+            onKeyDown={(event) => {
+              let next: number
+              switch (event.key) {
+                case 'ArrowLeft':
+                case 'ArrowRight':
+                  next = 1 - index
+                  break
+                case 'Home':
+                  next = 0
+                  break
+                case 'End':
+                  next = archiveTabs.length - 1
+                  break
+                default:
+                  return
+              }
+              event.preventDefault()
+              tabs.current[next]?.focus()
+            }}
+          >
+            {tab.label}
+          </ActionButton>
+        ))}
+      </div>
+      {archiveTabs.map((tab, index) => (
+        <div
+          key={tab.label}
+          id={`${tabsId}-panel-${index}`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${index}`}
+          hidden={archived !== tab.archived}
+          tabIndex={0}
+        >
+          {archived === tab.archived && directory}
+        </div>
+      ))}
     </section>
   )
 }

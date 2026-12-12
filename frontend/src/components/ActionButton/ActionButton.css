@@ -1,0 +1,45 @@
+.access-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  min-height: 50px;
+  padding: 12px 20px;
+  background: #225f5b;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.access-button:is(:hover, :focus-visible):not(:disabled) {
+  background: #1c5753;
+}
+.access-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.secondary-button {
+  min-height: 44px;
+  border: 1px solid #1a99aa;
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: #105964;
+  background: #fffdf8;
+  font-weight: 600;
+  cursor: pointer;
+}
+.secondary-button:is(:hover, :focus-visible):not(:disabled) {
+  background: #edf3ed;
+  border-color: currentColor;
+}
+.secondary-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.access-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}

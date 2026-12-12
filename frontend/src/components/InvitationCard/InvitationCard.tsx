@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useEffect, useRef, useState } from 'react'
 import type { ActivationInvitation } from '../../features/auth/invitation'
 
@@ -78,20 +79,20 @@ export function InvitationCard({
       </div>
       <p id="invitation-care" className="form-hint">
         Entregue por um canal confiável. O link pode ser usado uma única vez e
-        não ficará disponível ao sair ou recarregar esta página. Uma reemissão
-        invalida o anterior.
+        não ficará disponível ao sair ou recarregar esta página. Ao gerar outro convite,
+        o link anterior deixa de funcionar.
       </p>
       <div className="admin-actions">
-        <button
-          className="access-button admin-primary"
+        <ActionButton
+          variant="primary" className="admin-primary"
           disabled={copying}
           onClick={copy}
         >
           {copying ? 'Copiando…' : 'Copiar convite'}
-        </button>
-        <button className="secondary-button" onClick={onDismiss}>
+        </ActionButton>
+        <ActionButton variant="secondary" onClick={onDismiss}>
           Ocultar convite
-        </button>
+        </ActionButton>
       </div>
       <output className="admin-status">{message}</output>
     </section>

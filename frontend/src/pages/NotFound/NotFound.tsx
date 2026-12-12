@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { ActionLink } from '../../components/ActionButton/ActionButton'
 import { Brand } from '../../components/Brand/Brand'
 import './NotFound.css'
 
@@ -13,7 +13,7 @@ export function NotFound() {
         <p className="eyebrow">Página não encontrada</p>
         <h1>Vamos voltar ao começo?</h1>
         <p>Não encontramos a página que você procurou. Você pode continuar pela página inicial.</p>
-        <Link className="primary-link" to="/">Voltar para o início</Link>
+        <ActionLink className="primary-link" to="/">Voltar para o início</ActionLink>
       </main>
     </div>
   )

@@ -31,19 +31,19 @@
 }
 
 .hero h1 span {
-  color: #276f6a;
+  color: #225f5b;
 }
 
 .hero-description {
   max-width: 410px;
-  color: #526461;
+  color: #455452;
   font-size: 1.08rem;
 }
 
 .hero-note {
   margin-top: 15px;
   font-size: .8rem;
-  color: #576b64;
+  color: #4a5a55;
 }
 
 .hero-art {
@@ -59,7 +59,7 @@
 .illustration-caption {
   text-align: center;
   font-size: .8rem;
-  color: #576b64;
+  color: #4a5a55;
   margin-top: 8px;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .section-heading > p:last-child {
-  color: #526461;
+  color: #455452;
 }
 
 .audience-grid {
@@ -129,14 +129,14 @@
 }
 
 .audience-card p {
-  color: #526461;
+  color: #455452;
   font-size: .95rem;
 }
 
 .care-note {
   margin-top: 24px;
   font-size: .85rem;
-  color: #526461;
+  color: #455452;
 }
 
 .site-footer {
@@ -146,11 +146,11 @@
   gap: 20px;
   padding-block: 28px;
   font-size: .8rem;
-  color: #576b64;
+  color: #4a5a55;
 }
 
 .site-footer > p:first-child {
-  color: #276f6a;
+  color: #225f5b;
   font-weight: 700;
 }
 

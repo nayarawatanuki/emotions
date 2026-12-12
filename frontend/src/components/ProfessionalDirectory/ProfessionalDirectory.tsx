@@ -1,3 +1,4 @@
+import { ActionButton } from '../ActionButton/ActionButton'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
 import {
   loadProfessionals,
@@ -34,16 +35,16 @@ export function ProfessionalDirectory({
             Profissionais
           </h2>
         </div>
-        <button
-          className="secondary-button"
+        <ActionButton
+          variant="secondary"
           disabled={busy || state.status === 'loading'}
           onClick={refresh}
         >
           Atualizar lista
-        </button>
+        </ActionButton>
       </div>
       <p className="form-hint">
-        Confira a situação da conta antes de entregar ou reemitir um convite. A
+        Confira a situação da conta antes de entregar um convite ou gerar outro. A
         lista mostra até 25 profissionais por página.
       </p>
       {state.status === 'loading' ? (
@@ -53,13 +54,13 @@ export function ProfessionalDirectory({
           <p className="form-feedback" role="alert">
             Não conseguimos carregar os profissionais. Tente atualizar a lista.
           </p>
-          <button
-            className="secondary-button"
+          <ActionButton
+            variant="secondary"
             disabled={busy}
             onClick={refresh}
           >
             Tentar novamente
-          </button>
+          </ActionButton>
         </div>
       ) : (
         <>
@@ -84,14 +85,14 @@ export function ProfessionalDirectory({
                     </span>
                   </div>
                   {item.status === 'pending' && !item.archived ? (
-                    <button
-                      className="secondary-button"
+                    <ActionButton
+                      variant="secondary"
                       disabled={busy}
                       onClick={() => onReissue(item)}
                     >
-                      Reemitir convite
+                      Gerar outro convite
                       <span className="visually-hidden"> para {item.name}</span>
-                    </button>
+                    </ActionButton>
                   ) : (
                     <p className="form-hint">
                       {item.archived || item.status === 'suspended'
@@ -107,21 +108,21 @@ export function ProfessionalDirectory({
             className="admin-pagination"
             aria-label="Páginas de profissionais"
           >
-            <button
-              className="secondary-button"
+            <ActionButton
+              variant="secondary"
               disabled={busy || page === 1}
               onClick={previousPage}
             >
               Página anterior
-            </button>
+            </ActionButton>
             <span>Página {page}</span>
-            <button
-              className="secondary-button"
+            <ActionButton
+              variant="secondary"
               disabled={busy || !state.page.nextCursor}
               onClick={nextPage}
             >
               Próxima página
-            </button>
+            </ActionButton>
           </nav>
         </>
       )}

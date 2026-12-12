@@ -83,7 +83,7 @@
   overflow-wrap: anywhere;
 }
 .professional-identity p {
-  color: #526461;
+  color: #455452;
   font-size: 0.9rem;
   margin-block: 4px 10px;
 }
@@ -101,7 +101,7 @@
 }
 .status-active {
   background: #dcece0;
-  color: #2e5543;
+  color: #2d5342;
 }
 .status-suspended {
   background: #f3ded9;
