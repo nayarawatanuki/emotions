@@ -1,12 +1,11 @@
 const { randomUUID } = require('node:crypto');
 const { mkdir } = require('node:fs');
-const { rm } = require('node:fs/promises');
 const path = require('node:path');
 const multer = require('multer');
 
 const root = path.resolve(__dirname, '../uploads/images');
 const kidPhotoDirectory = path.join(root, 'kidPhoto');
-const taskImageDirectory = path.join(root, 'taskImage');
+const activityImageDirectory = path.join(root, 'activityImage');
 
 const maxImageSize = 5 * 1024 * 1024;
 
@@ -38,21 +37,9 @@ function localImages(directory) {
     };
 }
 
-async function saveWithImage(req, urlPrefix, save) {
-    if (!req.file) throw Object.assign(new Error('An image is required.'), { status: 400 });
-
-    try {
-        return await save(`${urlPrefix}/${req.file.filename}`);
-    } catch (error) {
-        await rm(req.file.path, { force: true });
-        throw error;
-    }
-}
-
 module.exports = {
-    saveWithImage,
     kidPhotoDirectory,
-    taskImageDirectory,
+    activityImageDirectory,
     kidPhotoUpload: localImages(kidPhotoDirectory),
-    taskImageUpload: localImages(taskImageDirectory),
+    activityImageUpload: localImages(activityImageDirectory),
 };

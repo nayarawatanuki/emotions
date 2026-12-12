@@ -86,7 +86,7 @@ exemplo. O acesso público à demo dispensa login no console da Oracle.
 Para experimentar as atividades, escolha uma demo na tabela acima. Para
 rodar o código localmente, use a documentação da branch correspondente.
 
-Para compilar a versão histórica desta branch, use Node.js 24 e Yarn Classic:
+Para compilar a versão Legacy TCC integrada à `main`, use Node.js 24 e Yarn Classic:
 
 ```bash
 yarn install --frozen-lockfile

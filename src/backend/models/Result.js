@@ -7,13 +7,13 @@ class Result extends Model {
             tries: DataTypes.STRING,
             time: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'results',
         })
     }
 
     static associate(models) {
-        this.belongsTo(models.Task, { foreignKey: 'task_id', as: 'tasks'});
-        this.belongsTo(models.Kid, { foreignKey: 'kid_id', as: 'kids'});
+        this.belongsTo(models.Activity, { foreignKey: 'activity_id', as: 'activities'});
     }
 }
 

@@ -1,4 +1,5 @@
-const Kid = require('../models/Kid');
+const Kid = require("../models/Kid");
+
 module.exports = {
 
     async list(req, res) {
@@ -9,12 +10,16 @@ module.exports = {
 
     async listOne(req, res) {
 
-        const {kid_id} = req.params;
+        const {kid_id: kidId} = req.params;
 
         const kid = await Kid.findOne({
-            where: {id: kid_id}
+            where: {id: kidId}
         });
+        if (kid === null) {
 
+        } else {
+
+        }
 
         return res.json(kid);
     },
@@ -32,22 +37,27 @@ module.exports = {
                 code: code
             }
         });
+        if (kid === null) {
 
-        return kid ? res.json(kid.id) : res.sendStatus(401);
+        } else {
+
+        }
+
+        return res.json(kid.id);
     },
 
     async update(req, res) {
 
         const {
-            id
+            kid_id: id
         } = req.params;
         const {
-            treatment, name, user, code, rate, birth, parent, note, key, photo
+            treatment: careActive, name, user, code, rate: grade, birth, parent, note, key, photo
         } = req.body;
 
         try {
             const kid = await Kid.update({
-                treatment, name, user, code, rate, birth, parent, note, key, photo
+                treatment: careActive, name, user, code, rate: grade, birth, parent, note, key, photo
             },
 
                 {
@@ -60,7 +70,7 @@ module.exports = {
             return res.json(kid);
 
         } catch (error) {
-            console.log(error.message);
+
             res.json({
                 error: true
             });
@@ -68,7 +78,7 @@ module.exports = {
     },
 
     async delete(req, res) {
-        const { id } = req.params;
+        const { kid_id: id } = req.params;
 
         try {
             const kid = await Kid.destroy({ 
@@ -79,7 +89,7 @@ module.exports = {
     
             return res.json(kid);
         }catch(error){
-            console.log(error);
+
                 res.json({error: true});
         }
         

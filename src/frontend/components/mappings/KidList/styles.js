@@ -50,6 +50,7 @@ export const Preview = styled.div`
 `;
 
 export const Input = styled.input`
+    min-block-size: 44px;
     width: 90px;
     padding: 0;
     margin: 0;

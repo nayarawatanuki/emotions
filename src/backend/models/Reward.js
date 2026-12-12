@@ -6,12 +6,13 @@ class Reward extends Model {
             photo: DataTypes.STRING,
             message: DataTypes.STRING,
         }, {
-            sequelize
+            sequelize,
+            tableName: 'rewards',
         })
     }
 
     static associate(models) {
-        this.belongsTo(models.Task, { foreignKey: 'task_id', as: 'tasks'});
+        this.belongsTo(models.Activity, { foreignKey: 'activity_id', as: 'activities'});
     }
 }
 

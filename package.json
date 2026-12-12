@@ -26,7 +26,7 @@
     "filesize": "^8.0.6",
     "lodash": "^4.17.21",
     "multer": "2.5.0",
-    "mysql2": "3.26.6",
+    "mysql2": "3.24.6",
     "pg-hstore": "^2.3.4",
     "react": "^19.3.0",
     "react-circular-progressbar": "^2.0.4",
@@ -57,6 +57,6 @@
   "resolutions": {
     "sequelize/uuid": "11.1.1",
     "sequelize-cli/**/glob": "14.0.6",
-    "sequelize-cli/**/minimatch": "11.0.12"
+    "sequelize-cli/**/minimatch": "11.0.10"
   }
 }
