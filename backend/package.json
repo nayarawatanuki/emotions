@@ -23,7 +23,7 @@
     "verify": "yarn typecheck && yarn lint && yarn test && yarn test:e2e && yarn build"
   },
   "dependencies": {
-    "@nestjs/common": "^12.0.1",
+    "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.0.1",
     "@nestjs/platform-express": "^12.0.1",
     "reflect-metadata": "^0.2.2",
