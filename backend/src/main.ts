@@ -7,7 +7,7 @@ import { readEnvironment } from './config/environment.js';
 
 async function bootstrap() {
   const environment = readEnvironment(process.env);
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule.register(process.env), {
     bodyParser: false,
   });
 
