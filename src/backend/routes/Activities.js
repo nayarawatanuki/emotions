@@ -1,3 +1,4 @@
+const { authenticated, ownActivity, ownChild, professional } = require('../auth/session');
 const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
@@ -10,10 +11,10 @@ const Activity = require("../models/Activity");
 const Kid = require("../models/Kid");
 
 //FUNCTIONS
-routes.get(apiRoutes.kidActivities, ActivityController.list);
-routes.get(apiRoutes.activity, ActivityController.getActivity);
+routes.get(apiRoutes.kidActivities, authenticated, ownChild, ActivityController.list);
+routes.get(apiRoutes.activity, authenticated, ownActivity, ActivityController.getActivity);
 
-routes.post(apiRoutes.kidActivities, multer(activityImageUpload).single("image"), async (req, res) => {
+routes.post(apiRoutes.kidActivities, authenticated, professional, multer(activityImageUpload).single("image"), async (req, res) => {
 
     const { filename: key } = req.file || {};
     const image = (key && `/activityImage/${encodeURIComponent(key)}`);
@@ -33,8 +34,8 @@ routes.post(apiRoutes.kidActivities, multer(activityImageUpload).single("image")
     }
 })
 
-routes.put(apiRoutes.activity, ActivityController.update);
+routes.put(apiRoutes.activity, authenticated, professional, ActivityController.update);
 
-routes.delete(apiRoutes.activity, ActivityController.delete);
+routes.delete(apiRoutes.activity, authenticated, professional, ActivityController.delete);
 
 module.exports = routes;

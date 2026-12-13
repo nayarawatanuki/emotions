@@ -14,7 +14,7 @@ function KidList({ kid, updateKid, deleteKid }){
     const photo = kid.photo;
     const [careActive, setCareActive] = useState(kid.treatment);
     const [user, setUser] = useState(kid.user);
-    const [code, setCode] = useState(kid.code);
+    const [code, setCode] = useState('');
     const [name, setName] = useState(kid.name);
     const [grade, setGrade] = useState(kid.rate);
     const [birth, setBirth] = useState(kid.birth);
@@ -65,13 +65,13 @@ function KidList({ kid, updateKid, deleteKid }){
         <DataCell label="Código">
           {isEditing ? (
             <Input
-              aria-label="Código de acesso"
+              aria-label="Novo código de acesso"
               className="input"
               type="text"
-              value={code ?? ''}
+              value={code}
               onChange={(e) => setCode(e.target.value)}
             />
-          ) : code}
+          ) : "—"}
         </DataCell>
         <DataCell label="Nome">
           {isEditing ? (
@@ -163,14 +163,17 @@ function KidList({ kid, updateKid, deleteKid }){
                 treatment: careActive,
                 name,
                 user,
-                code,
+                ...(code ? { code } : {}),
                 rate: grade,
                 birth,
                 parent,
                 note
               });
               setSaving(false);
-              if (saved) setEditing(false);
+              if (saved) {
+                setCode('');
+                setEditing(false);
+              }
               else firstField.current?.focus();
             }} icon="save" variant="success" />
           <ActionButton size="compact"

@@ -21,8 +21,8 @@ if (demoMode) {
     app.set('trust proxy', 'loopback');
 }
 
-app.use(demoMode ? cors({ origin: origin || false, credentials: true }) : cors());
-if (demoMode) app.use(requestOrigin);
+app.use(cors({ origin: origin || false, credentials: true }));
+app.use(requestOrigin);
 app.use((_req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
     next();
@@ -31,16 +31,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
     "/kidPhoto",
-    ...(demoMode ? [authenticated, ownMedia] : []),
+    authenticated, ownMedia,
     express.static(path.resolve(__dirname, "./uploads/images/kidPhoto"))
 );
 app.use(
     activityMedia.urlPath,
-    ...(demoMode ? [authenticated, ownMedia] : []),
+    authenticated, ownMedia,
     express.static(activityMedia.directory)
 );
 
-if (demoMode) app.post('/logout', endSession);
+app.post('/logout', endSession);
 
 if (demoMode) {
     app.use('/api', require('./routes/Demo'));

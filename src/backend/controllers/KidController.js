@@ -1,9 +1,11 @@
 const Kid = require("../models/Kid");
 
+const { startSession } = require('../auth/session');
+
 module.exports = {
 
     async list(req, res) {
-        const kids = await Kid.findAll();
+        const kids = await Kid.findAll({ attributes: { exclude: ['code'] } });
 
         return res.json(kids);
     },
@@ -12,38 +14,21 @@ module.exports = {
 
         const {kid_id: kidId} = req.params;
 
-        const kid = await Kid.findOne({
-            where: {id: kidId}
-        });
-        if (kid === null) {
-
-        } else {
-
-        }
-
-        return res.json(kid);
+        const kid = await Kid.findByPk(kidId, { attributes: { exclude: ['code'] } });
+        return kid ? res.json(kid) : res.sendStatus(404);
     },
 
     async login(req, res) {
-
-        const {
-            user,
-            code
-        } = req.body;
-
-        const kid = await Kid.findOne({
-            where: {
-                user: user,
-                code: code
-            }
-        });
-        if (kid === null) {
-
-        } else {
-
+        const { user, code } = req.body || {};
+        if (typeof user !== 'string' || !user || typeof code !== 'string' || !code) {
+            return res.sendStatus(401);
         }
 
-        return res.json(kid.id);
+        const kid = await Kid.findOne({
+            where: { user, code },
+            attributes: ['id']
+        });
+        return kid ? startSession(req, res, 'child', kid.id) : res.sendStatus(401);
     },
 
     async update(req, res) {

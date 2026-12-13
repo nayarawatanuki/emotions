@@ -1,33 +1,26 @@
 const Administrator = require('../models/Administrator');
 
+const { startSession } = require('../auth/session');
+
 module.exports = {
 
     async list(req, res) {
-        const administrators = await Administrator.findAll();
+        const administrators = await Administrator.findAll({ attributes: { exclude: ['password'] } });
 
         return res.json(administrators);
     },
 
     async login(req, res) {
-
-        const {
-            user,
-            password,
-        } = req.body;
-
-        const administrator = await Administrator.findOne({
-            where: {
-                user: user,
-                password: password
-            }
-        });
-        if (administrator === null) {
-
-        } else {
-
+        const { user, password } = req.body || {};
+        if (typeof user !== 'string' || !user || typeof password !== 'string' || !password) {
+            return res.sendStatus(401);
         }
 
-        return res.json(administrator.id);
+        const administrator = await Administrator.findOne({
+            where: { user, password },
+            attributes: ['id']
+        });
+        return administrator ? startSession(req, res, 'professional', administrator.id) : res.sendStatus(401);
     },
 
     async create(req, res) {
@@ -39,7 +32,7 @@ module.exports = {
         const administrator = Administrator.create(
             { name, user, password }
         ).then((response) => {
-            return res.json(response);
+            return res.status(201).json({ id: response.id });
             
         }).catch(() => {
 
