@@ -1,16 +1,18 @@
 :root {
-  --color-ink: #18344c;
-  --color-text-muted: #304b64;
-  --color-text-subtle: #354e65;
-  --color-action: #154d73;
-  --color-action-hover: #103d60;
-  --color-theme: #28688e;
-  --color-field-border: #587892;
-  --color-divider: #ccdce9;
-  --color-surface-muted: #eef5fc;
-  --color-surface-selected: #d8e8f7;
-  --color-selection: #c6dff2;
-  --color-backdrop-rgb: 24 52 76;
+  --color-ink: #153740;
+  --color-text-muted: #36535b;
+  --color-text-subtle: #3c555f;
+  --color-action: #105c66;
+  --color-brand-accent: #65aeb5;
+  --color-action-surface: #315d70;
+  --color-action-surface-hover: #294f60;
+  --color-on-action: #fff;
+  --color-theme: var(--color-action);
+  --color-field-border: #597987;
+  --color-divider: #cbdfe3;
+  --color-surface-muted: #edf7f8;
+  --color-surface-selected: #e0f0f1;
+  --color-selection: #c7e6ee;
 
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--color-ink);
@@ -46,7 +48,7 @@ h1, h2, h3, p {
   outline-offset: 5px;
 }
 ::selection {
-  color: var(--color-ink);
+  color: #173e42;
   background: var(--color-selection);
 }
 
@@ -83,7 +85,7 @@ h1, h2, h3, p {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-text-muted);
+  color: #3e5650;
   font-size: .8rem;
   font-weight: 650;
   letter-spacing: .06em;

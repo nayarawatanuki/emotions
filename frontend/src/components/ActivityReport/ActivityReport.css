@@ -11,7 +11,7 @@
 }
 
 .activity-report::backdrop {
-  background: rgb(var(--color-backdrop-rgb) / 65%);
+  background: rgb(18 39 41 / 65%);
 }
 
 .activity-report-content section {

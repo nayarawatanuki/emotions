@@ -52,7 +52,7 @@
 .care-status {
   display: block;
   margin-block: 16px;
-  color: var(--color-text-muted);
+  color: #34564f;
 }
 .child-directory-identity {
   display: flex;
