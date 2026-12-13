@@ -1,3 +1,4 @@
+import { WorkspacePanel } from '../WorkspacePanel/WorkspacePanel'
 import { useId, useState } from 'react'
 import type { OpenActivity } from '../../features/activities/activities-api'
 import { AvailableActivities } from '../AvailableActivities/AvailableActivities'
@@ -19,7 +20,7 @@ export function ChildActivities({ csrfToken, disabled, visible, onUnauthorized, 
   const [selected, setSelected] = useState(0)
 
   return (
-    <section className="child-activities" aria-labelledby={id}>
+    <WorkspacePanel labelledBy={id}>
       <h2 id={id}>Minhas atividades</h2>
       <TabGroup labelledBy={id} labels={tabs} selected={selected} onSelect={setSelected}
         disabled={disabled || !visible} focusRequest={returnCount}
@@ -31,6 +32,6 @@ export function ChildActivities({ csrfToken, disabled, visible, onUnauthorized, 
           <ChildActivityHistory visible={visible} disabled={disabled}
             onUnauthorized={onUnauthorized} labelledBy={tabId} focusTab={focusTab} />
         )} />
-    </section>
+    </WorkspacePanel>
   )
 }

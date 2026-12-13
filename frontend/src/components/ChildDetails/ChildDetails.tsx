@@ -1,3 +1,4 @@
+import { WorkspacePanel } from '../WorkspacePanel/WorkspacePanel'
 import { ActionButton } from '../ActionButton/ActionButton'
 import type { ReactNode } from 'react'
 import {
@@ -20,10 +21,7 @@ export function ChildDetails({
   onClose: () => void
 }) {
   return (
-    <section
-      className="care-panel child-details"
-      aria-labelledby="child-details-title"
-    >
+    <WorkspacePanel className="child-details" labelledBy="child-details-title">
       <p className="eyebrow">Informações do acompanhamento</p>
       <h2 id="child-details-title">
         {child.name}
@@ -91,6 +89,6 @@ export function ChildDetails({
           Fechar informações
         </ActionButton>
       </div>
-    </section>
+    </WorkspacePanel>
   )
 }

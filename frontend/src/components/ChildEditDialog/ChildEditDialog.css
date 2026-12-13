@@ -13,6 +13,6 @@
   background: rgb(var(--color-backdrop-rgb) / 65%);
 }
 
-.child-edit-dialog > .care-panel {
+.child-edit-dialog > .workspace-panel {
   border: 0;
 }

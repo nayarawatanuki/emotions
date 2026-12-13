@@ -1,3 +1,4 @@
+import { WorkspacePanel } from '../WorkspacePanel/WorkspacePanel'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { useRef, useState, type FormEvent } from 'react'
 import type {
@@ -85,7 +86,7 @@ export function ChildForm({
     }
   }
   return (
-    <section className="care-panel" aria-labelledby="child-form-title">
+    <WorkspacePanel labelledBy="child-form-title">
       <p className="eyebrow">Cada percurso é único</p>
       <h2 id="child-form-title">
         {initial ? 'Editar cadastro' : 'Adicionar criança'}
@@ -225,6 +226,6 @@ export function ChildForm({
           </ActionButton>
         )}
       </form>
-    </section>
+    </WorkspacePanel>
   )
 }

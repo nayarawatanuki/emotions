@@ -3,7 +3,7 @@ import { ApiError } from '../../services/api'
 import { loadSession, loadChildSession, type AdultSession, type ChildSession } from './auth-api'
 
 type Session = AdultSession | ChildSession
-type Status = 'checking' | 'ready' | 'anonymous' | 'locked' | 'error'
+export type SessionStatus = 'checking' | 'ready' | 'anonymous' | 'locked' | 'error'
 
 function focusedControl() {
   const element = document.activeElement
@@ -17,7 +17,7 @@ function sameIdentity(first: Session, second: Session) {
 
 function useSession<T extends Session>(mutating: RefObject<boolean>, loader: (signal: AbortSignal) => Promise<T>) {
   const [session, setSession] = useState<T | null>(null)
-  const [status, setStatus] = useState<Status>('checking')
+  const [status, setStatus] = useState<SessionStatus>('checking')
   const [attempt, setAttempt] = useState(0)
   const current = useRef<T | null>(null)
   const locked = useRef(false)

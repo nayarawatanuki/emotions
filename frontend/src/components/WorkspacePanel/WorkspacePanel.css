@@ -1,0 +1,30 @@
+.workspace-panel {
+  padding: 1.75rem;
+  background: #fffaf2;
+  border: 1px solid var(--color-divider);
+  border-radius: 1rem;
+  min-inline-size: 0;
+}
+
+.workspace-panel h2 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin-block: 0.5rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.workspace-panel > .tab-group {
+  margin-block: 1rem;
+}
+
+@media (max-width: 800px) {
+  .workspace-panel {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .workspace-panel {
+    padding: 1rem;
+  }
+}

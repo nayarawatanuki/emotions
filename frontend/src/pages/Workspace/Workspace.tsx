@@ -1,11 +1,8 @@
 import { SessionReauthentication } from '../../components/SessionReauthentication/SessionReauthentication'
-import { SessionExpiryNotice } from '../../components/SessionExpiryNotice/SessionExpiryNotice'
-import { ActionButton } from '../../components/ActionButton/ActionButton'
+import { WorkspaceLayout } from '../../components/WorkspaceLayout/WorkspaceLayout'
 import { ProfessionalCare } from '../ProfessionalCare/ProfessionalCare'
-import './Workspace.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
-import { AccessLayout } from '../../components/AccessLayout/AccessLayout'
 import { logout } from '../../features/auth/auth-api'
 import { useAdultSession } from '../../features/auth/useAdultSession'
 import { Administration } from '../Administration/Administration'
@@ -48,76 +45,25 @@ export function Workspace() {
   }
   if (status === 'anonymous')
     return <Navigate to="/login" replace state={{ reason: 'session-ended' }} />
+  const administrator = session?.user.role === 'administrator'
   return (
-    <AccessLayout wide={session !== null}>
-      {status === 'checking' && (
-        <div>
-          <h1>Preparando seu espaço.</h1>
-          <output>Conferindo sua sessão…</output>
-        </div>
-      )}
-      {status === 'error' && (
-        <div>
-          <h1>Vamos tentar de novo?</h1>
-          <p className="access-description" role="alert">
-            Não conseguimos conferir sua sessão. Seu acesso precisa ser
-            confirmado para continuar.
-          </p>
-          <ActionButton variant="primary" onClick={refresh}>
-            Tentar novamente
-          </ActionButton>
-        </div>
-      )}
-      {session && (
-        <div hidden={status !== 'ready'} data-private-session-hidden={status !== 'ready' ? '' : undefined}>
-          <p className="eyebrow">
-            {session.user.role === 'administrator'
-              ? 'Administração'
-              : 'Área profissional'}
-          </p>
-          <div className="workspace-heading">
-            <div>
-              <h1>Olá, {session.user.name}.</h1>
-              <p className="access-description">
-                {session.user.role === 'administrator'
-                  ? 'Cuide dos acessos de quem acompanha cada descoberta.'
-                  : 'Um espaço para acolher e acompanhar cada percurso.'}
-              </p>
-            </div>
-            <ActionButton
-              variant="secondary"
-              onClick={leave}
-              disabled={busy}
-            >
-              {busy ? 'Aguarde…' : 'Sair da conta'}
-            </ActionButton>
-          </div>
-          <p className="form-feedback" role="alert">
-            {error}
-          </p>
-          <SessionExpiryNotice />
-          {session.user.role === 'administrator' ? (
-            <Administration
-              visible={status === 'ready'}
-              session={session}
-              disabled={busy}
-              onBusyChange={changeBusy}
-              onUnauthorized={lock}
-              onSessionRefresh={refreshInBackground}
-            />
-          ) : (
-            <ProfessionalCare
-              visible={status === 'ready'}
-              session={session}
-              disabled={busy}
-              onBusyChange={changeBusy}
-              onUnauthorized={lock}
-              onSessionRefresh={refreshInBackground}
-            />
-          )}
-        </div>
-      )}
-      {status === 'locked' && <SessionReauthentication child={false} resume={resume} onExit={end} />}
-    </AccessLayout>
+    <WorkspaceLayout status={status} onRetry={refresh}
+      header={session ? {
+        area: administrator ? 'Administração' : 'Área profissional',
+        name: session.user.name,
+        description: administrator
+          ? 'Cuide dos acessos de quem acompanha cada descoberta.'
+          : 'Um espaço para acolher e acompanhar cada percurso.',
+        busy, error, onSignOut: leave
+      } : undefined}
+      reauthentication={<SessionReauthentication child={false} resume={resume} onExit={end} />}>
+      {session && (administrator ? (
+        <Administration visible={status === 'ready'} session={session} disabled={busy}
+          onBusyChange={changeBusy} onUnauthorized={lock} onSessionRefresh={refreshInBackground} />
+      ) : (
+        <ProfessionalCare visible={status === 'ready'} session={session} disabled={busy}
+          onBusyChange={changeBusy} onUnauthorized={lock} onSessionRefresh={refreshInBackground} />
+      ))}
+    </WorkspaceLayout>
   )
 }
