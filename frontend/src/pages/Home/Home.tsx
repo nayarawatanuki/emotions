@@ -1,3 +1,5 @@
+import { SiteMapLink } from '../../components/SiteMapLink/SiteMapLink'
+import { Link } from 'react-router'
 import { Brand } from '../../components/Brand/Brand'
 import './Home.css'
 
@@ -31,7 +33,7 @@ export function Home() {
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header content-width">
         <Brand />
-        <a className="text-link" href="#sobre">Sobre o Emotions <span aria-hidden="true">↗</span></a>
+        <Link className="text-link" to="/login">Entrar <span aria-hidden="true">↗</span></Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <section className="hero content-width" aria-labelledby="welcome-title">
@@ -59,6 +61,7 @@ export function Home() {
                 <span className="card-symbol child-symbol" aria-hidden="true">✦</span>
                 <div>
                   <h3>Para cada criança</h3>
+                  <Link className="text-link" to="/child/login">Entrar como criança</Link>
                   <p>Atividades para explorar imagens, palavras e emoções, com a mediação de um profissional e respeito às necessidades individuais.</p>
                 </div>
               </article>
@@ -77,6 +80,7 @@ export function Home() {
       <footer className="site-footer content-width">
         <p>Emotions</p>
         <p>Cada criança tem seu próprio jeito de descobrir o mundo.</p>
+        <SiteMapLink />
       </footer>
     </div>
   )

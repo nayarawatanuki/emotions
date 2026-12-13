@@ -26,7 +26,7 @@ jobs:
           - package: backend
             verify: yarn verify
           - package: frontend
-            verify: yarn lint && yarn build
+            verify: yarn lint && yarn test && yarn build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:

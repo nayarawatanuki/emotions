@@ -55,3 +55,9 @@ serviços externos. Essas escolhas não equivalem a uma declaração de
 conformidade integral de acessibilidade.
 
 O roteiro e os critérios para retirar `_old/` estão em `../MIGRATION.md`.
+
+## Acesso ao Emotions
+
+Use `yarn test` para validar o contrato HTTP e a remoção do token de
+convite da URL. O frontend usa a API de autenticação pelo proxy local
+da Vite. A configuração privada fica no backend.
