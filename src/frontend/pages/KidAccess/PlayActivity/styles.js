@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { ActionButton } from '../../../components/ActionButton';
 
 export const Container = styled.main`
     display: flex;
@@ -39,7 +40,7 @@ export const Answers = styled.fieldset`
     margin-block-start: 10%;
 `;
 
-export const Answer = styled.button`
+export const Answer = styled(ActionButton).attrs({ appearance: 'custom' })`
     min-height: 44px;
     min-width: 0;
     overflow-wrap: anywhere;
