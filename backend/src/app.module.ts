@@ -1,3 +1,4 @@
+import { ActivitiesModule } from './modules/activities/activities.module.js';
 import { ChildrenModule } from './modules/children/children.module.js';
 import { ProfessionalsModule } from './modules/professionals/professionals.module.js';
 import { readAuthEnvironment } from './config/auth-environment.js';
@@ -36,6 +37,7 @@ export class AppModule {
               authentication,
               ProfessionalsModule.register(authentication),
               ChildrenModule.register(files, databaseImages),
+              ActivitiesModule.register(databaseImages),
             ]
           : []),
       ],
