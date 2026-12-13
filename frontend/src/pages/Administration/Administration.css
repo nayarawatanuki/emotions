@@ -95,17 +95,17 @@
   border-radius: 6px;
   padding: 3px 9px;
   background: #ede3cd;
-  color: #654b23;
+  color: #5c451f;
   font-size: 0.8rem;
   font-weight: 600;
 }
 .status-active {
   background: var(--color-surface-selected);
-  color: #2d5342;
+  color: var(--color-ink);
 }
 .status-suspended {
   background: #f3ded9;
-  color: #763e38;
+  color: #6f3833;
 }
 .reissue-dialog {
   width: min(540px, calc(100% - 32px));

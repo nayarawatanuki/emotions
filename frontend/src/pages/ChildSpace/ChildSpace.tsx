@@ -1,11 +1,9 @@
 import { SessionReauthentication } from '../../components/SessionReauthentication/SessionReauthentication'
-import { SessionExpiryNotice } from '../../components/SessionExpiryNotice/SessionExpiryNotice'
+import { WorkspaceLayout } from '../../components/WorkspaceLayout/WorkspaceLayout'
 import { ChildActivities } from '../../components/ChildActivities/ChildActivities'
 import { ChildActivity } from '../../components/ChildActivity/ChildActivity'
-import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { useRef, useState } from 'react'
 import { Navigate } from 'react-router'
-import { AccessLayout } from '../../components/AccessLayout/AccessLayout'
 import { logout } from '../../features/auth/auth-api'
 import { useChildSession } from '../../features/auth/useAdultSession'
 import { requestError } from '../../services/api'
@@ -48,37 +46,26 @@ export function ChildSpace() {
   }
 
   return (
-    <AccessLayout wide activity={activity !== null} headerAction={activity && status === 'ready' ? (
-      <ActionButton variant="secondary" disabled={busy} onClick={returnToActivities}>
-        Sair da atividade
-      </ActionButton>
-    ) : undefined}>
-      {status === 'error' ? (
-        <>
-          <h1>Seu espaço</h1>
-          <p role="alert">Não foi possível abrir seu espaço.</p>
-          <ActionButton variant="primary" onClick={refresh}>Tentar de novo</ActionButton>
-        </>
-      ) : status === 'checking' ? <output>Carregando seu espaço…</output> : null}
+    <WorkspaceLayout status={status} onRetry={refresh}
+      header={session ? {
+        area: 'Área da criança',
+        name: session.user.name,
+        description: 'Escolha uma atividade para explorar as emoções.',
+        busy, error, onSignOut: leave, sessionFocus: true
+      } : undefined}
+      exercise={session && activity ? {
+        onLeave: returnToActivities,
+        content: (
+          <ChildActivity activity={activity} csrfToken={session.csrfToken} busy={busy}
+            onBusyChange={changeBusy} onUnauthorized={lock} onBack={returnToActivities} />
+        )
+      } : undefined}
+      reauthentication={<SessionReauthentication child resume={resume} onExit={end} />}>
       {session && (
-        <div hidden={status !== 'ready'} data-private-session-hidden={status !== 'ready' ? '' : undefined}>
-          {activity && (
-            <ChildActivity activity={activity} csrfToken={session.csrfToken} busy={busy}
-              onBusyChange={changeBusy} onUnauthorized={lock} onBack={returnToActivities} />
-          )}
-          <div hidden={activity !== null}>
-            <h1>Olá, {session.user.name}!</h1>
-            <SessionExpiryNotice />
-            <ChildActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'} visible={status === 'ready' && activity === null}
-              onUnauthorized={lock} onOpen={setActivity} returnCount={returnCount} />
-            <ActionButton data-session-focus variant="primary" disabled={busy || status === 'checking'} onClick={leave}>
-              {busy ? 'Saindo…' : 'Sair'}
-            </ActionButton>
-            {error && <p role="alert">{error}</p>}
-          </div>
-        </div>
+        <ChildActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'}
+          visible={status === 'ready' && activity === null} onUnauthorized={lock}
+          onOpen={setActivity} returnCount={returnCount} />
       )}
-      {status === 'locked' && <SessionReauthentication child resume={resume} onExit={end} />}
-    </AccessLayout>
+    </WorkspaceLayout>
   )
 }

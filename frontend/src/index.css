@@ -2,13 +2,16 @@
   --color-ink: #153740;
   --color-text-muted: #36535b;
   --color-text-subtle: #3c555f;
-  --color-action: #105964;
-  --color-action-hover: #0b4956;
-  --color-theme: #057b89;
+  --color-action: #105c66;
+  --color-brand-accent: #65aeb5;
+  --color-action-surface: #315d70;
+  --color-action-surface-hover: #294f60;
+  --color-on-action: #fff;
+  --color-theme: var(--color-action);
   --color-field-border: #597987;
   --color-divider: #cbdfe3;
-  --color-surface-muted: #edf7f9;
-  --color-surface-selected: #d2eaf1;
+  --color-surface-muted: #edf7f8;
+  --color-surface-selected: #e0f0f1;
   --color-selection: #c7e6ee;
 
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;

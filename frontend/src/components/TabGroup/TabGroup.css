@@ -20,8 +20,18 @@
 }
 
 .tab-group-tab[aria-selected="true"] {
-  border-block-end-color: currentColor;
+  border-block-end-color: var(--color-action);
+  background: var(--color-action-surface);
+  color: var(--color-on-action);
   font-weight: 700;
+}
+
+.tab-group-tab[aria-selected="true"]:hover:not(:disabled) {
+  background: var(--color-action-surface-hover);
+}
+
+.tab-group-tab[aria-selected="true"]:focus-visible {
+  outline-color: var(--color-on-action);
 }
 
 .tab-group-tab:focus-visible {

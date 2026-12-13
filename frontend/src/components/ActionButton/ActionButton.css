@@ -3,18 +3,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  border: 1px solid var(--color-action);
   border-radius: 12px;
   min-height: 50px;
   padding: 12px 20px;
-  background: var(--color-action);
-  color: white;
+  background: var(--color-action-surface);
+  color: var(--color-on-action);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .access-button:is(:hover, :focus-visible):not(:disabled) {
-  background: var(--color-action-hover);
+  background: var(--color-action-surface-hover);
 }
 .access-button:disabled {
   cursor: wait;

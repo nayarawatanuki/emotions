@@ -1,3 +1,4 @@
+import { WorkspacePanel } from '../WorkspacePanel/WorkspacePanel'
 import { DataTable } from '../DataTable/DataTable'
 import { ChildThumbnail } from '../ChildPhoto/ChildThumbnail'
 import { RefreshListButton } from '../RefreshListButton/RefreshListButton'
@@ -113,7 +114,7 @@ export function ChildDirectory({
   )
 
   return (
-    <section className="care-panel" aria-labelledby="children-directory-title">
+    <WorkspacePanel labelledBy="children-directory-title">
       <div className="care-section-heading">
         <div>
           <p className="eyebrow">Percursos que você acompanha</p>
@@ -130,6 +131,6 @@ export function ChildDirectory({
       </div>
       <TabGroup labelledBy="children-directory-title" labels={archiveTabs} selected={archived ? 1 : 0}
         disabled={busy} onSelect={(index) => selectTab(index === 1)} renderPanel={() => directory} />
-    </section>
+    </WorkspacePanel>
   )
 }

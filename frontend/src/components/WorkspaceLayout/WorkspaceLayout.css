@@ -1,0 +1,35 @@
+.workspace-header {
+  margin-block-end: 1rem;
+}
+
+.workspace-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  margin-block-end: 1rem;
+}
+
+.workspace-heading-copy {
+  min-inline-size: 0;
+}
+
+.workspace-heading .access-description {
+  margin-block-end: 0;
+}
+
+.workspace-heading > button {
+  flex: none;
+}
+
+@media (width < 480px) {
+  .workspace-heading {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .workspace-heading .eyebrow {
+    justify-content: center;
+  }
+}
