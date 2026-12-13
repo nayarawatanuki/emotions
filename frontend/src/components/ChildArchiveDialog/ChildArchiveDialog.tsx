@@ -21,7 +21,6 @@ export function ChildArchiveDialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const cancel = useRef<HTMLButtonElement>(null)
-  const feedback = useRef<HTMLParagraphElement>(null)
   const pending = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -55,7 +54,6 @@ export function ChildArchiveDialog({
           : requestError(failure) +
               ' O resultado da operação pode não ter sido confirmado. Consulte o cadastro atual antes de tentar novamente.'
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       pending.current = false
       setBusy(false)
@@ -90,7 +88,7 @@ export function ChildArchiveDialog({
           </>
         )}
       </p>
-      <p className="form-feedback" ref={feedback} tabIndex={-1} role="alert">
+      <p className="form-feedback" role="alert">
         {error}
       </p>
       <div className="care-detail-actions">

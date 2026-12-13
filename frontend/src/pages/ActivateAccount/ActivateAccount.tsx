@@ -26,8 +26,6 @@ export function ActivateAccount({
   const [error, setError] = useState('')
   const [invalidPassword, setInvalidPassword] = useState(false)
   const pending = useRef(false)
-  const feedback = useRef<HTMLParagraphElement>(null)
-  const success = useRef<HTMLHeadingElement>(null)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -44,7 +42,6 @@ export function ActivateAccount({
     setInvalidPassword(!!invalid)
     if (invalid) {
       setError(invalid)
-      requestAnimationFrame(() => feedback.current?.focus())
       return
     }
     pending.current = true
@@ -54,7 +51,7 @@ export function ActivateAccount({
       await activateAccount(token, password)
       setComplete(true)
       clearToken()
-      requestAnimationFrame(() => success.current?.focus())
+      requestAnimationFrame(() => document.getElementById('activated-login')?.focus())
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 400) {
         clearToken()
@@ -63,7 +60,6 @@ export function ActivateAccount({
           requestError(failure) +
             ' Se você já concluiu a ativação, tente entrar com sua senha.'
         )
-        requestAnimationFrame(() => feedback.current?.focus())
       }
     } finally {
       form.reset()
@@ -77,14 +73,14 @@ export function ActivateAccount({
       <p className="eyebrow">{child ? 'Primeiro acesso da criança' : 'Primeiro acesso profissional'}</p>
       {complete ? (
         <>
-          <h1 ref={success} tabIndex={-1}>
+          <h1>
             Tudo pronto para começar.
           </h1>
           <output className="access-description">
             Sua conta foi ativada. Agora você pode entrar com seu usuário e a
             senha que escolheu.
           </output>
-          <ActionLink variant="primary" to={loginPath}>
+          <ActionLink id="activated-login" variant="primary" to={loginPath}>
             Ir para o login
           </ActionLink>
         </>
@@ -135,8 +131,6 @@ export function ActivateAccount({
               id="activation-error"
               className="form-feedback"
               role="alert"
-              ref={feedback}
-              tabIndex={-1}
             >
               {error}
             </p>

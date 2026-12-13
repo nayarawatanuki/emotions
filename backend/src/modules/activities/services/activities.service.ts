@@ -265,6 +265,7 @@ export class ActivitiesService {
       )
       .select('activity.id', 'id')
       .addSelect('activity.name', 'name')
+      .addSelect('result.status', 'status')
       .where('child.accountId = :accountId', { accountId: context.user.id })
       .andWhere('child.archivedAt IS NULL')
       .andWhere('activity.archivedAt IS NULL')
@@ -272,7 +273,7 @@ export class ActivitiesService {
       .orderBy('activity.id', 'ASC')
       .limit(pageSize + 1);
     if (after) query.andWhere('activity.id > :after', { after });
-    const rows = await query.getRawMany<Pick<ActivitySummary, 'id' | 'name'>>();
+    const rows = await query.getRawMany<Pick<ActivitySummary, 'id' | 'name'> & { status: 'ready' | 'in_progress' }>();
     const items = rows.slice(0, pageSize);
     return { items, nextCursor: rows.length > pageSize ? (items.at(-1)?.id ?? null) : null };
   }

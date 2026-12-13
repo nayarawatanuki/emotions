@@ -11,19 +11,18 @@ export function SessionReauthentication({ child, resume, onExit }: {
 }) {
   const title = useId()
   const dialog = useRef<HTMLDialogElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null)
 
   useLayoutEffect(() => {
     const element = dialog.current
     element?.showModal()
-    heading.current?.focus()
+    element?.querySelector<HTMLInputElement>('[name=username]')?.focus()
     return () => { element?.close() }
   }, [])
 
   return createPortal(
     <dialog className="session-reauthentication" ref={dialog} aria-labelledby={title}
       onCancel={(event) => event.preventDefault()}>
-      <h1 id={title} ref={heading} tabIndex={-1}>Entre novamente</h1>
+      <h1 id={title}>Entre novamente</h1>
       <p>Use a mesma conta para continuar de onde parou.</p>
       <SignInForm child={child} onDiscard={onExit} onAuthenticated={async (session) => {
         if (resume(session)) return

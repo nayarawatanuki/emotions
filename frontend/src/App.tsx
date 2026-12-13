@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { Home } from './pages/Home/Home'
 import { Login } from './pages/Login/Login'
@@ -20,7 +20,6 @@ export default function App({
 }) {
   const [activationToken, setActivationToken] = useState(initialActivationToken)
   const { pathname } = useLocation()
-  const previousPath = useRef(pathname)
 
   useEffect(() => {
     document.title =
@@ -37,12 +36,7 @@ export default function App({
               : 'Página não encontrada — Emotions'
 
     const firstField = document.querySelector<HTMLElement>('main [data-route-focus]')
-    if (firstField) {
-      firstField.focus()
-    } else if (previousPath.current !== pathname && pathname !== '/workspace') {
-      document.getElementById('conteudo')?.focus()
-    }
-    previousPath.current = pathname
+    firstField?.focus()
   }, [pathname])
 
   return (

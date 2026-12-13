@@ -1,0 +1,10 @@
+.child-activities,
+.child-activity-panel {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.child-activities {
+  margin-block: 1rem;
+}

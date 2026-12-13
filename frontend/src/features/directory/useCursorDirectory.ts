@@ -2,28 +2,31 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError } from '../../services/api'
 
 type DirectoryState<Page> =
-  | { status: 'loading' }
+  | { status: 'loading'; previous?: Page }
   | { status: 'error' }
   | { status: 'ready'; page: Page }
 
 export function useCursorDirectory<Page extends { nextCursor: string | null }>({
   revision,
+  refreshKey,
   visible,
   load,
   onRead,
+  onPageFocus,
   onUnauthorized
 }: {
   revision: number
+  refreshKey?: number
   visible: boolean
   load: (cursor: string | null, signal: AbortSignal) => Promise<Page>
   onRead?: () => void
+  onPageFocus?: () => void
   onUnauthorized: () => void
 }) {
   const [cursors, setCursors] = useState<(string | null)[]>([null])
   const [reload, setReload] = useState(0)
   const [state, setState] = useState<DirectoryState<Page>>({ status: 'loading' })
   const [previousRevision, setPreviousRevision] = useState(revision)
-  const heading = useRef<HTMLHeadingElement>(null)
   const focusNext = useRef(false)
 
   if (previousRevision !== revision) {
@@ -48,14 +51,14 @@ export function useCursorDirectory<Page extends { nextCursor: string | null }>({
         else setState({ status: 'error' })
       })
     return () => controller.abort()
-  }, [cursor, reload, revision, load, onRead, onUnauthorized])
+  }, [cursor, reload, revision, refreshKey, load, onRead, onUnauthorized])
 
   useEffect(() => {
     if (visible && state.status !== 'loading' && focusNext.current) {
-      heading.current?.focus()
+      onPageFocus?.()
       focusNext.current = false
     }
-  }, [visible, state.status])
+  }, [visible, state.status, onPageFocus])
 
   function reset(moveFocus: boolean) {
     focusNext.current = moveFocus
@@ -71,7 +74,7 @@ export function useCursorDirectory<Page extends { nextCursor: string | null }>({
   function previousPage() {
     if (cursors.length === 1) return
     focusNext.current = true
-    setState({ status: 'loading' })
+    setState((current) => ({ status: 'loading', previous: current.status === 'ready' ? current.page : undefined }))
     setCursors((value) => value.slice(0, -1))
   }
 
@@ -79,9 +82,9 @@ export function useCursorDirectory<Page extends { nextCursor: string | null }>({
     const next = state.status === 'ready' && state.page.nextCursor
     if (!next) return
     focusNext.current = true
-    setState({ status: 'loading' })
+    setState((current) => ({ status: 'loading', previous: current.status === 'ready' ? current.page : undefined }))
     setCursors((value) => [...value, next])
   }
 
-  return { state, heading, page: cursors.length, reset, refresh, previousPage, nextPage }
+  return { state, page: cursors.length, reset, refresh, previousPage, nextPage }
 }

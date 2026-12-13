@@ -1,0 +1,26 @@
+.data-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.data-table :is(caption, th, td) {
+  text-align: start;
+}
+
+.data-table :is(th, td) {
+  padding: 0.625rem clamp(0.25rem, 1.5vw, 0.75rem);
+  border-block-end: 1px solid currentColor;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.data-table time {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
+.data-table .secondary-button {
+  padding-inline: clamp(0.375rem, 1.5vw, 1rem);
+  text-align: start;
+}

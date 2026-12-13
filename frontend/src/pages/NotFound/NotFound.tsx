@@ -14,7 +14,7 @@ export function NotFound() {
         <p className="eyebrow">Página não encontrada</p>
         <h1>Vamos voltar ao começo?</h1>
         <p>Não encontramos a página que você procurou. Você pode continuar pela página inicial.</p>
-        <ActionLink className="primary-link" to="/">Voltar para o início</ActionLink>
+        <ActionLink variant="primary" className="primary-link" to="/">Voltar para o início</ActionLink>
       </main>
       <footer className="site-footer content-width"><SiteMapLink /></footer>
     </div>

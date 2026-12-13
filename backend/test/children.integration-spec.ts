@@ -329,6 +329,8 @@ describe('child records isolated by professional on real database with rollback'
     expect(await readdir(imageDirectory)).toEqual([]);
 
     const response = await upload().send(png).expect(200);
+    const directory = await get().expect(200);
+    expect(directory.body.items).toContainEqual(expect.objectContaining({ id: child.id, hasPhoto: true }));
     const updated = response.body as ChildView;
     expect(updated.revision).not.toBe(child.revision);
     expect(response.headers['cache-control']).toBe('no-store');
@@ -464,16 +466,22 @@ describe('child records isolated by professional on real database with rollback'
     const page = response.body as ChildDirectory;
     expect(page.items.map((item) => item.id)).toEqual([own.id]);
     expect(page.nextCursor).toBeNull();
+    expect(page.items[0]).toMatchObject({
+      hasPhoto: false, guardianName: own.guardianName, reportedLevel: own.reportedLevel,
+    });
     expect(Object.keys(page.items[0]!).sort()).toEqual([
       'archived',
       'dateOfBirth',
+      'guardianName',
+      'hasPhoto',
       'id',
       'name',
+      'reportedLevel',
       'treatmentActive',
       'username',
     ]);
     expect(JSON.stringify(page)).not.toMatch(
-      /guardianName|notes|reportedLevel/,
+      /notes|password|photoFileId/,
     );
     await get('/children/' + own.id)
       .expect(200)
@@ -633,7 +641,7 @@ describe('child records isolated by professional on real database with rollback'
       startedAt: null, completedAt: null, outcome: null,
     });
     const { id, name } = summary;
-    await get(available, childSession).expect(200, { items: [{ id, name }], nextCursor: null });
+    await get(available, childSession).expect(200, { items: [{ id, name, status: 'ready' }], nextCursor: null });
     const activityPath = `${available}/${id}`;
     const imagePath = `${activityPath}/image`;
     const open = (token: string, target = activityPath) => request(app.getHttpServer())
@@ -656,6 +664,7 @@ describe('child records isolated by professional on real database with rollback'
       id: expectedOpen.resultId,
     });
     expect(started).toMatchObject({ status: 'in_progress', startedAt: expect.any(Date) });
+    await get(available, childSession).expect(200, { items: [{ id, name, status: 'in_progress' }], nextCursor: null });
     await open(childSession).expect(200, expectedOpen);
     expect(await runner.manager.getRepository(ActivityResultEntity).findOneByOrFail({
       id: started.id,
@@ -788,7 +797,7 @@ describe('child records isolated by professional on real database with rollback'
       firstHistory.body.items[0],
     ]);
     await get(professionalHistory + '?after=' + String(repetition.body.id)).expect(200, firstHistory.body);
-    await get(available, childSession).expect(200, { items: [{ id, name }], nextCursor: null });
+    await get(available, childSession).expect(200, { items: [{ id, name, status: 'ready' }], nextCursor: null });
     await answer(childSession, { ...successful, operationId: randomUUID() }).expect(409);
     await get(`${activityPath}/results/${started.id}/reward`, childSession).expect(200, rewardView);
 

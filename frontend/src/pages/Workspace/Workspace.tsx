@@ -13,13 +13,16 @@ import { ApiError, requestError } from '../../services/api'
 
 export function Workspace() {
   const pending = useRef(false)
-  const { session, status, refresh, end, lock, resume } = useAdultSession(pending)
+  const { session, status, refresh, refreshInBackground, end, lock, resume } = useAdultSession(pending)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  const focused = useRef(false)
   useEffect(() => {
-    document.getElementById('conteudo')?.focus()
-  }, [])
+    if (status !== 'ready' || focused.current) return
+    document.querySelector<HTMLElement>('main [data-session-focus]')?.focus()
+    focused.current = true
+  }, [status])
   const changeBusy = useCallback((value: boolean) => {
     pending.current = value
     setBusy(value)
@@ -100,7 +103,7 @@ export function Workspace() {
               disabled={busy}
               onBusyChange={changeBusy}
               onUnauthorized={lock}
-              onSessionRefresh={refresh}
+              onSessionRefresh={refreshInBackground}
             />
           ) : (
             <ProfessionalCare
@@ -109,7 +112,7 @@ export function Workspace() {
               disabled={busy}
               onBusyChange={changeBusy}
               onUnauthorized={lock}
-              onSessionRefresh={refresh}
+              onSessionRefresh={refreshInBackground}
             />
           )}
         </div>

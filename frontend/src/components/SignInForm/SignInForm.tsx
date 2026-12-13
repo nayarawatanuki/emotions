@@ -15,7 +15,6 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
   const passwordId = id + '-password'
   const feedbackId = id + '-error'
   const pending = useRef(false)
-  const feedback = useRef<HTMLParagraphElement>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -36,7 +35,6 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
       /[\p{Cc}\p{Cs}]/u.test(username)
     ) {
       setError(invalid ?? 'Informe um usuário válido, com até 255 caracteres.')
-      requestAnimationFrame(() => feedback.current?.focus())
       return
     }
     pending.current = true
@@ -46,7 +44,6 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
       const problem = await onAuthenticated(await login(username, password, child))
       if (problem) {
         setError(problem)
-        requestAnimationFrame(() => feedback.current?.focus())
       }
     } catch (failure) {
       setError(
@@ -56,7 +53,6 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
             : 'Não foi possível entrar. Confira usuário e senha. Se ainda não ativou sua conta, use o convite recebido da administração.'
           : requestError(failure)
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       const input = form.elements.namedItem(passwordId)
       if (input instanceof HTMLInputElement) input.value = ''
@@ -93,8 +89,6 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
         id={feedbackId}
         className="form-feedback"
         role="alert"
-        ref={feedback}
-        tabIndex={-1}
       >
         {error}
       </p>

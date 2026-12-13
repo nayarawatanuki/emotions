@@ -107,14 +107,6 @@
   background: #f3ded9;
   color: #763e38;
 }
-.admin-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.9rem;
-}
 .reissue-dialog {
   width: min(540px, calc(100% - 32px));
   max-height: calc(100dvh - 48px);
@@ -152,10 +144,5 @@
 @media (max-width: 380px) {
   .admin-panel {
     padding: 16px;
-  }
-  .admin-pagination {
-    align-items: stretch;
-    flex-direction: column;
-    text-align: center;
   }
 }

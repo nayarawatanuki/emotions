@@ -24,7 +24,7 @@ export interface CreateChildInput {
   notes: string | null
 }
 export interface ChildPage {
-  items: ChildSummary[]
+  items: (ChildSummary & { hasPhoto: boolean; guardianName: string | null; reportedGrade: string | null })[]
   nextCursor: string | null
 }
 const uuid =
@@ -104,7 +104,16 @@ export async function loadChildren(
     )
   )
     throw new ApiError(502)
-  const items = result.items.map(parseChildSummary)
+  const items = result.items.map((item: unknown) => {
+    const child = parseChildSummary(item)
+    const fields = record(item) ? item : {}
+    return {
+      ...child,
+      hasPhoto: fields.hasPhoto === true,
+      guardianName: typeof fields.guardianName === 'string' ? fields.guardianName : null,
+      reportedGrade: typeof fields.reportedLevel === 'string' ? fields.reportedLevel : null
+    }
+  })
   if (
     new Set(items.map((item) => item.id)).size !== items.length ||
     (result.nextCursor !== null &&
@@ -113,9 +122,9 @@ export async function loadChildren(
     throw new ApiError(502)
   return { items, nextCursor: result.nextCursor as string | null }
 }
-export async function loadChild(id: string): Promise<ChildView> {
+export async function loadChild(id: string, signal?: AbortSignal): Promise<ChildView> {
   if (!uuid.test(id)) throw new ApiError(400)
-  return parseChild(await apiRequest('/children/' + id))
+  return parseChild(await apiRequest('/children/' + id, { signal }))
 }
 function childRequestBody({ careActive, reportedGrade, ...fields }: CreateChildInput) {
   return { ...fields, treatmentActive: careActive, reportedLevel: reportedGrade }
@@ -170,14 +179,14 @@ export async function setChildArchived(
 export const childPhotoTypes = ['image/jpeg', 'image/png', 'image/webp']
 export const childPhotoMaxBytes = 5 * 1024 * 1024
 
-function photoPath(id: string) {
+export function childPhotoPath(id: string) {
   if (!uuid.test(id)) throw new ApiError(400)
   return '/children/' + id + '/photo'
 }
 
 export async function loadChildPhoto(id: string, signal: AbortSignal) {
   try {
-    const response = await apiResponse(photoPath(id), {
+    const response = await apiResponse(childPhotoPath(id), {
       headers: { Accept: 'image/webp' },
       signal
     })
@@ -201,7 +210,7 @@ export async function uploadChildPhoto(
     throw new ApiError(400)
   if (file.size > childPhotoMaxBytes) throw new ApiError(413)
   if (!childPhotoTypes.includes(file.type)) throw new ApiError(415)
-  const response = await apiResponse(photoPath(child.id), {
+  const response = await apiResponse(childPhotoPath(child.id), {
     method: 'PUT',
     headers: {
       Accept: 'application/json',

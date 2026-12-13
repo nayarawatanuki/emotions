@@ -1,5 +1,5 @@
 import { ActionButton } from '../ActionButton/ActionButton'
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   formatCivilDate,
   type ChildView
@@ -7,35 +7,25 @@ import {
 export function ChildDetails({
   child,
   children,
-  visible,
   onClose,
   onEdit,
   onArchive,
   disabled = false
 }: {
   disabled?: boolean
-  onEdit?: () => void
+  onEdit?: (opener: HTMLButtonElement) => void
   onArchive?: (opener: HTMLElement) => void
   children?: ReactNode
   child: ChildView
-  visible: boolean
   onClose: () => void
 }) {
-  const heading = useRef<HTMLHeadingElement>(null)
-  const focused = useRef(false)
-  useEffect(() => {
-    if (visible && !focused.current) {
-      heading.current?.focus()
-      focused.current = true
-    }
-  }, [visible])
   return (
     <section
       className="care-panel child-details"
       aria-labelledby="child-details-title"
     >
       <p className="eyebrow">Informações do acompanhamento</p>
-      <h2 ref={heading} tabIndex={-1} id="child-details-title">
+      <h2 id="child-details-title">
         {child.name}
       </h2>
       {child.archived && <p className="form-notice">Cadastro arquivado.</p>}
@@ -86,7 +76,8 @@ export function ChildDetails({
           <ActionButton
             variant="primary" className="care-primary"
             disabled={disabled}
-            onClick={onEdit}
+            id="edit-child-details"
+            onClick={(event) => onEdit(event.currentTarget)}
           >
             Editar cadastro
           </ActionButton>
@@ -94,6 +85,7 @@ export function ChildDetails({
         <ActionButton
           variant="secondary"
           disabled={disabled}
+          id="close-child-details"
           onClick={onClose}
         >
           Fechar informações

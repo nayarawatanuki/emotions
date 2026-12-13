@@ -22,8 +22,7 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
   onBack: () => void
 }) {
   const title = useId()
-  const heading = useRef<HTMLHeadingElement>(null)
-  const errorMessage = useRef<HTMLParagraphElement>(null)
+  const retry = useRef<HTMLButtonElement>(null)
   const request = useRef<AbortController | null>(null)
   const [imageStatus, setImageStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const draggedOption = useRef<string | null>(null)
@@ -33,9 +32,15 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
   const [stale, setStale] = useState(false)
   const [error, setError] = useState('')
   const [feedback, setFeedback] = useState<ActivityFeedback | null>(null)
-  useEffect(() => { heading.current?.focus() }, [])
+  useEffect(() => {
+    if (imageStatus === 'ready') focusFirstOption()
+  }, [imageStatus])
   useEffect(() => () => request.current?.abort(), [])
-  useEffect(() => { if (error) errorMessage.current?.focus() }, [error])
+  useEffect(() => { if (error) retry.current?.focus() }, [error])
+
+  function focusFirstOption() {
+    options.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
+  }
 
   async function submit(optionId: string) {
     if (request.current || stale || feedback || imageStatus !== 'ready') return
@@ -56,7 +61,7 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
       setAttemptsUsed(result.attemptsUsed)
       setPending(null)
       if (result.kind !== 'retry') setFeedback(result)
-      else requestAnimationFrame(() => heading.current?.focus())
+      else requestAnimationFrame(focusFirstOption)
     } catch (failure) {
       if (controller.signal.aborted) return
       if (failure instanceof ApiError && [401, 403].includes(failure.status)) onUnauthorized()
@@ -85,7 +90,7 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
   return (
     <section className="child-activity" aria-labelledby={title}>
       <header>
-        <h1 id={title} ref={heading} tabIndex={-1}>{activity.name}</h1>
+        <h1 id={title}>{activity.name}</h1>
         <p>Escolha ou arraste a emoção que combina com a imagem.</p>
       </header>
       {imageStatus === 'error' ? (
@@ -134,10 +139,10 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
             })}
           </div>
         </fieldset>
-        {error && <p role="alert" ref={errorMessage} tabIndex={-1}>{error}</p>}
+        {error && <p role="alert">{error}</p>}
         {pending && !stale && (
           <div className="child-activity-actions">
-            <ActionButton variant="primary" disabled={busy} onClick={() => { void submit(pending.optionId) }}>
+            <ActionButton ref={retry} variant="primary" disabled={busy} onClick={() => { void submit(pending.optionId) }}>
               {busy ? 'Enviando…' : 'Reenviar resposta'}
             </ActionButton>
           </div>
