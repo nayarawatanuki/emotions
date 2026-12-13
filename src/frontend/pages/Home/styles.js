@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
+import { ActionButton } from '../../components/ActionButton';
 
 export const Container = styled.main`
     display: grid;
@@ -62,7 +62,7 @@ export const EmotionPieces = styled.div`
     span:nth-child(3) { --piece-color: #c98285; }
 `;
 
-export const AccessLink = styled(Link)`
+export const AccessLink = styled(ActionButton).attrs({ appearance: 'custom' })`
     display: block;
     padding: 0.75rem 1rem;
     appearance: none;

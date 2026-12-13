@@ -1,3 +1,4 @@
+import { ActionButton } from '../../../components/ActionButton';
 import FormField from '../../../components/FormField';
 import React, { useState } from "react";
 import PageHeader from '../../../components/PageHeader';
@@ -66,13 +67,13 @@ function KidAccess() {
                         </FormField>
                         
                         {error && <p role="alert">{error}</p>}
-                        <button
+                        <ActionButton appearance="custom"
                             id="list"
                             className="button button-info btn-lg btn-block float-center"
                             type="submit"
                         >
                             Entrar
-                        </button>
+                        </ActionButton>
                     </form>
                 </Content>
             </Container>

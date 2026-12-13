@@ -1,3 +1,4 @@
+import { ActionButton } from '../../../components/ActionButton';
 import React, { useEffect, useRef, useState } from 'react';
 import PageHeader from '../../../components/PageHeader';
 import { useHistory } from 'react-router-dom';
@@ -88,8 +89,8 @@ function PlayActivity() {
   return (
     <>
       <PageHeader>
-        <button type="button" className="button button-danger" disabled={busy}
-          onClick={() => history.push('/kid-activities')}>Sair da atividade</button>
+        <ActionButton appearance="custom" type="button" className="button button-danger" disabled={busy}
+          onClick={() => history.push('/kid-activities')}>Sair da atividade</ActionButton>
       </PageHeader>
       <Container>
         <Content>
@@ -121,8 +122,8 @@ function PlayActivity() {
               }} />
               <p role="status">{feedback}</p>
               {response && response !== activity.emotion && (
-                <button type="button" className="button button-save" disabled={busy}
-                  onClick={() => setConfirming(true)}>Concluir</button>
+                <ActionButton appearance="custom" type="button" className="button button-save" disabled={busy}
+                  onClick={() => setConfirming(true)}>Concluir</ActionButton>
               )}
             </>
           )}
