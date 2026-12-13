@@ -1,0 +1,23 @@
+.session-reauthentication {
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid #276f6a;
+  border-radius: 1rem;
+  background: #fffaf2;
+  color: #243f42;
+  overflow-wrap: anywhere;
+}
+
+.session-reauthentication::backdrop {
+  background: #fffaf2;
+}
+
+.session-reauthentication .sign-in-discard {
+  margin-block-start: 1rem;
+}
+
+body:has([data-private-session-hidden]) > .activity-report,
+body:has([data-private-session-hidden]) [data-private-session-hidden] dialog {
+  visibility: hidden;
+}
