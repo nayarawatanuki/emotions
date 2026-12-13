@@ -6,6 +6,7 @@ import { ActivateAccount } from './pages/ActivateAccount/ActivateAccount'
 import { SiteMap } from './pages/SiteMap/SiteMap'
 import { NotFound } from './pages/NotFound/NotFound'
 
+import { ChildAccess } from './pages/Workspace/ChildAccess'
 import { Workspace } from './pages/Workspace/Workspace'
 
 export default function App({
@@ -46,7 +47,7 @@ export default function App({
       <Route path="/mapa" element={<SiteMap />} />
       <Route path="/login" element={<Login />} />
       <Route path="/child/login" element={<Login child />} />
-      <Route path="/child" element={<Workspace key="child" child />} />
+      <Route path="/child" element={<ChildAccess />} />
       <Route
         path="/activate-account"
         element={
@@ -56,7 +57,7 @@ export default function App({
           />
         }
       />
-      <Route path="/workspace" element={<Workspace key="adult" />} />
+      <Route path="/workspace" element={<Workspace />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
