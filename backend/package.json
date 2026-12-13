@@ -22,7 +22,9 @@
     "typecheck": "tsc --noEmit",
     "verify": "yarn typecheck && yarn lint && yarn test && yarn test:e2e && yarn build",
     "migration:run": "yarn build && node --env-file-if-exists=.env dist/database/run-migrations.js",
-    "migration:status": "yarn build && node --env-file-if-exists=.env dist/database/migration-status.js"
+    "migration:status": "yarn build && node --env-file-if-exists=.env dist/database/migration-status.js",
+    "admin:create-first": "yarn build && node --env-file-if-exists=.env dist/modules/accounts/commands/create-first-admin.js",
+    "test:database": "node --env-file-if-exists=.env ./node_modules/vitest/vitest.mjs run --config ./vitest.config.database.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

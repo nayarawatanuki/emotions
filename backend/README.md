@@ -24,11 +24,33 @@ O papel tem acesso às tabelas da aplicação, com leitura, inserção e atualiz
 O histórico de migrations é privado e deve ser consultado com a conta de
 manutenção. Os comandos `yarn migration:run` e `yarn migration:status` no
 PostgreSQL usam `MIGRATION_DB_USER` e `MIGRATION_DB_PASSWORD` do ambiente
-privado de manutenção. O schema inclui armazenamento de imagens. As rotas autenticadas serão
-integradas nas próximas etapas.
+privado de manutenção. O schema inclui armazenamento de imagens. As rotas de atividades e imagens
+serão integradas nas próximas etapas.
 
 Referências oficiais: [TypeORM com PostgreSQL](https://typeorm.io/docs/drivers/postgres/)
 e [conexão PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).
+
+## Autenticação
+
+Para habilitar a autenticação, configure a conexão privada ao banco e defina
+`AUTH_ENABLED=true`, a origem exata em `AUTH_ORIGIN` e a chave da aplicação
+em `AUTH_SECRET`. A chave deve ter 32 bytes aleatórios, representados por 64
+caracteres hexadecimais minúsculos. Guarde-a no ambiente de execução.
+Em produção, a origem exige HTTPS. Para TLS direto na API, configure os
+caminhos de `TLS_CERT_FILE` e `TLS_KEY_FILE` no ambiente privado.
+
+O comando interativo `yarn admin:create-first` cria o primeiro administrador.
+A execução usa a conta configurada para a API. O comando bloqueia criações
+concorrentes e recusa a operação quando já existe um administrador.
+
+O backend separa as sessões de adultos e crianças, verifica a origem das
+mutações, limita tentativas de acesso e usa convites de ativação de uso único.
+Os testes da integração HTTP aceitam o schema vazio do Supabase com
+`TEST_SUPABASE_EMPTY_SCHEMA=true` e revertem os registros sintéticos.
+
+```sh
+yarn test:database test/adult-auth.integration-spec.ts test/create-first-admin.integration-spec.ts
+```
 
 ## Ambiente e comandos
 
@@ -40,8 +62,8 @@ yarn start:dev
 ```
 
 O padrão é `http://127.0.0.1:3000`. Esta etapa publica a base da API e a
-rota de liveness `GET /health`. A persistência é opcional para o liveness. As etapas seguintes acrescentam
-a autenticação e os fluxos da aplicação.
+rota de liveness `GET /health`. A persistência é opcional para o liveness. A autenticação pode ser ativada
+quando o banco estiver configurado.
 Copie `.env.example` para `.env` se precisar personalizar o ambiente. O arquivo
 real é ignorado pelo Git. Os scripts de execução carregam `.env` pelo suporte
 nativo do Node, sem sobrescrever variáveis já definidas no processo.
