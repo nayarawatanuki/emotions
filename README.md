@@ -121,5 +121,6 @@ use a documentação da branch correspondente.
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
 :star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de
-Camargo desenvolveram juntos o Emotions como TCC. Nayara desenvolveu o Legacy
-e a Modernização após o TCC.
+Camargo desenvolveram juntos o Emotions como TCC.
+
+Nayara desenvolveu o Legacy e a Modernização após o TCC.
