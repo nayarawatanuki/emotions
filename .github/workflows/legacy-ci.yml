@@ -32,5 +32,9 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: yarn install --frozen-lockfile
+      - name: Test backend
+        run: yarn test
+      - name: Audit dependencies
+        run: yarn audit --groups dependencies
       - name: Build frontend
         run: yarn build
