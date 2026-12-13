@@ -5,6 +5,8 @@ import Dropzone from 'react-dropzone';
 import { DropContainer, UploadMessage } from './styles';
 
 export default class Upload extends Component {
+    state = { error: '' };
+
     renderDragMessage = (isDragActive, isDragReject) => {
         if(!isDragActive) {
             return <UploadMessage>Arraste o arquivo aqui</UploadMessage>
@@ -20,20 +22,34 @@ export default class Upload extends Component {
     render() {
         const { id, onUpload, label = 'Escolher imagem' } = this.props;
 
+        const { error } = this.state;
+        const errorId = `${id}-upload-error`;
+
         return (
-            <Dropzone accept="image/*" onDropAccepted={onUpload} multiple={false} maxFiles={1}>
-                { ({ getRootProps, getInputProps, isDragActive, isDragReject}) => (
-                    <DropContainer
-                        {...getRootProps({ role: 'button', 'aria-labelledby': `${id}-upload-message ${id}-upload-purpose` })}
-                        isDragActive={isDragActive}
-                        isDragReject={isDragReject}
-                    >
-                        <input {...getInputProps({ id })} />
-                        <span id={`${id}-upload-purpose`} hidden>{label}</span>
-                        <div id={`${id}-upload-message`}>{this.renderDragMessage(isDragActive, isDragReject)}</div>
-                    </DropContainer>
-                ) }
-            </Dropzone>
+            <>
+                <Dropzone accept="image/*" multiple={false} maxFiles={1}
+                    onDropAccepted={(files) => {
+                        this.setState({ error: '' });
+                        onUpload(files);
+                    }}
+                    onDropRejected={() => this.setState({ error: 'Escolha um único arquivo de imagem compatível.' })}>
+                    {({ getRootProps, getInputProps, isDragActive, isDragReject }) => (
+                        <DropContainer
+                            {...getRootProps({
+                                role: 'button',
+                                'aria-label': `Arraste o arquivo aqui ou ${label.toLowerCase()}`,
+                                'aria-describedby': error ? errorId : undefined
+                            })}
+                            isDragActive={isDragActive}
+                            isDragReject={isDragReject}
+                        >
+                            <input {...getInputProps({ id, 'aria-label': label })} />
+                            {this.renderDragMessage(isDragActive, isDragReject)}
+                        </DropContainer>
+                    )}
+                </Dropzone>
+                <span id={errorId} className="sr-only" role="status">{error}</span>
+            </>
         );
     }
 }

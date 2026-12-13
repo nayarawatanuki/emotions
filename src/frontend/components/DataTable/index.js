@@ -119,7 +119,7 @@ export default function DataTable({ title, columns, rows, renderRow, loading, er
     return (
         <>
             <ScrollRegion className="table-responsive" role="region" aria-label={title}
-                ref={scrollRegion} tabIndex={!compactRows && hasHorizontalOverflow ? 0 : -1}>
+                ref={scrollRegion} tabIndex={hasHorizontalOverflow ? 0 : undefined}>
             <Table className="table table-selectable" role="table" data-compact-rows={compactRows || undefined}>
                 <caption className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>{title}</caption>
                 <thead role="rowgroup">
@@ -138,7 +138,7 @@ export default function DataTable({ title, columns, rows, renderRow, loading, er
                 <Pagination aria-label={`Paginação de ${title}`}>
                     <ActionButton type="button" className="btn btn-outline-info" aria-disabled={page === 1}
                         onClick={() => setPage(Math.max(1, page - 1))}>Anterior</ActionButton>
-                    <span role="status">Página {page} de {pages}</span>
+                    <span role="status" aria-atomic="true">Página {page} de {pages}</span>
                     <ActionButton type="button" className="btn btn-outline-info" aria-disabled={page === pages}
                         onClick={() => setPage(Math.min(pages, page + 1))}>Próxima</ActionButton>
                 </Pagination>
