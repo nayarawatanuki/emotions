@@ -30,14 +30,14 @@ consulta os resultados.
 
 ## :white_circle: Status do Projeto
 
-> Legacy e Legacy TCC disponíveis para demonstração :white_check_mark:
+> Legacy TCC e Legacy disponíveis para demonstração :white_check_mark:
 >
 > Modernização integrada à `main`. Publicação e revisão final em andamento :construction:
 
 | Versão | Sobre |
 | --- | --- |
-| **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
 | **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
+| **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
 | **Modernização** | O frontend continua em React, agora com TypeScript. A API em NestJS usa PostgreSQL no Supabase. Inclui convites, cadastros, atividades, recompensas, resultados e relatórios. |
 
 Acompanhe a modernização pela [documentação da API](backend/README.md) e pela
@@ -72,8 +72,8 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Modernização | Publicação pendente | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
 O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
@@ -109,7 +109,7 @@ use a documentação da branch correspondente.
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
+- **Legacy TCC e Legacy:** React, React Router, Vite, Express, Sequelize e MySQL.
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
   TypeORM e PostgreSQL no Supabase.
 - **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
