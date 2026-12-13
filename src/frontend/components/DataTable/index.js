@@ -94,7 +94,7 @@ export default function DataTable({
                 <Pagination aria-label={`Paginação de ${title}`}>
                     <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === 1}
                         onClick={() => setPage(Math.max(1, page - 1))}>Anterior</ActionButton>
-                    <span role="status">Página {page} de {pageCount} · {start + 1}–{start + visibleRows.length} de {rows.length}</span>
+                    <span role="status" aria-atomic="true">Página {page} de {pageCount} · {start + 1}–{start + visibleRows.length} de {rows.length}</span>
                     <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === pageCount}
                         onClick={() => setPage(Math.min(pageCount, page + 1))}>Próxima</ActionButton>
                 </Pagination>
