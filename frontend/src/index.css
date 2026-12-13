@@ -88,23 +88,11 @@ h1, h2, h3, p {
   letter-spacing: .06em;
 }
 
-.primary-link {
+.access-button.primary-link {
   display: inline-flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  min-height: 50px;
-  padding: 12px 22px;
-  margin-top: 30px;
-  border-radius: 12px;
-  background: var(--color-action);
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.primary-link:hover {
-  background: var(--color-action-hover);
+  inline-size: auto;
+  gap: 2rem;
+  margin-block-start: 30px;
 }
 
 @media (max-width: 720px) {

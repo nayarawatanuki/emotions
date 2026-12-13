@@ -1,3 +1,4 @@
+import { ActionLink } from '../../components/ActionButton/ActionButton'
 import { SiteMapLink } from '../../components/SiteMapLink/SiteMapLink'
 import { Link } from 'react-router'
 import { Brand } from '../../components/Brand/Brand'
@@ -27,13 +28,32 @@ function EmotionIllustration() {
   )
 }
 
+const audiences = [
+  {
+    title: 'Para cada criança',
+    description: 'Atividades para explorar imagens, palavras e emoções, com a mediação de um profissional e respeito às necessidades individuais.',
+    access: 'Entrar como criança',
+    path: '/child/login',
+    symbol: '✦',
+    symbolClass: 'child-symbol'
+  },
+  {
+    title: 'Para profissionais',
+    description: 'Um espaço para organizar atividades e acompanhar os registros das respostas de cada criança.',
+    access: 'Entrar como profissional',
+    path: '/login',
+    symbol: '✳',
+    symbolClass: 'professional-symbol'
+  }
+]
+
 export function Home() {
   return (
     <div className="home">
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header content-width">
         <Brand />
-        <Link className="text-link" to="/login">Entrar <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" to="/login">Acesso profissional <span aria-hidden="true">↗</span></Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <section className="hero content-width" aria-labelledby="welcome-title">
@@ -41,7 +61,9 @@ export function Home() {
             <p className="eyebrow"><span className="small-dot" aria-hidden="true" /> Um espaço para descobrir e sentir</p>
             <h1 id="welcome-title">Cada emoção,<br />uma <span>descoberta.</span></h1>
             <p className="hero-description">Reconhecer, expressar e conversar sobre o que sentimos. Um passo de cada vez, no ritmo de cada criança.</p>
-            <a className="primary-link" href="#sobre">Conheça o Emotions <span aria-hidden="true">↓</span></a>
+            <ActionLink variant="primary" className="primary-link" to="#sobre" reloadDocument>
+              Conheça o Emotions <span aria-hidden="true">↓</span>
+            </ActionLink>
             <p className="hero-note">Conexões que começam com acolhimento.</p>
           </div>
           <div className="hero-art">
@@ -57,21 +79,16 @@ export function Home() {
               <p>O Emotions apoia atividades sobre emoções com crianças com transtorno do espectro autista (TEA), sob a orientação de profissionais de psicologia e psiquiatria.</p>
             </div>
             <div className="audience-grid">
-              <article className="audience-card">
-                <span className="card-symbol child-symbol" aria-hidden="true">✦</span>
-                <div>
-                  <h3>Para cada criança</h3>
-                  <Link className="text-link" to="/child/login">Entrar como criança</Link>
-                  <p>Atividades para explorar imagens, palavras e emoções, com a mediação de um profissional e respeito às necessidades individuais.</p>
-                </div>
-              </article>
-              <article className="audience-card">
-                <span className="card-symbol professional-symbol" aria-hidden="true">✳</span>
-                <div>
-                  <h3>Para quem acompanha</h3>
-                  <p>Um espaço para profissionais organizarem atividades e acompanharem os registros das respostas de cada criança.</p>
-                </div>
-              </article>
+              {audiences.map(({ title, description, access, path, symbol, symbolClass }) => (
+                <article key={path} className="audience-card">
+                  <span className={`card-symbol ${symbolClass}`} aria-hidden="true">{symbol}</span>
+                  <div className="audience-card-copy">
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                    <Link className="text-link" to={path}>{access}</Link>
+                  </div>
+                </article>
+              ))}
             </div>
             <p className="care-note">Uma ferramenta de apoio às atividades. Cada percurso é acompanhado pelo profissional responsável.</p>
           </div>
