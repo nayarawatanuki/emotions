@@ -4,8 +4,8 @@ API NestJS com TypeScript e Express, organizada por módulos de funcionalidade.
 
 ## Modernização no Supabase
 
-O `.env.example` lista apenas as variáveis usadas para conectar a API ao
-PostgreSQL. Em um ambiente privado, preencha `DB_DRIVER=postgres`,
+O `.env.example` lista as variáveis de conexão com PostgreSQL,
+autenticação e armazenamento privado de imagens. Em um ambiente privado, preencha `DB_DRIVER=postgres`,
 `DB_SCHEMA=emotions_modern` e `DB_NAME=postgres`. Use o host do **Session
 pooler** em `DB_HOST`, o usuário de serviço em `DB_USER` e a senha em
 `DB_PASSWORD`. Informe o caminho da CA do Supabase em `DB_CA_FILE`.
@@ -24,8 +24,12 @@ O papel tem acesso às tabelas da aplicação, com leitura, inserção e atualiz
 O histórico de migrations é privado e deve ser consultado com a conta de
 manutenção. Os comandos `yarn migration:run` e `yarn migration:status` no
 PostgreSQL usam `MIGRATION_DB_USER` e `MIGRATION_DB_PASSWORD` do ambiente
-privado de manutenção. O schema inclui armazenamento de imagens. As rotas de atividades e imagens
-serão integradas nas próximas etapas.
+privado de manutenção.
+
+Para cadastrar atividades com imagens e recompensas e armazenar fotos
+privadas no PostgreSQL, defina `IMAGE_STORAGE_DATABASE=true` no ambiente
+da API depois de configurar o banco e a autenticação. As imagens ficam
+no schema da aplicação, com acesso pelas rotas autenticadas.
 
 Referências oficiais: [TypeORM com PostgreSQL](https://typeorm.io/docs/drivers/postgres/)
 e [conexão PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).
