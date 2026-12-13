@@ -16,18 +16,18 @@ export default function Upload({ id, onUpload, label = 'Escolher imagem' }) {
                 onDropRejected={() => setError('Escolha um único arquivo de imagem em um formato compatível.')}>
                 {({ getRootProps, getInputProps, isDragActive, isDragReject }) => (
                     <DropContainer
-                        {...getRootProps({ role: 'button', 'aria-label': label })}
+                        {...getRootProps({ role: 'button', 'aria-label': label, 'aria-describedby': error ? `${id}-upload-error` : undefined })}
                         isDragActive={isDragActive}
                         isDragReject={isDragReject}
                     >
-                        <input {...getInputProps({ id })} />
+                        <input {...getInputProps({ id, 'aria-label': label })} />
                         {isDragReject && <UploadMessage type="error">Arquivo não suportado</UploadMessage>}
                         {isDragActive && !isDragReject && <UploadMessage type="success">Solte o arquivo aqui</UploadMessage>}
                         {!isDragActive && <UploadMessage>{label}</UploadMessage>}
                     </DropContainer>
                 )}
             </Dropzone>
-            <div role="status" className="legacy-field-error">{error}</div>
+            <div id={`${id}-upload-error`} role="status" className="legacy-field-error">{error}</div>
         </>
     );
 }
