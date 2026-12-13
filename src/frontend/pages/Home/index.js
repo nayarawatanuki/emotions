@@ -45,10 +45,10 @@ function Home() {
                     <h1>Bem-Vindo(a)!</h1>
                     {demoMode ? (
                         <>
-                            <AccessLink as="button" type="button" disabled={pending} onClick={() => openDemo('child')}>
+                            <AccessLink type="button" disabled={pending} onClick={() => openDemo('child')}>
                                 Acesso Criança
                             </AccessLink>
-                            <AccessLink as="button" type="button" disabled={pending} onClick={() => openDemo('professional')}>
+                            <AccessLink type="button" disabled={pending} onClick={() => openDemo('professional')}>
                                 Acesso Psicólogo(a)
                             </AccessLink>
                         </>
