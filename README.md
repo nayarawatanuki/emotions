@@ -28,6 +28,9 @@ uma imagem, escolhe a emoção que identifica e pode receber uma recompensa
 visual ao concluir a atividade. O profissional acompanha as atividades e
 consulta os resultados.
 
+No TCC original, seguimos recomendações do guia GAIA. Os ajustes orientados
+pela ABNT e pelas WCAG começaram anos depois, quando retomei o projeto.
+
 ## :white_circle: Status do Projeto
 
 > Legacy TCC e Legacy disponíveis para demonstração :white_check_mark:
@@ -36,7 +39,7 @@ consulta os resultados.
 
 | Versão | Sobre |
 | --- | --- |
-| **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
+| **Legacy TCC** | O projeto original do TCC, com ajustes pontuais de ABNT e WCAG feitos na retomada. Preserva a identidade da apresentação, os botões dourados e o modal com confetes. |
 | **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
 | **Modernização** | O frontend continua em React, agora com TypeScript. A API em NestJS usa PostgreSQL no Supabase. Inclui convites, cadastros, atividades, recompensas, resultados e relatórios. |
 
