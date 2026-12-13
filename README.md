@@ -21,26 +21,29 @@
 
 ## :pencil: Descrição do Projeto
 
-Desenvolvi o **Emotions** como trabalho de conclusão de curso. O projeto
-apoia atividades de reconhecimento de emoções com crianças com transtorno do
+Desenvolvi o **Emotions** com Kevin Cavalheiro de Camargo como trabalho de
+conclusão de curso. O projeto apoia atividades de reconhecimento de emoções com crianças com transtorno do
 espectro autista (TEA), sob orientação de profissionais. A criança observa
 uma imagem, escolhe a emoção que identifica e pode receber uma recompensa
 visual ao concluir a atividade. O profissional acompanha as atividades e
 consulta os resultados.
 
+No TCC original, seguimos recomendações do guia GAIA. Os ajustes orientados
+pela ABNT e pelas WCAG começaram anos depois, quando retomei o projeto.
+
 ## :white_circle: Status do Projeto
 
-> Legacy e Legacy TCC disponíveis para demonstração :white_check_mark:
+> Legacy TCC e Legacy disponíveis para demonstração :white_check_mark:
 >
-> Modernização em desenvolvimento :construction:
+> Modernização integrada à `main`. Publicação e revisão final em andamento :construction:
 
 | Versão | Sobre |
 | --- | --- |
+| **Legacy TCC** | O projeto original do TCC, com ajustes pontuais de ABNT e WCAG feitos na retomada. Preserva a identidade da apresentação, os botões dourados e o modal com confetes. |
 | **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
-| **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
-| **Modernização** | Nova implementação em TypeScript. Já inclui a base de autenticação, a ativação por convite, a administração de profissionais e o cadastro de crianças. A migração de atividades, recompensas e resultados segue em andamento. |
+| **Modernização** | O frontend continua em React, agora com TypeScript. A API em NestJS usa PostgreSQL no Supabase. Inclui convites, cadastros, atividades, recompensas, resultados e relatórios. |
 
-Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawatanuki/emotions/blob/chore/typescript-migration/MIGRATION.md) e pela
+Acompanhe a modernização pela [documentação da API](backend/README.md) e pela
 [issue Reviving Emotions 🦋🩵](https://github.com/nayarawatanuki/emotions/issues/2).
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
@@ -72,9 +75,9 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
+| Modernização | Publicação pendente | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
 O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
 cada demo abre sua versão conectada a uma base MySQL privada. Quando o
@@ -83,29 +86,41 @@ exemplo. O acesso público à demo dispensa login no console da Oracle.
 
 ## :rocket: Abrir e rodar o projeto
 
-Para experimentar as atividades, escolha uma demo na tabela acima. Para
-rodar o código localmente, use a documentação da branch correspondente.
+Para experimentar a atividade do Hulk, abra uma das demos acima. Para
+executar a modernização localmente, use Node.js 24 e Yarn Classic 1.22.22.
 
-Para compilar a versão Legacy TCC integrada à `main`, use Node.js 24 e Yarn Classic:
+Configure o backend com a [documentação da API](backend/README.md) e abra
+um terminal para cada parte da aplicação:
 
 ```bash
+# Backend
+cd backend
 yarn install --frozen-lockfile
-yarn build
+yarn start:dev
 ```
 
-Para executar a API local, copie [`.env.example`](.env.example) para `.env`,
-configure uma base MySQL local e rode `yarn startBack`. Em outro terminal,
-rode `yarn start` e abra http://localhost:3001. Novas imagens são armazenadas
-localmente em `src/backend/uploads/images`.
+```bash
+# Frontend (em outro terminal, na raiz do projeto)
+cd frontend
+yarn install --frozen-lockfile
+yarn dev
+```
+
+Abra o endereço exibido pelo Vite. Consulte a [documentação do frontend](frontend/README.md)
+para as rotas e os comandos de validação. Para rodar as versões históricas,
+use a documentação da branch correspondente.
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
+- **Legacy TCC e Legacy:** React, React Router, Vite, Express, Sequelize e MySQL.
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
-  TypeORM e MySQL.
+  TypeORM e PostgreSQL no Supabase.
 - **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
   Actions.
 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
-:star: [Nayara Watanuki](https://github.com/nayarawatanuki)
+:star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de
+Camargo desenvolveram juntos o Emotions como TCC.
+
+Nayara desenvolveu o Legacy e a Modernização após o TCC.

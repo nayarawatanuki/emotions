@@ -31,18 +31,23 @@ O build verifica os tipos e gera `dist/`. Preview serve o build localmente.
 ## Etapa atual
 
 A página inicial apresenta a identidade visual e o propósito do projeto.
-Os links internos levam à seção de apresentação. Login e integração com a API
-ainda não estão implementados.
+O acesso por convite, a área profissional e as atividades da criança
+usam a API da modernização.
 
 ## Navegação
 
 React Router 8.5.1 é usado no modo declarativo com `BrowserRouter`.
 
 - `/`: página inicial.
+- `/login` e `/child/login`: acessos de adultos e da criança.
+- `/activate-account`: ativação de convite.
+- `/workspace`: administração ou área profissional, conforme a conta.
+- `/child`: atividades e recompensas da criança.
+- `/mapa`: mapa público do site.
 - Outros caminhos: página não encontrada, com retorno ao início.
 
 O título do documento acompanha a rota. Ao mudar de página sem recarregar o
-documento, o foco vai para o conteúdo principal. Os links de seção continuam
+documento, o foco vai para o conteúdo principal ou para o primeiro campo de acesso. Os links de seção continuam
 usando âncoras HTML nativas.
 
 Na hospedagem, URLs da aplicação precisam ser reescritas para `index.html`.
@@ -50,14 +55,13 @@ A página não encontrada é renderizada pelo cliente; essa configuração está
 não produz, por si só, um status HTTP 404 para URLs desconhecidas.
 
 A interface usa HTML semântico, foco visível e ilustrações decorativas ocultas
-das tecnologias assistivas. Não usa animações automáticas, fontes remotas nem
-serviços externos. Essas escolhas não equivalem a uma declaração de
-conformidade integral de acessibilidade.
-
-O roteiro e os critérios para retirar `_old/` estão em `../MIGRATION.md`.
+das tecnologias assistivas. O modal de recompensa tem confetes e respeita a
+preferência por movimento reduzido. A revisão integral de acessibilidade
+continua em andamento.
 
 ## Acesso ao Emotions
 
 Use `yarn test` para validar o contrato HTTP e a remoção do token de
 convite da URL. O frontend usa a API de autenticação pelo proxy local
-da Vite. A configuração privada fica no backend.
+do Vite. Veja a [documentação da API](../backend/README.md) para configurar
+a autenticação e o banco PostgreSQL.
