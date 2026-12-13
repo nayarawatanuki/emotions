@@ -1,6 +1,18 @@
 :root {
+  --color-ink: #153740;
+  --color-text-muted: #36535b;
+  --color-text-subtle: #3c555f;
+  --color-action: #105964;
+  --color-action-hover: #0b4956;
+  --color-theme: #057b89;
+  --color-field-border: #597987;
+  --color-divider: #cbdfe3;
+  --color-surface-muted: #edf7f9;
+  --color-surface-selected: #d2eaf1;
+  --color-selection: #c7e6ee;
+
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: #243f42;
+  color: var(--color-ink);
   background: #fffaf2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,6 +25,7 @@
 }
 body {
   margin: 0;
+  min-width: 320px;
 }
 button, input, select, textarea {
   font: inherit;
@@ -28,12 +41,12 @@ h1, h2, h3, p {
   margin: 0;
 }
 :focus-visible {
-  outline: 3px solid #225f5b;
+  outline: 3px solid var(--color-action);
   outline-offset: 5px;
 }
 ::selection {
   color: #173e42;
-  background: #c7e5dc;
+  background: var(--color-selection);
 }
 
 .content-width {
@@ -62,7 +75,7 @@ h1, h2, h3, p {
   justify-content: space-between;
   gap: 24px;
   padding-block: 28px;
-  border-bottom: 1px solid #d9dfd6;
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .eyebrow {
@@ -84,14 +97,14 @@ h1, h2, h3, p {
   padding: 12px 22px;
   margin-top: 30px;
   border-radius: 12px;
-  background: #225f5b;
+  background: var(--color-action);
   color: white;
   text-decoration: none;
   font-weight: 600;
 }
 
 .primary-link:hover {
-  background: #1c5753;
+  background: var(--color-action-hover);
 }
 
 @media (max-width: 720px) {
@@ -136,4 +149,8 @@ h1, h2, h3, p {
 
 .site-map-terms dd {
   margin-inline-start: 0;
+}
+
+:where(.access-description, .form-hint, .form-feedback, .activity-report-notes) {
+  max-inline-size: 75ch;
 }

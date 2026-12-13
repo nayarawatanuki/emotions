@@ -1,0 +1,70 @@
+.activity-report {
+  inline-size: min(46rem, calc(100% - 2rem));
+  max-inline-size: none;
+  max-block-size: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--color-theme);
+  border-radius: 1rem;
+  background: #fffaf2;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.activity-report::backdrop {
+  background: rgb(18 39 41 / 65%);
+}
+
+.activity-report-content section {
+  margin-block: 1rem;
+}
+
+.activity-report-content img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 18rem;
+  object-fit: contain;
+  margin-block: 0.75rem;
+}
+
+.activity-report-content caption {
+  text-align: start;
+}
+
+.activity-report-notes {
+  white-space: pre-wrap;
+}
+
+div.activity-report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1rem;
+}
+
+@media print {
+  body:has(> .activity-report[open]) > :not(.activity-report),
+  .activity-report .activity-report-controls,
+  .activity-report::backdrop {
+    display: none;
+  }
+
+  .activity-report[open] {
+    position: static;
+    inline-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+    color: black;
+  }
+
+  .activity-report-content :is(h2, h3, h4, caption) {
+    break-after: avoid;
+  }
+
+  .activity-report-content :is(img, tr) {
+    break-inside: avoid;
+  }
+}

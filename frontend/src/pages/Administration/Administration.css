@@ -13,7 +13,7 @@
 .admin-panel {
   padding: 28px;
   background: #fffaf2;
-  border: 1px solid #d9e3d9;
+  border: 1px solid var(--color-divider);
   border-radius: 16px;
   min-width: 0;
 }
@@ -40,17 +40,17 @@
   margin-top: 20px;
 }
 .admin-invitation {
-  background: #edf3ed;
-  border-color: #9cb6a8;
+  background: var(--color-surface-muted);
+  border-color: var(--color-field-border);
 }
 .admin-invitation textarea {
   width: 100%;
   resize: vertical;
   min-height: 100px;
-  border: 1px solid #768b85;
+  border: 1px solid var(--color-field-border);
   border-radius: 10px;
   padding: 12px;
-  color: #243f42;
+  color: var(--color-ink);
   background: #fffdf8;
   overflow-wrap: anywhere;
 }
@@ -70,10 +70,10 @@
   align-items: center;
   gap: 24px;
   padding-block: 22px;
-  border-top: 1px solid #d9e3d9;
+  border-top: 1px solid var(--color-divider);
 }
 .professional-list li:last-child {
-  border-bottom: 1px solid #d9e3d9;
+  border-bottom: 1px solid var(--color-divider);
 }
 .professional-list h3 {
   font-size: 1.1rem;
@@ -83,7 +83,7 @@
   overflow-wrap: anywhere;
 }
 .professional-identity p {
-  color: #455452;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
   margin-block: 4px 10px;
 }
@@ -100,7 +100,7 @@
   font-weight: 600;
 }
 .status-active {
-  background: #dcece0;
+  background: var(--color-surface-selected);
   color: #2d5342;
 }
 .status-suspended {
@@ -120,8 +120,8 @@
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
   background: #fffdf8;
-  color: #243f42;
-  border: 1px solid #768b85;
+  color: var(--color-ink);
+  border: 1px solid var(--color-field-border);
   border-radius: 18px;
   padding: 28px;
 }
