@@ -7,14 +7,14 @@
   border-radius: 12px;
   min-height: 50px;
   padding: 12px 20px;
-  background: #225f5b;
+  background: var(--color-action);
   color: white;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .access-button:is(:hover, :focus-visible):not(:disabled) {
-  background: #1c5753;
+  background: var(--color-action-hover);
 }
 .access-button:disabled {
   cursor: wait;
@@ -22,16 +22,16 @@
 }
 .secondary-button {
   min-height: 44px;
-  border: 1px solid #1a99aa;
+  border: 1px solid var(--color-action);
   border-radius: 10px;
   padding: 10px 16px;
-  color: #105964;
+  color: var(--color-action);
   background: #fffdf8;
   font-weight: 600;
   cursor: pointer;
 }
 .secondary-button:is(:hover, :focus-visible):not(:disabled) {
-  background: #edf3ed;
+  background: var(--color-surface-muted);
   border-color: currentColor;
 }
 .secondary-button:disabled {

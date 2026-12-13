@@ -1,0 +1,148 @@
+.child-activity {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.child-activity header h1 {
+  margin-block: 0 0.25rem;
+}
+
+.child-activity-image {
+  justify-self: center;
+  min-inline-size: 0;
+}
+
+.child-activity-image img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(38vh, 22rem);
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+
+.child-activity > output:empty {
+  display: none;
+}
+
+.child-answer-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.child-answer-form fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.child-answer-form legend {
+  padding: 0;
+  margin-block-end: 0.5rem;
+  font-weight: 700;
+}
+
+.child-answer-options,
+.child-activity-actions,
+.activity-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.child-activity-actions,
+.activity-feedback-actions {
+  justify-content: flex-end;
+}
+
+.child-activity-actions button,
+.activity-feedback-actions button {
+  inline-size: auto;
+  min-block-size: 3rem;
+}
+
+.child-answer-options button {
+  --answer-color: var(--color-action);
+  --answer-surface: #edf7f8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--answer-color);
+  border-radius: 0.75rem;
+  color: var(--color-ink);
+  background: var(--answer-surface);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.child-answer-options button[data-emotion='joy'] { --answer-color: #704600; --answer-surface: #fff3cd; }
+.child-answer-options button[data-emotion='anger'] { --answer-color: #8b292e; --answer-surface: #ffe9e7; }
+.child-answer-options button[data-emotion='sadness'] { --answer-color: #234d80; --answer-surface: #e8f1ff; }
+.child-answer-options button[data-emotion='fear'] { --answer-color: #5c387c; --answer-surface: #f2eaff; }
+.child-answer-options button[data-emotion='surprise'] { --answer-color: #773d19; --answer-surface: #ffefdf; }
+.child-answer-options button[data-emotion='disgust'] { --answer-color: #3f581e; --answer-surface: #e9f5dd; }
+
+.child-answer-options button:is(:hover, :focus-visible):not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--answer-color);
+}
+
+.child-answer-options button:focus-visible {
+  outline-color: var(--answer-color);
+}
+
+.child-answer-options button:disabled {
+  cursor: default;
+}
+
+.activity-feedback-dialog {
+  max-inline-size: min(32rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  overflow: auto;
+  padding: clamp(1.5rem, 5vw, 2rem);
+  border: 1px solid var(--color-theme);
+  border-radius: 1rem;
+  background: #fffaf2;
+  color: var(--color-ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.activity-feedback-dialog::backdrop {
+  background: rgb(18 39 41 / 65%);
+}
+
+.activity-feedback-dialog img {
+  display: block;
+  margin: 0.5rem auto;
+  max-inline-size: 100%;
+  max-block-size: min(40vh, 20rem);
+  object-fit: contain;
+}
+
+.activity-feedback-dialog p {
+  margin-block: 0.5rem 1rem;
+}
+
+.activity-feedback-dialog .activity-support-mark {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+@media (width < 480px) {
+  .child-answer-options,
+  .child-activity-actions,
+  .activity-feedback-actions {
+    justify-content: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .child-answer-options button:focus-visible {
+    outline-color: Highlight;
+  }
+}

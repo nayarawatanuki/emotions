@@ -1,6 +1,7 @@
 import { SessionReauthentication } from '../../components/SessionReauthentication/SessionReauthentication'
 import { SessionExpiryNotice } from '../../components/SessionExpiryNotice/SessionExpiryNotice'
 import { ActionButton } from '../../components/ActionButton/ActionButton'
+import { ProfessionalCare } from '../ProfessionalCare/ProfessionalCare'
 import './Workspace.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
@@ -101,7 +102,16 @@ export function Workspace() {
               onUnauthorized={lock}
               onSessionRefresh={refresh}
             />
-          ) : null}
+          ) : (
+            <ProfessionalCare
+              visible={status === 'ready'}
+              session={session}
+              disabled={busy}
+              onBusyChange={changeBusy}
+              onUnauthorized={lock}
+              onSessionRefresh={refresh}
+            />
+          )}
         </div>
       )}
       {status === 'locked' && <SessionReauthentication child={false} resume={resume} onExit={end} />}

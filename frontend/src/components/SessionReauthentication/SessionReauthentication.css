@@ -2,10 +2,10 @@
   inline-size: min(28rem, calc(100% - 2rem));
   max-block-size: calc(100% - 2rem);
   padding: clamp(1rem, 5vw, 2rem);
-  border: 1px solid #276f6a;
+  border: 1px solid var(--color-theme);
   border-radius: 1rem;
   background: #fffaf2;
-  color: #243f42;
+  color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 
