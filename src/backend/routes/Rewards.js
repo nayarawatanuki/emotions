@@ -1,3 +1,4 @@
+const { authenticated, ownActivity, professional } = require('../auth/session');
 const { apiRoutes } = require('../../routes.mjs');
 const express = require('express');
 const routes = express.Router();
@@ -10,9 +11,9 @@ const Activity = require("../models/Activity");
 const Reward = require('../models/Reward');
 
 //FUNCTIONS
-routes.get(apiRoutes.activityRewards,  RewardController.list);
+routes.get(apiRoutes.activityRewards, authenticated, ownActivity, RewardController.list);
 
-routes.post(apiRoutes.activityRewards, multer(activityImageUpload).single("photo"), async (req, res) => {
+routes.post(apiRoutes.activityRewards, authenticated, professional, multer(activityImageUpload).single("photo"), async (req, res) => {
 
     const { filename: key } = req.file || {};
     const photo = (key && `/activityImage/${encodeURIComponent(key)}`);
@@ -28,8 +29,8 @@ routes.post(apiRoutes.activityRewards, multer(activityImageUpload).single("photo
     }
 })
 
-routes.put(apiRoutes.reward, RewardController.update);
+routes.put(apiRoutes.reward, authenticated, professional, RewardController.update);
 
-routes.delete(apiRoutes.reward, RewardController.delete);
+routes.delete(apiRoutes.reward, authenticated, professional, RewardController.delete);
 
 module.exports = routes;

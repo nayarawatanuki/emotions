@@ -6,7 +6,7 @@ const defaultApiOrigin = process.env.REACT_APP_SAME_ORIGIN === 'true'
 
 const api = Axios.create({
     baseURL: process.env.REACT_APP_LEGACY_API_URL || defaultApiOrigin,
-    withCredentials: process.env.REACT_APP_DEMO_MODE === 'true',
+    withCredentials: true,
 })
 
 export default api;
