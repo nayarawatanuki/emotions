@@ -113,3 +113,27 @@ h1, h2, h3, p {
     gap: 12px;
   }
 }
+
+.site-map-link {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  text-underline-offset: 0.25em;
+}
+
+.site-map-pages {
+  padding-inline-start: 1.25rem;
+}
+
+.site-map-terms {
+  max-inline-size: 75ch;
+}
+
+.site-map-terms dt {
+  margin-block-start: 0.75rem;
+  font-weight: 650;
+}
+
+.site-map-terms dd {
+  margin-inline-start: 0;
+}
