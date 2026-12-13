@@ -66,7 +66,7 @@
 .care-status {
   display: block;
   margin-block: 16px;
-  color: #34564f;
+  color: var(--color-text-muted);
 }
 .child-directory-identity {
   display: flex;

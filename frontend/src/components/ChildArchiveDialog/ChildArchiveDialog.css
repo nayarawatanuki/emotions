@@ -10,7 +10,7 @@
   overflow-wrap: anywhere;
 }
 .child-archive-dialog::backdrop {
-  background: rgb(20 40 40 / 65%);
+  background: rgb(var(--color-backdrop-rgb) / 65%);
 }
 .child-archive-dialog h2 {
   font-size: 1.4rem;

@@ -10,7 +10,7 @@
 }
 
 .child-edit-dialog::backdrop {
-  background: rgb(20 40 40 / 65%);
+  background: rgb(var(--color-backdrop-rgb) / 65%);
 }
 
 .child-edit-dialog > .care-panel {

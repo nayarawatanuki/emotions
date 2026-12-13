@@ -65,7 +65,7 @@
 
 .child-answer-options button {
   --answer-color: var(--color-action);
-  --answer-surface: #edf7f8;
+  --answer-surface: var(--color-surface-muted);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -113,7 +113,7 @@
 }
 
 .activity-feedback-dialog::backdrop {
-  background: rgb(18 39 41 / 65%);
+  background: rgb(var(--color-backdrop-rgb) / 65%);
 }
 
 .activity-feedback-dialog img {

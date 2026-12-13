@@ -1,15 +1,16 @@
 :root {
-  --color-ink: #153740;
-  --color-text-muted: #36535b;
-  --color-text-subtle: #3c555f;
-  --color-action: #105964;
-  --color-action-hover: #0b4956;
-  --color-theme: #057b89;
-  --color-field-border: #597987;
-  --color-divider: #cbdfe3;
-  --color-surface-muted: #edf7f9;
-  --color-surface-selected: #d2eaf1;
-  --color-selection: #c7e6ee;
+  --color-ink: #18344c;
+  --color-text-muted: #304b64;
+  --color-text-subtle: #354e65;
+  --color-action: #154d73;
+  --color-action-hover: #103d60;
+  --color-theme: #28688e;
+  --color-field-border: #587892;
+  --color-divider: #ccdce9;
+  --color-surface-muted: #eef5fc;
+  --color-surface-selected: #d8e8f7;
+  --color-selection: #c6dff2;
+  --color-backdrop-rgb: 24 52 76;
 
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--color-ink);
@@ -45,7 +46,7 @@ h1, h2, h3, p {
   outline-offset: 5px;
 }
 ::selection {
-  color: #173e42;
+  color: var(--color-ink);
   background: var(--color-selection);
 }
 
@@ -82,7 +83,7 @@ h1, h2, h3, p {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #3e5650;
+  color: var(--color-text-muted);
   font-size: .8rem;
   font-weight: 650;
   letter-spacing: .06em;

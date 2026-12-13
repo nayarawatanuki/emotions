@@ -28,7 +28,7 @@
   height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #437c69;
+  background: var(--color-theme);
 }
 
 .hero h1 {

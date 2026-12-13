@@ -57,7 +57,7 @@
 .admin-status {
   display: block;
   margin-block: 16px;
-  color: #34564f;
+  color: var(--color-text-muted);
 }
 .professional-list {
   list-style: none;
@@ -101,7 +101,7 @@
 }
 .status-active {
   background: var(--color-surface-selected);
-  color: #2d5342;
+  color: var(--color-action);
 }
 .status-suspended {
   background: #f3ded9;
@@ -118,7 +118,7 @@
   padding: 28px;
 }
 .reissue-dialog::backdrop {
-  background: #173e4280;
+  background: rgb(var(--color-backdrop-rgb) / 50%);
 }
 .reissue-dialog h2 {
   margin-bottom: 18px;
