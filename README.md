@@ -21,8 +21,8 @@
 
 ## :pencil: Descrição do Projeto
 
-Desenvolvi o **Emotions** como trabalho de conclusão de curso. O projeto
-apoia atividades de reconhecimento de emoções com crianças com transtorno do
+Desenvolvi o **Emotions** com Kevin Cavalheiro de Camargo como trabalho de
+conclusão de curso. O projeto apoia atividades de reconhecimento de emoções com crianças com transtorno do
 espectro autista (TEA), sob orientação de profissionais. A criança observa
 uma imagem, escolhe a emoção que identifica e pode receber uma recompensa
 visual ao concluir a atividade. O profissional acompanha as atividades e
@@ -117,6 +117,6 @@ use a documentação da branch correspondente.
 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
-:star: [Nayara Watanuki](https://github.com/nayarawatanuki) desenvolveu o
-frontend e o backend do TCC original, em coautoria com Kevin Cavalheiro de
-Camargo. O Legacy e a Modernização foram desenvolvidos por Nayara após o TCC.
+:star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de
+Camargo desenvolveram juntos o Emotions como TCC. Nayara desenvolveu o Legacy
+e a Modernização após o TCC.
