@@ -28,36 +28,23 @@ O build verifica os tipos e gera `dist/`. Preview serve o build localmente.
 - `src/index.css`: estilos globais e foco de teclado.
 - `src/App.tsx`: composição da aplicação.
 
-## Etapa atual
+## Aplicação
 
-A página inicial apresenta a identidade visual e o propósito do projeto.
-Os links internos levam à seção de apresentação. Login e integração com a API
-ainda não estão implementados.
+O frontend usa a API por meio de `/api` na mesma origem. Em desenvolvimento,
+o Vite encaminha essas requisições para o backend local. Consulte a
+[documentação da API](../backend/README.md) para configurar autenticação,
+PostgreSQL e armazenamento privado antes de testar os fluxos com login.
 
 ## Navegação
 
-React Router 8.5.1 é usado no modo declarativo com `BrowserRouter`.
+- `/` apresenta o projeto.
+- `/login` abre o acesso de adultos.
+- `/child/login` abre o acesso da criança.
+- `/activate-account` permite ativar um convite.
+- `/workspace` abre a administração ou a área profissional conforme o papel da conta.
+- `/child` abre atividades e recompensas da criança.
+- `/mapa` lista os caminhos públicos.
 
-- `/`: página inicial.
-- Outros caminhos: página não encontrada, com retorno ao início.
-
-O título do documento acompanha a rota. Ao mudar de página sem recarregar o
-documento, o foco vai para o conteúdo principal. Os links de seção continuam
-usando âncoras HTML nativas.
-
-Na hospedagem, URLs da aplicação precisam ser reescritas para `index.html`.
-A página não encontrada é renderizada pelo cliente; essa configuração estática
-não produz, por si só, um status HTTP 404 para URLs desconhecidas.
-
-A interface usa HTML semântico, foco visível e ilustrações decorativas ocultas
-das tecnologias assistivas. Não usa animações automáticas, fontes remotas nem
-serviços externos. Essas escolhas não equivalem a uma declaração de
-conformidade integral de acessibilidade.
-
-O roteiro e os critérios para retirar `_old/` estão em `../MIGRATION.md`.
-
-## Acesso ao Emotions
-
-Use `yarn test` para validar o contrato HTTP e a remoção do token de
-convite da URL. O frontend usa a API de autenticação pelo proxy local
-da Vite. A configuração privada fica no backend.
+Use `yarn lint`, `yarn test` e `yarn build` para validar mudanças.
+A rodada completa de acessibilidade e a validação no ambiente público
+continuam em andamento.
