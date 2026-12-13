@@ -40,7 +40,7 @@ consulta os resultados.
 | **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
 | **Modernização** | O frontend continua em React, agora com TypeScript. A API em NestJS usa PostgreSQL no Supabase. Inclui convites, cadastros, atividades, recompensas, resultados e relatórios. |
 
-Acompanhe a modernização pelo [documentação da API](backend/README.md) e pela
+Acompanhe a modernização pela [documentação da API](backend/README.md) e pela
 [issue Reviving Emotions 🦋🩵](https://github.com/nayarawatanuki/emotions/issues/2).
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
@@ -86,14 +86,26 @@ exemplo. O acesso público à demo dispensa login no console da Oracle.
 Para experimentar a atividade do Hulk, abra uma das demos acima. Para
 executar a modernização localmente, use Node.js 24 e Yarn Classic 1.22.22.
 
-1. Configure o backend seguindo a [documentação da API](backend/README.md).
-   As credenciais ficam no ambiente local, conforme o exemplo sem valores.
-2. Em `backend/`, execute `yarn install --frozen-lockfile` e `yarn start:dev`.
-3. Em `frontend/`, execute `yarn install --frozen-lockfile` e `yarn dev`.
-   Abra o endereço exibido pelo Vite.
+Configure o backend com a [documentação da API](backend/README.md) e abra
+um terminal para cada parte da aplicação:
 
-A [documentação do frontend](frontend/README.md) lista as rotas e os comandos
-de validação. Consulte as branches das demos para executar as versões históricas.
+```bash
+# Backend
+cd backend
+yarn install --frozen-lockfile
+yarn start:dev
+```
+
+```bash
+# Frontend (em outro terminal, na raiz do projeto)
+cd frontend
+yarn install --frozen-lockfile
+yarn dev
+```
+
+Abra o endereço exibido pelo Vite. Consulte a [documentação do frontend](frontend/README.md)
+para as rotas e os comandos de validação. Para rodar as versões históricas,
+use a documentação da branch correspondente.
 
 ## :keyboard: Tecnologias utilizadas
 
