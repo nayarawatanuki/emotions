@@ -13,6 +13,6 @@ export interface ChildView extends ChildSummary {
   notes: string | null;
 }
 export interface ChildDirectory {
-  items: ChildSummary[];
+  items: (ChildSummary & Pick<ChildView, 'guardianName' | 'reportedLevel'> & { hasPhoto: boolean })[];
   nextCursor: string | null;
 }

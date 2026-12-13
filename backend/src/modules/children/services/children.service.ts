@@ -86,14 +86,22 @@ export class ChildrenService {
     archived = false,
   ): Promise<ChildDirectory> {
     const query = this.ownedQuery(context)
+      .addSelect('child.photoFileId', 'photoFileId')
+      .addSelect('child.guardianName', 'guardianName')
+      .addSelect('child.reportedGrade', 'reportedLevel')
       .andWhere(
         archived ? 'child.archivedAt IS NOT NULL' : 'child.archivedAt IS NULL',
       )
       .orderBy('child.id', 'ASC')
       .limit(26);
     if (after) query.andWhere('child.id > :after', { after });
-    const rows = await query.getRawMany<SummaryRow>();
-    const items = rows.slice(0, 25).map(summary);
+    const rows = await query.getRawMany<SummaryRow & Pick<DetailRow, 'photoFileId' | 'guardianName' | 'reportedLevel'>>();
+    const items = rows.slice(0, 25).map((row) => ({
+      ...summary(row),
+      guardianName: row.guardianName,
+      reportedLevel: row.reportedLevel,
+      hasPhoto: !archived && row.photoFileId !== null,
+    }));
     return { items, nextCursor: rows.length > 25 ? items.at(-1)!.id : null };
   }
   async detail(
