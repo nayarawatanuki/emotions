@@ -1,6 +1,6 @@
 import { SessionReauthentication } from '../../components/SessionReauthentication/SessionReauthentication'
 import { SessionExpiryNotice } from '../../components/SessionExpiryNotice/SessionExpiryNotice'
-import { AvailableActivities } from '../../components/AvailableActivities/AvailableActivities'
+import { ChildActivities } from '../../components/ChildActivities/ChildActivities'
 import { ChildActivity } from '../../components/ChildActivity/ChildActivity'
 import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { useRef, useState } from 'react'
@@ -17,10 +17,10 @@ export function ChildSpace() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [activity, setActivity] = useState<OpenActivity | null>(null)
-  const [hasReturnedToActivities, setHasReturnedToActivities] = useState(false)
+  const [returnCount, setReturnCount] = useState(0)
 
   function returnToActivities() {
-    setHasReturnedToActivities(true)
+    setReturnCount((count) => count + 1)
     setActivity(null)
   }
 
@@ -62,21 +62,20 @@ export function ChildSpace() {
       ) : status === 'checking' ? <output>Carregando seu espaço…</output> : null}
       {session && (
         <div hidden={status !== 'ready'} data-private-session-hidden={status !== 'ready' ? '' : undefined}>
-          {activity ? (
+          {activity && (
             <ChildActivity activity={activity} csrfToken={session.csrfToken} busy={busy}
               onBusyChange={changeBusy} onUnauthorized={lock} onBack={returnToActivities} />
-          ) : (
-            <>
-              <h1>Olá, {session.user.name}!</h1>
-              <SessionExpiryNotice />
-              <AvailableActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'} visible={status === 'ready'}
-                onUnauthorized={lock} onOpen={setActivity} restoreFocus={hasReturnedToActivities} />
-              <ActionButton variant="primary" disabled={busy || status === 'checking'} onClick={leave}>
-                {busy ? 'Saindo…' : 'Sair'}
-              </ActionButton>
-              {error && <p role="alert">{error}</p>}
-            </>
           )}
+          <div hidden={activity !== null}>
+            <h1>Olá, {session.user.name}!</h1>
+            <SessionExpiryNotice />
+            <ChildActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'} visible={status === 'ready' && activity === null}
+              onUnauthorized={lock} onOpen={setActivity} returnCount={returnCount} />
+            <ActionButton data-session-focus variant="primary" disabled={busy || status === 'checking'} onClick={leave}>
+              {busy ? 'Saindo…' : 'Sair'}
+            </ActionButton>
+            {error && <p role="alert">{error}</p>}
+          </div>
         </div>
       )}
       {status === 'locked' && <SessionReauthentication child resume={resume} onExit={end} />}

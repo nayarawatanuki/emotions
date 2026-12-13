@@ -23,7 +23,6 @@ export function ChildForm({
   const [today] = useState(() => new Date().toISOString().slice(0, 10))
   const [error, setError] = useState('')
   const pending = useRef(false)
-  const feedback = useRef<HTMLParagraphElement>(null)
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current || disabled) return
@@ -42,7 +41,6 @@ export function ChildForm({
     const invalid = childInputError(input)
     setError(invalid ?? '')
     if (invalid) {
-      requestAnimationFrame(() => feedback.current?.focus())
       return
     }
     pending.current = true
@@ -69,7 +67,6 @@ export function ChildForm({
                 ? ' O salvamento pode ter sido concluído. Seu rascunho foi mantido; confira o cadastro antes de repetir.'
                 : ' O cadastro pode ter sido concluído. Confira a lista antes de repetir.')
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       pending.current = false
     }
@@ -83,7 +80,6 @@ export function ChildForm({
       setError(
         'Não foi possível consultar o cadastro atual. Seu rascunho foi mantido.'
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       pending.current = false
     }
@@ -91,7 +87,7 @@ export function ChildForm({
   return (
     <section className="care-panel" aria-labelledby="child-form-title">
       <p className="eyebrow">Cada percurso é único</p>
-      <h2 id="child-form-title" tabIndex={-1}>
+      <h2 id="child-form-title">
         {initial ? 'Editar cadastro' : 'Adicionar criança'}
       </h2>
       <p className="form-hint">
@@ -197,8 +193,6 @@ export function ChildForm({
         <p
           className="form-feedback"
           id="child-create-error"
-          ref={feedback}
-          tabIndex={-1}
           role="alert"
         >
           {error}
@@ -220,14 +214,14 @@ export function ChildForm({
             Descartar rascunho e consultar cadastro atual
           </ActionButton>
         )}
-        {initial && (
+        {onCancel && (
           <ActionButton
             variant="secondary" className="care-cancel"
             type="button"
             disabled={disabled}
             onClick={onCancel}
           >
-            Cancelar edição
+            Cancelar
           </ActionButton>
         )}
       </form>

@@ -11,12 +11,12 @@ export function ActivityFeedbackDialog({ activityId, feedback, onDismiss, dismis
 }) {
   const title = useId()
   const dialog = useRef<HTMLDialogElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null)
+  const dismiss = useRef<HTMLButtonElement>(null)
   const [imageUnavailable, setImageUnavailable] = useState(false)
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
-    heading.current?.focus()
+    dismiss.current?.focus()
     return () => { element?.close() }
   }, [])
 
@@ -24,7 +24,7 @@ export function ActivityFeedbackDialog({ activityId, feedback, onDismiss, dismis
     <dialog ref={dialog} className="activity-feedback-dialog" aria-labelledby={title}
       onCancel={(event) => { event.preventDefault(); onDismiss() }}>
       {feedback.kind === 'reward' && <RewardConfetti />}
-      <h2 id={title} ref={heading} tabIndex={-1}>
+      <h2 id={title}>
         {feedback.kind === 'reward' ? 'Você conseguiu!' : 'Uma descoberta de cada vez'}
       </h2>
       {feedback.imageAlt !== null && !imageUnavailable ? (
@@ -38,7 +38,7 @@ export function ActivityFeedbackDialog({ activityId, feedback, onDismiss, dismis
       ) : null}
       <p>{feedback.message}</p>
       <footer className="activity-feedback-actions">
-        <ActionButton variant="primary" onClick={onDismiss}>{dismissLabel}</ActionButton>
+        <ActionButton ref={dismiss} variant="primary" onClick={onDismiss}>{dismissLabel}</ActionButton>
       </footer>
     </dialog>
   )

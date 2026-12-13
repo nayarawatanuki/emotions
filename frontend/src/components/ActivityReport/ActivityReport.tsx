@@ -1,3 +1,4 @@
+import { DataTable } from '../DataTable/DataTable'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ActionButton } from '../ActionButton/ActionButton'
@@ -15,7 +16,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
 }) {
   const title = useId()
   const dialog = useRef<HTMLDialogElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
   const content = useRef<HTMLElement>(null)
   const [report, setReport] = useState<Report | null>(null)
   const [error, setError] = useState(false)
@@ -26,7 +27,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
-    heading.current?.focus()
+    closeButton.current?.focus()
     return () => { element?.close() }
   }, [])
 
@@ -61,7 +62,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
     <dialog ref={dialog} className="activity-report" aria-labelledby={title}
       onCancel={(event) => { event.preventDefault(); onDismiss() }}>
       <article ref={content} className="activity-report-content">
-        <h2 id={title} ref={heading} tabIndex={-1}>Relatório de atividade</h2>
+        <h2 id={title}>Relatório de atividade</h2>
         {error && <p role="alert">Não foi possível carregar o relatório.</p>}
         {!error && !report && <output>Carregando relatório…</output>}
         {report && (
@@ -84,21 +85,18 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
                 {report.outcome === 'correct' ? 'Concluída com acerto' : 'Concluída sem acerto'} ·{' '}
                 <time dateTime={report.completedAt}>{date.format(new Date(report.completedAt))}</time>
               </p>
-              <table className="activity-directory-table">
-                <caption>Tentativas da execução {report.sequence}</caption>
-                <thead><tr>
-                  <th scope="col">Tentativa</th><th scope="col">Resposta</th>
-                  <th scope="col">Resultado</th><th scope="col">Tempo</th>
-                </tr></thead>
-                <tbody>{report.attempts.map((attempt) => (
-                  <tr key={attempt.id}>
-                    <th scope="row">{attempt.attemptNumber}</th>
-                    <td>{report.options.find(({ id }) => id === attempt.selectedOptionId)?.label ?? 'Indisponível'}</td>
-                    <td>{attempt.isCorrect ? 'Correta' : 'Incorreta'}</td>
-                    <td>{attempt.durationSeconds} s</td>
-                  </tr>
-                ))}</tbody>
-              </table>
+              <DataTable caption={`Tentativas da execução ${report.sequence}`}
+                headers={['Tentativa', 'Resposta', 'Resultado', 'Tempo']}
+                empty={<p>Nenhuma tentativa registrada.</p>}
+                rows={report.attempts.map((attempt) => ({
+                  id: attempt.id,
+                  cells: [
+                    attempt.attemptNumber,
+                    report.options.find(({ id }) => id === attempt.selectedOptionId)?.label ?? 'Indisponível',
+                    attempt.isCorrect ? 'Correta' : 'Incorreta',
+                    `${attempt.durationSeconds} s`
+                  ]
+                }))} />
             </section>
             <section>
               <h3>Observações da ficha</h3>
@@ -118,7 +116,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
       <div className="activity-report-controls">
         {error && <ActionButton variant="secondary" onClick={() => { setError(false); setRetry((value) => value + 1) }}>Tentar novamente</ActionButton>}
         {report && <ActionButton variant="primary" disabled={printing} onClick={() => { void print() }}>Imprimir ou salvar em PDF</ActionButton>}
-        <ActionButton variant="secondary" onClick={onDismiss}>Fechar relatório</ActionButton>
+        <ActionButton variant="secondary" ref={closeButton} onClick={onDismiss}>Fechar relatório</ActionButton>
       </div>
     </dialog>,
     document.body

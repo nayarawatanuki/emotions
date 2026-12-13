@@ -11,7 +11,6 @@ export function ProfessionalForm({
   onSubmit: (input: { name: string; username: string }) => Promise<void>
 }) {
   const [error, setError] = useState('')
-  const feedback = useRef<HTMLParagraphElement>(null)
   const pending = useRef(false)
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -23,7 +22,6 @@ export function ProfessionalForm({
     const invalid = professionalInputError(name, username)
     setError(invalid ?? '')
     if (invalid) {
-      requestAnimationFrame(() => feedback.current?.focus())
       return
     }
     pending.current = true
@@ -42,7 +40,6 @@ export function ProfessionalForm({
             : requestError(failure) +
               ' O cadastro pode ter sido concluído. Atualize a lista antes de tentar novamente.'
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       pending.current = false
     }
@@ -64,6 +61,7 @@ export function ProfessionalForm({
             <label htmlFor="professional-name">Nome do profissional</label>
             <input
               id="professional-name"
+              data-session-focus
               name="name"
               autoComplete="off"
               required
@@ -91,9 +89,7 @@ export function ProfessionalForm({
           </div>
         </div>
         <p
-          ref={feedback}
           id="professional-create-error"
-          tabIndex={-1}
           className="form-feedback"
           role="alert"
         >

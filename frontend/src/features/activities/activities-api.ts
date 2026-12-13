@@ -68,7 +68,12 @@ export async function loadActivities(childId: string, after: string | null, sign
 }
 
 export function loadAvailableActivities(after: string | null, signal: AbortSignal) {
-  return loadActivityPage('/child/activities', after, signal, parseLabel)
+  return loadActivityPage('/child/activities', after, signal, (value) => {
+    if (!isRecord(value)) throw new ApiError(502)
+    const status = value.status ?? 'ready'
+    if (status !== 'ready' && status !== 'in_progress') throw new ApiError(502)
+    return { ...parseLabel(value), status }
+  })
 }
 
 export async function publishActivity(childId: string, activityId: string, csrfToken: string) {

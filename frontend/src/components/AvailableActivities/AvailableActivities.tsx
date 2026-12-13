@@ -1,11 +1,9 @@
-import { ChildActivityHistory } from '../ChildActivityHistory/ChildActivityHistory'
+import { ChildActivityTable } from '../ChildActivityTable/ChildActivityTable'
 import { ApiError } from '../../services/api'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ActionButton } from '../ActionButton/ActionButton'
-import { DirectoryPagination } from '../DirectoryPagination/DirectoryPagination'
 import { loadAvailableActivities, openActivity, type OpenActivity } from '../../features/activities/activities-api'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
-import './AvailableActivities.css'
 
 export function AvailableActivities({
   csrfToken,
@@ -13,36 +11,34 @@ export function AvailableActivities({
   visible,
   onUnauthorized,
   onOpen,
-  restoreFocus
+  labelledBy,
+  refreshKey,
+  focusTab
 }: {
   csrfToken: string
   disabled: boolean
   visible: boolean
   onUnauthorized: () => void
   onOpen: (activity: OpenActivity) => void
-  restoreFocus: boolean
+  focusTab: () => void
+  labelledBy: string
+  refreshKey: number
 }) {
-  const title = useId()
-  const focusRestored = useRef(false)
   const request = useRef<AbortController | null>(null)
-  const feedback = useRef<HTMLParagraphElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
   const [opening, setOpening] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => () => request.current?.abort(), [])
-  useEffect(() => { if (error) feedback.current?.focus() }, [error])
-  const { state, heading, page, refresh, previousPage, nextPage } =
-    useCursorDirectory({ revision: 0, visible, load: loadAvailableActivities, onUnauthorized })
+  useEffect(() => { if (error) opener.current?.focus() }, [error])
+  const panel = useRef<HTMLDivElement>(null)
+  const { state, page, refresh, previousPage, nextPage } =
+    useCursorDirectory({ revision: 0, refreshKey, visible, load: loadAvailableActivities, onUnauthorized, onPageFocus: focusPageAction })
 
-  useEffect(() => {
-    if (!visible || !restoreFocus || focusRestored.current) return
-    heading.current?.focus()
-    focusRestored.current = true
-  }, [heading, restoreFocus, visible])
-
-  async function open(id: string) {
+  async function open(id: string, button: HTMLButtonElement) {
     if (disabled || request.current) return
     const controller = new AbortController()
     request.current = controller
+    opener.current = button
     setError('')
     setOpening(true)
     try {
@@ -58,45 +54,44 @@ export function AvailableActivities({
     }
   }
 
+  function focusPageAction() {
+    const action = panel.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+    if (action) action.focus()
+    else focusTab()
+  }
+
+  const displayedPage = state.status === 'ready' ? state.page : state.status === 'loading' ? state.previous : undefined
+  const loading = state.status === 'loading'
+  const hasNext = displayedPage?.nextCursor != null
+
   return (
-    <>
-      <section className="available-activities" aria-labelledby={title}>
-        <h2 id={title} ref={heading} tabIndex={-1}>Minhas atividades</h2>
-        <output>{opening ? 'Abrindo atividade…' : ''}</output>
-        {error && <p role="alert" tabIndex={-1} ref={feedback}>{error}</p>}
-        {state.status === 'loading' && <output>Carregando atividades…</output>}
-        {state.status === 'error' && (
-          <>
-            <p role="alert">Não foi possível carregar suas atividades.</p>
-            <ActionButton variant="secondary" disabled={disabled} onClick={refresh}>Tentar de novo</ActionButton>
-          </>
-        )}
-        {state.status === 'ready' && (
-          <>
-            {state.page.items.length === 0 ? (
-              <p>Nenhuma atividade disponível por aqui.</p>
-            ) : (
-              <ul className="available-activity-list">
-                {state.page.items.map((item) => (
-                  <li key={item.id}>
-                    <h3>{item.name}</h3>
-                    <ActionButton variant="secondary" disabled={disabled || opening}
-                      onClick={() => { void open(item.id) }}>
-                      Abrir atividade<span className="visually-hidden"> {item.name}</span>
-                    </ActionButton>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {(page > 1 || state.page.nextCursor !== null) && (
-              <DirectoryPagination label="Páginas de atividades" className="available-activity-pagination"
-                busy={disabled || opening} page={page} hasNext={state.page.nextCursor !== null}
-                onPrevious={previousPage} onNext={nextPage} />
-            )}
-          </>
-        )}
-      </section>
-      <ChildActivityHistory visible={visible} disabled={disabled || opening} onUnauthorized={onUnauthorized} />
-    </>
+    <div className="child-activity-panel" ref={panel}>
+      <output>{opening ? 'Abrindo atividade…' : ''}</output>
+      {error && <p role="alert">{error}</p>}
+      {loading && !displayedPage && <output>Carregando atividades…</output>}
+      {state.status === 'error' && (
+        <>
+          <p role="alert">Não foi possível carregar suas atividades.</p>
+          <ActionButton variant="secondary" disabled={disabled} onClick={refresh}>Tentar de novo</ActionButton>
+        </>
+      )}
+      {displayedPage && (
+        <ChildActivityTable pagination={{
+            label: 'Páginas de atividades', busy: disabled || opening || loading, page, hasNext: hasNext,
+            onPrevious: previousPage, onNext: nextPage
+          }} labelledBy={labelledBy} busy={loading} empty="Nenhuma atividade disponível por aqui." rows={displayedPage.items.map((item) => ({
+          id: item.id,
+          name: item.name,
+          status: item.status === 'in_progress' ? 'Em andamento' : 'Disponível',
+          action: (
+            <ActionButton variant="secondary" disabled={disabled || opening || loading}
+              onClick={(event) => { void open(item.id, event.currentTarget) }}>
+              {item.status === 'in_progress' ? 'Continuar' : 'Começar'}
+              <span className="visually-hidden"> {item.name}</span>
+            </ActionButton>
+          )
+        }))} />
+      )}
+    </div>
   )
 }

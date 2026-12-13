@@ -112,6 +112,8 @@ test('client uses canonical IDs, exact registration fields and CSRF; list exclud
     )
     assert.equal(calls[1].path, '/api/children/' + view.id)
     assert.equal(page.items[0].id, view.id)
+    assert.equal(page.items[0].guardianName, view.guardianName)
+    assert.equal(page.items[0].reportedGrade, view.reportedLevel)
     assert.equal('notes' in page.items[0], false)
     await assert.rejects(loadChild('../professionals'), ApiError)
     assert.equal(calls.length, 3)

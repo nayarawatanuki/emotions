@@ -1,9 +1,9 @@
+import { DataTable } from '../DataTable/DataTable'
 import { ProfessionalActivityHistory } from '../ProfessionalActivityHistory/ProfessionalActivityHistory'
 import { ApiError, requestError } from '../../services/api'
 import { ActivityForm } from '../ActivityForm/ActivityForm'
 import { useCallback, useId, useRef, useState } from 'react'
 import { ActionButton } from '../ActionButton/ActionButton'
-import { DirectoryPagination } from '../DirectoryPagination/DirectoryPagination'
 import { activityStatusLabels, createActivity, loadActivities, publishActivity } from '../../features/activities/activities-api'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
 import './ActivityDirectory.css'
@@ -28,6 +28,7 @@ export function ActivityDirectory({
   onUnauthorized: () => void
 }) {
   const titleId = useId()
+  const directory = useRef<HTMLElement>(null)
   const addButton = useRef<HTMLButtonElement>(null)
   const saving = useRef(false)
   const creationOperation = useRef<string | null>(null)
@@ -41,8 +42,13 @@ export function ActivityDirectory({
     (cursor: string | null, signal: AbortSignal) => loadActivities(childId, cursor, signal),
     [childId]
   )
-  const { state, heading, page, refresh, previousPage, nextPage } =
-    useCursorDirectory({ revision: 0, visible, load, onRead, onUnauthorized })
+  const { state, page, refresh, previousPage, nextPage } =
+    useCursorDirectory({ revision: 0, visible, load, onRead, onUnauthorized, onPageFocus: focusDirectoryAction })
+
+  function focusDirectoryAction() {
+    (directory.current?.querySelector<HTMLButtonElement>('.data-table button:not(:disabled)') ??
+      addButton.current ?? document.getElementById('close-child-details'))?.focus()
+  }
 
   function closeForm() {
     creationOperation.current = null
@@ -82,7 +88,7 @@ export function ActivityDirectory({
     }
   }
 
-  async function publish(activityId: string) {
+  async function publish(activityId: string, opener: HTMLButtonElement) {
     if (disabled || saving.current) return
     saving.current = true
     onBusyChange(true)
@@ -100,7 +106,7 @@ export function ActivityDirectory({
         setPublishError(failure instanceof ApiError && failure.status === 409
           ? 'Não foi possível publicar esta atividade. Confira se a ficha está ativa e o cadastro da atividade está completo.'
           : requestError(failure))
-        requestAnimationFrame(() => heading.current?.focus())
+        requestAnimationFrame(() => opener.focus())
       }
     } finally {
       saving.current = false
@@ -109,9 +115,9 @@ export function ActivityDirectory({
   }
 
   return (
-    <section className="activity-directory" aria-labelledby={titleId}>
+    <section ref={directory} className="activity-directory" aria-labelledby={titleId}>
       <div className="care-section-heading">
-        <h3 id={titleId} ref={heading} tabIndex={-1}>Atividades</h3>
+        <h3 id={titleId}>Atividades</h3>
         {!archived && !creating && (
           <ActionButton ref={addButton} variant="primary" className="care-primary" disabled={disabled}
             onClick={() => { setStatus(''); setCreating(true) }}>
@@ -134,60 +140,43 @@ export function ActivityDirectory({
       )}
       {state.status === 'ready' && (
         <>
-          {state.page.items.length ? (
-            <table className="activity-directory-table" aria-labelledby={titleId}>
-              <thead>
-                <tr>
-                  <th scope="col">Atividade</th>
-                  <th scope="col">Emoção</th>
-                  <th scope="col">Situação</th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.page.items.map((item) => (
-                  <tr key={item.id}>
-                    <th scope="row">{item.name}</th>
-                    <td>{item.emotion}</td>
-                    <td>
-                      <span>{activityStatusLabels[item.status]}</span>
-                      {!archived && item.status === 'draft' && (
-                        <ActionButton variant="secondary" className="activity-row-action"
-                          disabled={disabled || creating} onClick={() => { void publish(item.id) }}>
-                          Publicar<span className="visually-hidden"> {item.name}</span>
-                        </ActionButton>
-                      )}
-                      {item.status !== 'draft' && (
-                        <ActionButton variant="secondary" className="activity-row-action" disabled={disabled || creating}
-                          onClick={(event) => { historyOpener.current = event.currentTarget; setHistory(item) }}>
-                          Ver histórico<span className="visually-hidden"> de {item.name}</span>
-                        </ActionButton>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p className="form-notice">Nenhuma atividade nesta página.</p>
-          )}
-          {(page > 1 || state.page.nextCursor !== null) && (
-            <DirectoryPagination
-              label="Páginas de atividades"
-              className="care-pagination"
-              busy={disabled}
-              page={page}
-              hasNext={state.page.nextCursor !== null}
-              onPrevious={previousPage}
-              onNext={nextPage}
-            />
-          )}
+          <DataTable pagination={{
+            label: 'Páginas de atividades', busy: disabled, page, hasNext: state.page.nextCursor !== null,
+            onPrevious: previousPage, onNext: nextPage
+          }} labelledBy={titleId} headers={['Atividade', 'Emoção', 'Situação', 'Ação']}
+            empty={<p className="form-notice">Nenhuma atividade nesta página.</p>}
+            rows={state.page.items.map((item) => ({
+              id: item.id,
+              cells: [
+                item.name,
+                item.emotion,
+                activityStatusLabels[item.status],
+                <>
+                  {!archived && item.status === 'draft' && (
+                    <ActionButton variant="secondary" disabled={disabled || creating}
+                      onClick={(event) => { void publish(item.id, event.currentTarget) }}>
+                      Publicar<span className="visually-hidden"> {item.name}</span>
+                    </ActionButton>
+                  )}
+                  {item.status !== 'draft' && (
+                    <ActionButton variant="secondary" disabled={disabled || creating}
+                      onClick={(event) => { historyOpener.current = event.currentTarget; setHistory(item) }}>
+                      Ver histórico<span className="visually-hidden"> de {item.name}</span>
+                    </ActionButton>
+                  )}
+                </>
+              ]
+            }))} />
         </>
       )}
       {history && <ProfessionalActivityHistory key={history.id} childId={childId} activity={history}
         csrfToken={csrfToken} archived={archived} disabled={disabled} visible={visible}
         onBusyChange={onBusyChange} onUnauthorized={onUnauthorized} onClose={() => {
           setHistory(null)
-          requestAnimationFrame(() => (historyOpener.current?.isConnected ? historyOpener.current : heading.current)?.focus())
+          requestAnimationFrame(() => {
+            if (historyOpener.current?.isConnected) historyOpener.current.focus()
+            else focusDirectoryAction()
+          })
         }} />}
     </section>
   )

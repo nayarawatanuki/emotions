@@ -15,14 +15,14 @@ export function InvitationCard({
   child?: boolean
   onDismiss: () => void
 }) {
-  const heading = useRef<HTMLHeadingElement>(null)
+  const copyButton = useRef<HTMLButtonElement>(null)
   const field = useRef<HTMLTextAreaElement>(null)
   const [message, setMessage] = useState('')
   const [copying, setCopying] = useState(false)
   const focused = useRef(false)
   useEffect(() => {
     if (visible && !focused.current) {
-      heading.current?.focus()
+      copyButton.current?.focus()
       focused.current = true
     }
   }, [visible])
@@ -49,7 +49,7 @@ export function InvitationCard({
       aria-labelledby="invitation-title"
     >
       <p className="eyebrow">Próximo passo: entregar o acesso</p>
-      <h2 id="invitation-title" ref={heading} tabIndex={-1}>
+      <h2 id="invitation-title">
         Convite de {recipient.name}
       </h2>
       <p>
@@ -86,6 +86,7 @@ export function InvitationCard({
         <ActionButton
           variant="primary" className="admin-primary"
           disabled={copying}
+          ref={copyButton}
           onClick={copy}
         >
           {copying ? 'Copiando…' : 'Copiar convite'}

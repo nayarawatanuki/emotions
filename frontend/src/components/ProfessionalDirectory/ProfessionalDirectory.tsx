@@ -1,3 +1,5 @@
+import { RefreshListButton } from '../RefreshListButton/RefreshListButton'
+import { useRef } from 'react'
 import { DirectoryPagination } from '../DirectoryPagination/DirectoryPagination'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
@@ -22,8 +24,9 @@ export function ProfessionalDirectory({
   onUnauthorized: () => void
   onRead: () => void
 }) {
-  const { state, heading, page, refresh, previousPage, nextPage } =
-    useCursorDirectory({ revision, visible, load: loadProfessionals, onRead, onUnauthorized })
+  const updateButton = useRef<HTMLButtonElement>(null)
+  const { state, page, refresh, previousPage, nextPage } =
+    useCursorDirectory({ revision, visible, load: loadProfessionals, onRead, onUnauthorized, onPageFocus: () => updateButton.current?.focus() })
   return (
     <section
       className="admin-panel"
@@ -32,17 +35,11 @@ export function ProfessionalDirectory({
       <div className="admin-section-heading">
         <div>
           <p className="eyebrow">Acessos da equipe</p>
-          <h2 ref={heading} tabIndex={-1} id="professional-directory-title">
+          <h2 id="professional-directory-title">
             Profissionais
           </h2>
         </div>
-        <ActionButton
-          variant="secondary"
-          disabled={busy || state.status === 'loading'}
-          onClick={refresh}
-        >
-          Atualizar lista
-        </ActionButton>
+        <RefreshListButton ref={updateButton} disabled={busy || state.status === 'loading'} onClick={refresh} />
       </div>
       <p className="form-hint">
         Confira a situação da conta antes de entregar um convite ou gerar outro. A
@@ -107,7 +104,6 @@ export function ProfessionalDirectory({
           )}
           <DirectoryPagination
             label="Páginas de profissionais"
-            className="admin-pagination"
             busy={busy}
             page={page}
             hasNext={state.page.nextCursor !== null}

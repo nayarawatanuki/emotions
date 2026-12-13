@@ -16,7 +16,6 @@ export function ReissueDialog({
 }) {
   const cancelButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const feedback = useRef<HTMLParagraphElement>(null)
   const pending = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -46,7 +45,6 @@ export function ReissueDialog({
           : requestError(failure) +
               ' Se a solicitação foi concluída, o convite anterior já pode estar inválido. Ao gerar outro convite, o link atual deixará de funcionar.'
       )
-      requestAnimationFrame(() => feedback.current?.focus())
     } finally {
       pending.current = false
       setBusy(false)
@@ -69,7 +67,7 @@ export function ReissueDialog({
         {professional.username}) deixará de funcionar. O novo valerá por 24
         horas. O histórico será preservado.
       </p>
-      <p ref={feedback} className="form-feedback" tabIndex={-1} role="alert">
+      <p className="form-feedback" role="alert">
         {error}
       </p>
       <div className="admin-actions">

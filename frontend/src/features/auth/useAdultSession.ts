@@ -5,6 +5,12 @@ import { loadSession, loadChildSession, type AdultSession, type ChildSession } f
 type Session = AdultSession | ChildSession
 type Status = 'checking' | 'ready' | 'anonymous' | 'locked' | 'error'
 
+function focusedControl() {
+  const element = document.activeElement
+  return element instanceof HTMLElement && element.matches('button, a[href], input, select, textarea')
+    ? element : null
+}
+
 function sameIdentity(first: Session, second: Session) {
   return first.user.id === second.user.id && first.user.role === second.user.role
 }
@@ -17,6 +23,7 @@ function useSession<T extends Session>(mutating: RefObject<boolean>, loader: (si
   const locked = useRef(false)
   const request = useRef<AbortController | null>(null)
   const focusBeforeLock = useRef<HTMLElement | null>(null)
+  const focusBeforeCheck = useRef<HTMLElement | null>(null)
 
   const end = useCallback(() => {
     request.current?.abort()
@@ -32,10 +39,8 @@ function useSession<T extends Session>(mutating: RefObject<boolean>, loader: (si
       end()
       return
     }
-    if (!locked.current) {
-      const focused = document.activeElement
-      focusBeforeLock.current = focused instanceof HTMLElement ? focused : null
-    }
+    if (!locked.current) focusBeforeLock.current = focusedControl() ?? focusBeforeCheck.current
+    focusBeforeCheck.current = null
     locked.current = true
     setStatus('locked')
   }, [end])
@@ -56,17 +61,30 @@ function useSession<T extends Session>(mutating: RefObject<boolean>, loader: (si
       focusBeforeLock.current = null
       if (target?.isConnected) target.focus()
       if (document.activeElement === document.body)
-        document.getElementById('conteudo')?.focus()
+        document.querySelector<HTMLElement>('main [data-session-focus]')?.focus()
     })
     return true
   }
 
-  const refresh = useCallback(() => {
+  const refreshInBackground = useCallback(() => {
     if (locked.current) return
     request.current?.abort()
-    setStatus('checking')
     setAttempt((value) => value + 1)
   }, [])
+
+  const refresh = useCallback(() => {
+    if (locked.current) return
+    focusBeforeCheck.current = focusedControl() ?? focusBeforeCheck.current
+    setStatus('checking')
+    refreshInBackground()
+  }, [refreshInBackground])
+
+  useEffect(() => {
+    if (status !== 'ready') return
+    const target = focusBeforeCheck.current
+    focusBeforeCheck.current = null
+    if (target?.isConnected && document.activeElement === document.body) target.focus()
+  }, [status])
 
   useEffect(() => {
     if (locked.current) return
@@ -108,7 +126,7 @@ function useSession<T extends Session>(mutating: RefObject<boolean>, loader: (si
     return () => clearTimeout(timer)
   }, [session, lock])
 
-  return { session, status, refresh, end, lock, resume }
+  return { session, status, refresh, refreshInBackground, end, lock, resume }
 }
 
 export function useAdultSession(mutating: RefObject<boolean>) {

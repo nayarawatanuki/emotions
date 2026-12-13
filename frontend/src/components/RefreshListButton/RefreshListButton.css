@@ -1,0 +1,30 @@
+.refresh-list-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.secondary-button.refresh-list-button {
+  display: inline-grid;
+  min-inline-size: 44px;
+  padding: 0;
+  place-items: center;
+}
+
+.refresh-list-tooltip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--color-action);
+  color: white;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.refresh-list-control:hover .refresh-list-tooltip,
+.refresh-list-button:focus-visible + .refresh-list-tooltip {
+  visibility: visible;
+}

@@ -1,44 +1,49 @@
-import { DirectoryPagination } from '../DirectoryPagination/DirectoryPagination'
+import { DataTable } from '../DataTable/DataTable'
+import { ChildThumbnail } from '../ChildPhoto/ChildThumbnail'
+import { RefreshListButton } from '../RefreshListButton/RefreshListButton'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { useCursorDirectory } from '../../features/directory/useCursorDirectory'
-import { useCallback, useId, useRef } from 'react'
+import { useCallback, useRef } from 'react'
+import { TabGroup } from '../TabGroup/TabGroup'
 import {
   loadChildren,
   formatCivilDate
 } from '../../features/children/children-api'
-const archiveTabs = [
-  { archived: false, label: 'Ativas' },
-  { archived: true, label: 'Arquivadas' }
-] as const
+const archiveTabs = ['Ativas', 'Arquivadas'] as const
 
 export function ChildDirectory({
   revision,
+  refreshKey,
   archived,
   onArchivedChange,
   busy,
   visible,
   onSelect,
+  onEdit,
+  onAdd,
   onRead,
   onUnauthorized
 }: {
   revision: number
+  refreshKey: number
   archived: boolean
   onArchivedChange: (archived: boolean) => void
   busy: boolean
   visible: boolean
   onSelect: (id: string) => void
+  onEdit: (id: string, opener: HTMLButtonElement) => void
+  onAdd: () => void
   onRead: () => void
   onUnauthorized: () => void
 }) {
-  const tabsId = useId()
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const updateButton = useRef<HTMLButtonElement>(null)
   const load = useCallback(
     (cursor: string | null, signal: AbortSignal) =>
       loadChildren(cursor, signal, archived),
     [archived]
   )
-  const { state, heading, page, refresh, previousPage, nextPage, reset } =
-    useCursorDirectory({ revision, visible, load: load, onRead, onUnauthorized })
+  const { state, page, refresh, previousPage, nextPage, reset } =
+    useCursorDirectory({ revision, refreshKey, visible, load, onRead, onUnauthorized, onPageFocus: () => updateButton.current?.focus() })
   function selectTab(value: boolean) {
     if (archived === value) return
     reset(false)
@@ -64,54 +69,44 @@ export function ChildDirectory({
         </>
       ) : (
         <>
-          {state.page.items.length === 0 ? (
-            <p className="form-notice">
-              {archived
-                ? 'Nenhuma criança arquivada nesta página.'
-                : 'Nenhuma criança nesta página. Cadastre uma criança acima ou volte à primeira página da lista.'}
-            </p>
-          ) : (
-            <ul className="children-list">
-              {state.page.items.map((child) => (
-                <li key={child.id}>
-                  <div className="child-identity">
-                    <h3>{child.name}</h3>
-                    <p>Usuário: {child.username}</p>
-                    <p>
-                      Nascimento:{' '}
-                      <time dateTime={child.dateOfBirth}>
-                        {formatCivilDate(child.dateOfBirth)}
-                      </time>
-                    </p>
-                    <span className="child-status">
-                      {child.archived
-                        ? 'Cadastro arquivado'
-                        : child.careActive
-                          ? 'Acompanhamento ativo'
-                          : 'Acompanhamento inativo'}
-                    </span>
+          <DataTable pagination={{
+            label: 'Páginas de crianças', busy: busy, page, hasNext: state.page.nextCursor !== null,
+            onPrevious: previousPage, onNext: nextPage
+          }} labelledBy="children-directory-title" headers={['Criança', 'Acompanhamento', 'Ações']}
+            empty={<p className="form-notice">
+              {archived ? 'Nenhuma criança arquivada nesta página.' : 'Nenhuma criança nesta página.'}
+            </p>}
+            rows={state.page.items.map((child) => ({
+              id: child.id,
+              cells: [
+                <div key="identity" className="child-directory-identity">
+                  <ChildThumbnail key={`${child.id}-${revision}`} child={child} />
+                  <div>
+                    {child.name}
+                    <div className="child-directory-meta">Usuário: {child.username}</div>
+                    <div className="child-directory-meta">
+                      Nascimento: <time dateTime={child.dateOfBirth}>{formatCivilDate(child.dateOfBirth)}</time>
+                    </div>
                   </div>
-                  <ActionButton
-                    variant="secondary"
-                    disabled={busy}
-                    onClick={() => onSelect(child.id)}
-                  >
-                    Ver cadastro
-                    <span className="visually-hidden"> de {child.name}</span>
+                </div>,
+                <div key="care">
+                  <span>{child.archived ? 'Arquivado' : child.careActive ? 'Ativo' : 'Inativo'}</span>
+                  <div className="child-directory-meta">Grau: {child.reportedGrade || 'Não informado'}</div>
+                  <div className="child-directory-meta">Responsável: {child.guardianName || 'Não informado'}</div>
+                </div>,
+                <div key="actions" className="child-directory-actions">
+                  <ActionButton variant="secondary" disabled={busy} onClick={() => onSelect(child.id)}>
+                    Ver cadastro<span className="visually-hidden"> de {child.name}</span>
                   </ActionButton>
-                </li>
-              ))}
-            </ul>
-          )}
-          <DirectoryPagination
-            label="Páginas de crianças"
-            className="care-pagination"
-            busy={busy}
-            page={page}
-            hasNext={state.page.nextCursor !== null}
-            onPrevious={previousPage}
-            onNext={nextPage}
-          />
+                  {!child.archived && (
+                    <ActionButton id={`edit-child-${child.id}`} variant="secondary" disabled={busy}
+                      onClick={(event) => onEdit(child.id, event.currentTarget)}>
+                      Editar<span className="visually-hidden"> cadastro de {child.name}</span>
+                    </ActionButton>
+                  )}
+                </div>
+              ]
+            }))} />
         </>
       )}
     </>
@@ -122,68 +117,19 @@ export function ChildDirectory({
       <div className="care-section-heading">
         <div>
           <p className="eyebrow">Percursos que você acompanha</p>
-          <h2 ref={heading} tabIndex={-1} id="children-directory-title">
+          <h2 id="children-directory-title">
             Crianças
           </h2>
         </div>
-        <ActionButton
-          variant="secondary"
-          disabled={busy || state.status === 'loading'}
-          onClick={refresh}
-        >
-          Atualizar lista
-        </ActionButton>
-      </div>
-      <div className="care-directory-tabs" role="tablist" aria-label="Cadastros de crianças">
-        {archiveTabs.map((tab, index) => (
-          <ActionButton
-            key={tab.label}
-            ref={(element) => { tabs.current[index] = element }}
-            id={`${tabsId}-tab-${index}`}
-            type="button"
-            variant="secondary"
-            role="tab"
-            aria-selected={archived === tab.archived}
-            aria-controls={`${tabsId}-panel-${index}`}
-            tabIndex={archived === tab.archived ? 0 : -1}
-            disabled={busy}
-            onClick={() => selectTab(tab.archived)}
-            onKeyDown={(event) => {
-              let next: number
-              switch (event.key) {
-                case 'ArrowLeft':
-                case 'ArrowRight':
-                  next = 1 - index
-                  break
-                case 'Home':
-                  next = 0
-                  break
-                case 'End':
-                  next = archiveTabs.length - 1
-                  break
-                default:
-                  return
-              }
-              event.preventDefault()
-              tabs.current[next]?.focus()
-            }}
-          >
-            {tab.label}
+        <div className="care-directory-actions">
+          <RefreshListButton ref={updateButton} disabled={busy || state.status === 'loading'} onClick={refresh} />
+          <ActionButton id="add-child" data-session-focus variant="primary" className="care-primary" disabled={busy} onClick={onAdd}>
+            Adicionar criança
           </ActionButton>
-        ))}
-      </div>
-      {archiveTabs.map((tab, index) => (
-        <div
-          key={tab.label}
-          id={`${tabsId}-panel-${index}`}
-          role="tabpanel"
-          aria-labelledby={`${tabsId}-tab-${index}`}
-          hidden={archived !== tab.archived}
-          tabIndex={0}
-        >
-          {archived === tab.archived && directory}
         </div>
-      ))}
+      </div>
+      <TabGroup labelledBy="children-directory-title" labels={archiveTabs} selected={archived ? 1 : 0}
+        disabled={busy} onSelect={(index) => selectTab(index === 1)} renderPanel={() => directory} />
     </section>
   )
 }

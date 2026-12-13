@@ -1,0 +1,18 @@
+.child-thumbnail {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-surface-selected);
+  color: var(--color-action);
+}
+
+.child-thumbnail img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
