@@ -12,6 +12,10 @@ function text(value: FormDataEntryValue | null, maxLength: number, multiline = f
   return normalized;
 }
 
+export function activityEmotionKey(value: string) {
+  return value.normalize('NFC').trim().toLocaleLowerCase('pt-BR');
+}
+
 function file(value: FormDataEntryValue | null): File {
   if (!(value instanceof File) || value.size === 0)
     throw new BadRequestException();
@@ -30,10 +34,12 @@ export function parseCreateActivityInput(form: FormData) {
   const options = ['option1', 'option2', 'option3'].map((key) =>
     text(form.get(key), 255),
   );
+  const emotion = text(form.get('emotion'), 255);
   const correctPosition = form.get('correctPosition');
   if (
     (correctPosition !== '1' && correctPosition !== '2' && correctPosition !== '3') ||
-    new Set(options.map((option) => option.toLocaleLowerCase('pt-BR'))).size !== 3
+    new Set(options.map(activityEmotionKey)).size !== 3 ||
+    activityEmotionKey(options[Number(correctPosition) - 1]!) !== activityEmotionKey(emotion)
   ) throw new BadRequestException();
 
   const operationId = form.get('operationId');
@@ -44,7 +50,7 @@ export function parseCreateActivityInput(form: FormData) {
   return {
     operationId: operationId.toLowerCase(),
     name: text(form.get('name'), 255),
-    emotion: text(form.get('emotion'), 255),
+    emotion,
     options,
     correctPosition: Number(correctPosition),
     rewardMessage: text(form.get('rewardMessage'), 1000, true),

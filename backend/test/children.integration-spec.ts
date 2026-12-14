@@ -566,6 +566,7 @@ describe('child records isolated by professional on real database with rollback'
     }
     await upload(tokens.second).expect(404);
     await upload(tokens.first, '4').expect(400);
+    await upload(tokens.first, '1').expect(400);
     expect(await runner.manager.getRepository(StoredFileEntity).count()).toBe(0);
     const creationOperation = randomUUID();
     const result = await upload(tokens.first, '2', creationOperation).expect(201);
@@ -812,6 +813,14 @@ describe('child records isolated by professional on real database with rollback'
       resultId: String(repetition.body.id), optionId: correct.id, operationId: randomUUID(), attempt: 1,
     }).expect(200, { ...rewardView, resultId: repetition.body.id, attemptsUsed: 1, unlockedMedal: false });
     await get(medalsPath, childSession).expect(200, medals);
+
+    const activityOptions = runner.manager.getRepository(ActivityOptionEntity);
+    await activityOptions.update(correct.id, { label: 'Raiva' });
+    await get(medalsPath, childSession).expect(200, empty);
+    await get(`${activityPath}/results/${started.id}/reward`, childSession).expect(200, {
+      kind: 'reward', attemptsUsed: 2, message: 'Parabéns!', imageAlt: 'Fundo turquesa', resultId: started.id,
+    });
+    await activityOptions.update(correct.id, { label: 'Alegria' });
 
     const current = await get(`/children/${child.id}`).expect(200);
     await archive(current.body as ChildView).expect(200);

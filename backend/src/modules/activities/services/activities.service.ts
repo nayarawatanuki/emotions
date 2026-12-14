@@ -6,7 +6,7 @@ import { requireChildOwner } from '../../children/services/professional-access.j
 import { StoredFileEntity } from '../../files/entities/stored-file.entity.js';
 import { databaseImageKeyPrefix } from '../../files/services/image-policy.js';
 import type { NormalizedImage } from '../../files/services/image-processor.service.js';
-import type { CreateActivityInput } from '../dto/create-activity-input.js';
+import { activityEmotionKey, type CreateActivityInput } from '../dto/create-activity-input.js';
 import { ActivityOptionEntity } from '../entities/activity-option.entity.js';
 import { ActivityResultEntity } from '../../results/entities/activity-result.entity.js';
 import { RewardEntity } from '../entities/reward.entity.js';
@@ -131,7 +131,10 @@ export class ActivitiesService {
 
       const options = await manager.getRepository(ActivityOptionEntity)
         .findBy({ activityId });
-      if (options.length !== 3 || options.filter((option) => option.isCorrect).length !== 1)
+      const correctOptions = options.filter((option) => option.isCorrect);
+      const correctOption = correctOptions.at(0);
+      if (options.length !== 3 || correctOptions.length !== 1 || !correctOption ||
+        activityEmotionKey(correctOption.label) !== activityEmotionKey(emotion))
         throw new ConflictException();
       const reward = await manager.getRepository(RewardEntity)
         .findOneBy({ activityId, professionalId });

@@ -39,6 +39,13 @@ export function ActivityForm({
       event.currentTarget.querySelector<HTMLInputElement>('[name=option1]')?.focus()
       return
     }
+    const emotion = String(data.get('emotion')).normalize('NFC').trim().toLocaleLowerCase('pt-BR')
+    const correctPosition = Number(data.get('correctPosition'))
+    if (options[correctPosition - 1] !== emotion) {
+      setValidation('A alternativa correta precisa corresponder à emoção da atividade.')
+      event.currentTarget.querySelector<HTMLSelectElement>('[name=correctPosition]')?.focus()
+      return
+    }
     for (const key of ['image', 'rewardImage']) {
       const file = data.get(key)
       if (!(file instanceof File) || file.size === 0 || file.size > maximumImageBytes) {
