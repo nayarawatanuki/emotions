@@ -41,6 +41,7 @@ export const Answers = styled.fieldset`
 `;
 
 export const Answer = styled(ActionButton).attrs({ appearance: 'custom' })`
+    --focus-accent: var(--theme-wallpaper);
     min-height: 44px;
     min-width: 0;
     overflow-wrap: anywhere;

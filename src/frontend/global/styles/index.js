@@ -11,6 +11,7 @@ export default createGlobalStyle`
 
     :root {
         --theme-accent: #105c66;
+        --theme-wallpaper: #057b89;
     }
 
     * {
@@ -21,7 +22,7 @@ export default createGlobalStyle`
     }
 
     body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-        outline: 3px solid var(--theme-accent);
+        outline: 3px solid var(--focus-accent, var(--theme-accent));
         outline-offset: 3px;
         scroll-margin-block: 1rem;
     }
@@ -109,7 +110,7 @@ export default createGlobalStyle`
 
     body {
         font-family: Arial, Helvetica, sans-serif;
-        background: #057B89;
+        background: var(--theme-wallpaper);
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
     }
