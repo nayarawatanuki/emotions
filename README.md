@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Cada emoção, uma descoberta.</strong> ✨</p>
 
-> **Você está na branch da vitrine (`gh-pages`).** Ela contém a página pública e os arquivos das demos de contingência.
+> **Você está na branch da vitrine (`gh-pages`).** Ela contém a página pública e os arquivos das demos públicas.
 > [Repositório principal · `main`](https://github.com/nayarawatanuki/emotions/tree/main)
 
 ### Índice
@@ -47,8 +47,7 @@ Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawata
 
 - `Acesso da criança` — Entra diretamente em **Atividades da Criança** e
   permite escolher uma atividade e responder.
-- `Acesso profissional` — Abre a área de consulta do perfil fictício
-  **Criança**, com as atividades e os resultados de exemplo.
+- `Acesso profissional` — Abre a área de consulta com os perfis fictícios, atividades e resultados de exemplo.
 - `Recompensa` — Apresenta a imagem e a mensagem da atividade após a
   resposta correta. No Legacy, também é possível reabrir a recompensa de
   uma atividade concluída quando ela está disponível.
@@ -57,9 +56,9 @@ Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawata
 criança, abra **Atividade 1** e escolha **Raiva** na imagem do Hulk. A
 recompensa exibe a mensagem **“Olá, eu sou a raiva!”**.
 
-Cada versão abre com **1 perfil fictício, 3 atividades, 1 resultado e 3
-recompensas**. Os botões da demo dispensam senha, e o progresso das novas
-respostas fica na sessão de quem está experimentando.
+Cada versão consulta o próprio schema no Supabase, com **6 perfis fictícios,
+13 atividades, 13 recompensas e 1 resultado**. Os botões dispensam senha, e o
+progresso das novas respostas fica na sessão de quem está experimentando.
 
 O primeiro acesso, a lista de atividades e o modal da recompensa foram
 testados nas duas demos em uma janela anônima do Chrome. A revisão inclui
@@ -76,8 +75,10 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Modernização | Em desenvolvimento | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-O GitHub Pages hospeda a vitrine e as duas demos estáticas, que usam dados
-fictícios. A conexão dos backends ao PostgreSQL do Supabase está em preparação.
+O GitHub Pages hospeda a vitrine e as duas interfaces. O catálogo de
+demonstração vem de uma Supabase Edge Function de leitura. Se a consulta
+faltar ou falhar, a mesma interface usa o perfil **Criança** e as três
+atividades incluídas no pacote.
 
 ## :rocket: Abrir e rodar o projeto
 
@@ -86,7 +87,7 @@ rodar o código localmente, use a documentação da branch correspondente.
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
+- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e PostgreSQL (Supabase).
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
   TypeORM e PostgreSQL (Supabase).
 - **Hospedagem e entrega:** GitHub Pages e GitHub Actions.
