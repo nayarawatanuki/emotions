@@ -1,0 +1,317 @@
+{
+  "profiles": [
+    {
+      "id": 2,
+      "name": "Criança",
+      "note": "Registro fictício para demonstração.",
+      "rate": "Leve",
+      "user": "crianca-demo",
+      "birth": "2018-01-01",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/video-avatar.jpg",
+      "parent": "Responsável",
+      "treatment": "Sim"
+    },
+    {
+      "id": 4,
+      "name": "Ana",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-ana",
+      "birth": "2018-04-12",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 5,
+      "name": "João",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-joao",
+      "birth": "2017-09-21",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 6,
+      "name": "Clara",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-clara",
+      "birth": "2018-11-03",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 7,
+      "name": "Theo",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-theo",
+      "birth": "2017-06-17",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 8,
+      "name": "Bia",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-bia",
+      "birth": "2018-01-24",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    }
+  ],
+  "activities": [
+    {
+      "id": 2,
+      "name": "Reconhecendo emoções",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/activity.png",
+      "kid_id": 2,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Alegria",
+      "response3": "Raiva",
+      "image_description": "Ilustração de demonstração com cores vivas."
+    },
+    {
+      "id": 3,
+      "name": "Identificando alegria",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/activity.png",
+      "kid_id": 2,
+      "status": "realizada",
+      "emotion": "Alegria",
+      "response1": "Tristeza",
+      "response2": "Alegria",
+      "response3": "Surpresa",
+      "image_description": "Ilustração de demonstração com cores vivas."
+    },
+    {
+      "id": 4,
+      "name": "Atividade 1",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/hulk.jpg",
+      "kid_id": 2,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Raiva",
+      "image_description": "Hulk com as sobrancelhas franzidas e a boca aberta, como se estivesse gritando."
+    },
+    {
+      "id": 5,
+      "name": "Mickey ao leme",
+      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Raiva",
+      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
+    },
+    {
+      "id": 6,
+      "name": "Mickey no convés",
+      "image": "/activityImage/emotions-disney-frame-medo.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Medo",
+      "response1": "Medo",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
+    },
+    {
+      "id": 7,
+      "name": "O capitão do barco",
+      "image": "/activityImage/emotions-disney-frame-raiva.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Medo",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
+    },
+    {
+      "id": 8,
+      "name": "Mickey ao leme",
+      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Alegria",
+      "response3": "Medo",
+      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
+    },
+    {
+      "id": 9,
+      "name": "Mickey no convés",
+      "image": "/activityImage/emotions-disney-frame-medo.webp",
+      "kid_id": 6,
+      "status": "Não realizada",
+      "emotion": "Medo",
+      "response1": "Raiva",
+      "response2": "Alegria",
+      "response3": "Medo",
+      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
+    },
+    {
+      "id": 10,
+      "name": "O capitão do barco",
+      "image": "/activityImage/emotions-disney-frame-raiva.webp",
+      "kid_id": 6,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Raiva",
+      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
+    },
+    {
+      "id": 11,
+      "name": "Mickey ao leme",
+      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Raiva",
+      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
+    },
+    {
+      "id": 12,
+      "name": "O capitão do barco",
+      "image": "/activityImage/emotions-disney-frame-raiva.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Medo",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
+    },
+    {
+      "id": 13,
+      "name": "Mickey no convés",
+      "image": "/activityImage/emotions-disney-frame-medo.webp",
+      "kid_id": 8,
+      "status": "Não realizada",
+      "emotion": "Medo",
+      "response1": "Medo",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
+    },
+    {
+      "id": 14,
+      "name": "Mickey ao leme",
+      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "kid_id": 8,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Alegria",
+      "response3": "Medo",
+      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
+    }
+  ],
+  "rewards": [
+    {
+      "id": 2,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/reward.png",
+      "message": "Parabéns por explorar as emoções!",
+      "activity_id": 2
+    },
+    {
+      "id": 3,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/reward-completed.png",
+      "message": "Parabéns por reconhecer a alegria!",
+      "activity_id": 3
+    },
+    {
+      "id": 4,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/recompensa.jpg",
+      "message": "Olá, eu sou a raiva!",
+      "activity_id": 4
+    },
+    {
+      "id": 5,
+      "photo": "/activityImage/emotions-demo-reward-lia-alegria.webp",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 5
+    },
+    {
+      "id": 6,
+      "photo": "/activityImage/emotions-demo-reward-lia-medo.webp",
+      "message": "Você reconheceu o medo!",
+      "activity_id": 6
+    },
+    {
+      "id": 7,
+      "photo": "/activityImage/emotions-demo-reward-ravi-raiva.webp",
+      "message": "Você reconheceu a raiva!",
+      "activity_id": 7
+    },
+    {
+      "id": 8,
+      "photo": "/activityImage/emotions-demo-reward-ravi-alegria.webp",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 8
+    },
+    {
+      "id": 9,
+      "photo": "/activityImage/emotions-demo-reward-nina-medo.webp",
+      "message": "Você reconheceu o medo!",
+      "activity_id": 9
+    },
+    {
+      "id": 10,
+      "photo": "/activityImage/emotions-demo-reward-nina-raiva.webp",
+      "message": "Você reconheceu a raiva!",
+      "activity_id": 10
+    },
+    {
+      "id": 11,
+      "photo": "/activityImage/emotions-demo-reward-theo-alegria.webp",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 11
+    },
+    {
+      "id": 12,
+      "photo": "/activityImage/emotions-demo-reward-theo-raiva.webp",
+      "message": "Você reconheceu a raiva!",
+      "activity_id": 12
+    },
+    {
+      "id": 13,
+      "photo": "/activityImage/emotions-demo-reward-bia-medo.webp",
+      "message": "Você reconheceu o medo!",
+      "activity_id": 13
+    },
+    {
+      "id": 14,
+      "photo": "/activityImage/emotions-demo-reward-bia-alegria.webp",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 14
+    }
+  ],
+  "results": [
+    {
+      "id": 2,
+      "time": "8",
+      "tries": 1,
+      "response": "Alegria",
+      "activity_id": 3
+    }
+  ]
+}

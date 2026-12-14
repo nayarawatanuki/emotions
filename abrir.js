@@ -1,6 +1,6 @@
 const routes = {
-  legacy: '../contingencia/legacy/',
-  tcc: '../contingencia/tcc/',
+  legacy: '../demos/legacy/',
+  tcc: '../demos/tcc/',
 };
 
 const version = new URLSearchParams(window.location.search).get('versao');

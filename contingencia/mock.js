@@ -1,28 +1,12 @@
 import api from './frontend/services/api';
+import legacyCatalog from './catalogs/legacy.json';
+import tccCatalog from './catalogs/tcc.json';
 
-const media = new URL('../media/', new URL(import.meta.env.BASE_URL, window.location.origin)).href;
-const fallbackKid = {
-    id: 1, name: 'Criança', user: 'crianca-demo', photo: media + 'video-avatar.jpg',
-    treatment: 'Sim', rate: 'Leve', birth: '2018-01-01', parent: 'Responsável',
-    note: 'Registro fictício para demonstração.',
-};
-const fallbackActivities = [
-    { id: 1, name: 'Reconhecendo emoções', emotion: 'Alegria', response1: 'Medo', response2: 'Alegria', response3: 'Raiva', image: media + 'activity.png', image_description: 'Ilustração de demonstração com cores vivas.', status: 'Não realizada' },
-    { id: 2, name: 'Identificando alegria', emotion: 'Alegria', response1: 'Tristeza', response2: 'Alegria', response3: 'Surpresa', image: media + 'activity.png', image_description: 'Ilustração de demonstração com cores vivas.', status: 'realizada' },
-    { id: 3, name: 'Atividade 1', emotion: 'Raiva', response1: 'Alegria', response2: 'Medo', response3: 'Raiva', image: media + 'hulk.jpg', image_description: 'Hulk com as sobrancelhas franzidas e a boca aberta, como se estivesse gritando.', status: 'Não realizada' },
-].map(activity => ({ ...activity, kid_id: fallbackKid.id }));
-const fallbackRewards = [
-    ['reward.png', 'Parabéns por explorar as emoções!'],
-    ['reward-completed.png', 'Parabéns por reconhecer a alegria!'],
-    ['recompensa.jpg', 'Olá, eu sou a raiva!'],
-].map(([file, message], index) => ({ id: index + 1, activity_id: index + 1, photo: media + file, message }));
-
+const media = new URL('/emotions/contingencia/media/', window.location.origin).href;
+const version = import.meta.env.BASE_URL === '/emotions/demos/tcc/' ? 'tcc' : 'legacy';
+const fallback = normalizeCatalog(version === 'tcc' ? tccCatalog : legacyCatalog);
 const records = new Map();
 let role;
-const fallback = {
-    profiles: [fallbackKid], activities: fallbackActivities, rewards: fallbackRewards,
-    results: [{ id: 1, activity_id: 2, response: 'Alegria', tries: 1, time: '8' }],
-};
 let catalog = fallback;
 let activeKidId;
 
@@ -36,25 +20,26 @@ function mediaUrl(value) {
         ? parsed.href : null;
 }
 
+function normalizeCatalog(data) {
+    if (!Array.isArray(data.profiles) || !Array.isArray(data.activities) ||
+        !Array.isArray(data.rewards) || !Array.isArray(data.results) ||
+        !data.profiles.some(profile => profile.user === 'crianca-demo') || !data.activities.length) {
+        return null;
+    }
+    const profiles = data.profiles.map(profile => ({ ...profile, photo: mediaUrl(profile.photo) }));
+    const activities = data.activities.map(activity => ({ ...activity, image: mediaUrl(activity.image) }));
+    const rewards = data.rewards.map(reward => ({ ...reward, photo: mediaUrl(reward.photo) }));
+    if (activities.some(activity => !activity.image) || rewards.some(reward => !reward.photo)) return null;
+    return { profiles, activities, rewards, results: data.results };
+}
+
 async function loadCatalog() {
     try {
-        const version = import.meta.env.BASE_URL.includes('/tcc/') ? 'tcc' : 'legacy';
         const endpoint = 'https://btpfmbtlrabizqtstnkf.supabase.co/functions/v1/emotions-demo-catalog/';
         const response = await fetch(endpoint + version, {
             credentials: 'omit', signal: AbortSignal.timeout(4500),
         });
-        if (!response.ok) return fallback;
-        const data = await response.json();
-        if (!Array.isArray(data.profiles) || !Array.isArray(data.activities) ||
-            !Array.isArray(data.rewards) || !Array.isArray(data.results) ||
-            !data.profiles.some(profile => profile.user === 'crianca-demo') || !data.activities.length) {
-            return fallback;
-        }
-        const profiles = data.profiles.map(profile => ({ ...profile, photo: mediaUrl(profile.photo) }));
-        const activities = data.activities.map(activity => ({ ...activity, image: mediaUrl(activity.image) }));
-        const rewards = data.rewards.map(reward => ({ ...reward, photo: mediaUrl(reward.photo) }));
-        if (activities.some(activity => !activity.image) || rewards.some(reward => !reward.photo)) return fallback;
-        return { profiles, activities, rewards, results: data.results };
+        return response.ok ? normalizeCatalog(await response.json()) ?? fallback : fallback;
     } catch {
         return fallback;
     }

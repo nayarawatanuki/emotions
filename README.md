@@ -71,19 +71,22 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
+| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Modernização | Em desenvolvimento | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
 O GitHub Pages hospeda a vitrine e as duas interfaces. O catálogo de
 demonstração vem de uma Supabase Edge Function de leitura. Se a consulta
-faltar ou falhar, a mesma interface usa o perfil **Criança** e as três
-atividades incluídas no pacote.
+falhar, a mesma interface usa uma cópia do catálogo da versão, incluída no
+build. Essa cópia contém os mesmos perfis, atividades, recompensas e resultados
+de demonstração da base no momento da publicação.
 
 ## :rocket: Abrir e rodar o projeto
 
 Para experimentar as atividades, escolha uma demo na tabela acima. Para
-rodar o código localmente, use a documentação da branch correspondente.
+rodar o código localmente, use a documentação da branch correspondente. Ao
+publicar mudanças no catálogo, rode `node contingencia/refresh-catalogs.mjs`
+para atualizar as cópias de contingência antes de gerar os builds.
 
 ## :keyboard: Tecnologias utilizadas
 
