@@ -7,7 +7,6 @@ export async function lockAccounts(
   ids: readonly string[],
 ): Promise<Map<string, Account>> {
   const accounts = new Map<string, Account>();
-  // Every multi-account operation uses UUID order, including activation and reissue.
   for (const id of Array.from(new Set(ids)).sort()) {
     const account = await manager
       .getRepository(AccountEntity)

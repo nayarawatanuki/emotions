@@ -65,7 +65,6 @@ export class AccountActivationService {
     @Inject(AuthRateLimitService) private readonly limits: AuthRateLimitService,
   ) {}
 
-  // The onboarding transaction owns the locks and validates the administrator session/profile.
   async issue(
     manager: EntityManager,
     account: Account,
@@ -182,7 +181,6 @@ export class AccountActivationService {
       )
       .getOne();
     if (!found) throw new BadRequestException();
-    // Hashing never holds account, profile or token locks.
     const passwordHash = await this.capacity.run(() =>
       this.passwords.hash(input.password),
     );

@@ -33,7 +33,6 @@ export async function initializeDataSource(
     if (!options) throw new Error();
     return await new ExplicitMetadataDataSource(options).initialize();
   } catch {
-    // Driver errors can contain usernames, hostnames and SQL.
     throw new Error('Não foi possível conectar ao banco de dados.');
   }
 }

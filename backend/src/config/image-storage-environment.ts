@@ -53,7 +53,6 @@ export async function validateImageStorageDirectory(
       return canonical;
     }
   } catch {
-    // Configuration errors should not expose the local filesystem path.
   }
   throw new Error(
     'IMAGE_STORAGE_DIRECTORY deve apontar para um diretório próprio, com modo 0700, fora do projeto e sem links simbólicos.',

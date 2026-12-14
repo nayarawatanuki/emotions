@@ -73,7 +73,6 @@ describe('explicit metadata discovery without globs', () => {
 
   it('builds the real API and migration metadata while the ORM glob loader is blocked', async () => {
     const require = createRequire(import.meta.url);
-    // Use TypeORM's own resolved CommonJS instance, not an unrelated test copy.
     const ormRequire = createRequire(require.resolve('typeorm'));
     const glob: { globSync: (...args: unknown[]) => unknown } =
       ormRequire('tinyglobby');
@@ -98,7 +97,6 @@ describe('explicit metadata discovery without globs', () => {
       new InspectionSource(migrationOptions).inspect(),
     ).resolves.toEqual({ entities: 13, migrations: 5 });
     expect(scan).not.toHaveBeenCalled();
-    // Positive control: the upstream loader really calls this intercepted function.
     const { DataSource } = await import('typeorm');
     class UnsafeSource extends DataSource {
       async inspect() {

@@ -33,7 +33,6 @@ export function assertAuthOrigin(
   }
 }
 
-// Accept only our canonical opaque token; this is not a general cookie parser.
 export function readSessionCookie(
   request: Request,
   name: string,

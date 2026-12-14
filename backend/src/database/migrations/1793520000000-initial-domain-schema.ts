@@ -205,7 +205,6 @@ export class InitialDomainSchema1793520000000 implements MigrationInterface {
   CONSTRAINT \`ck_activity_results_attempt_count\` CHECK (attempt_count BETWEEN 1 AND 3),
   CONSTRAINT \`ck_activity_results_exhausted_count\` CHECK (outcome <> 'attempts_exhausted' OR attempt_count = 3)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs`);
-    // Preserve the native TypeORM metadata used to inspect generated columns.
     await queryRunner.query(
       'INSERT INTO `typeorm_metadata` (`type`, `schema`, `table`, `name`, `value`) VALUES (?, DATABASE(), ?, ?, ?)',
       [

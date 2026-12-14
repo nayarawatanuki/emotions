@@ -17,6 +17,7 @@ import { ActivityAttemptEntity } from '../../results/entities/activity-attempt.e
 import type { ActivityAttempt } from '../../results/entities/activity-attempt.entity.js';
 import { RewardEntity } from '../entities/reward.entity.js';
 import type { AnswerActivityInput } from '../dto/answer-activity-input.js';
+import { activityEmotionKey } from '../dto/create-activity-input.js';
 import type { Activity } from '../entities/activity.entity.js';
 import { ActivityResultEntity, type ActivityResult } from '../../results/entities/activity-result.entity.js';
 import { ActivityOptionEntity } from '../entities/activity-option.entity.js';
@@ -95,6 +96,8 @@ export class ChildActivityService {
       const option = await manager.getRepository(ActivityOptionEntity)
         .findOneBy({ id: input.optionId, activityId });
       if (!option) throw new NotFoundException();
+      if (option.isCorrect && activityEmotionKey(option.label) !== activityEmotionKey(activity.emotion))
+        throw new ConflictException();
 
       const startedAt = last?.answeredAt ?? result.startedAt;
       const answeredAt = new Date(Math.max(now.getTime(), startedAt.getTime()));
@@ -125,7 +128,7 @@ export class ChildActivityService {
   private async attemptView(
     manager: EntityManager,
     activity: Activity,
-    attempt: Pick<ActivityAttempt, 'resultId' | 'attemptNumber' | 'isCorrect'>,
+    attempt: Pick<ActivityAttempt, 'resultId' | 'attemptNumber' | 'isCorrect' | 'selectedOptionId'>,
   ) {
     const { resultId, attemptNumber } = attempt;
     if (!attempt.isCorrect && attemptNumber < 3)
@@ -137,15 +140,18 @@ export class ChildActivityService {
         .addSelect('file.alternativeText', 'alternativeText')
         .getRawOne<{ alternativeText: string | null }>()
       : undefined;
-    const medal = attempt.isCorrect
-      ? await this.completedResults(manager.getRepository(ActivityResultEntity), 'child.id', activity.childId)
-        .andWhere("result.outcome = 'correct'")
+    const correctOption = attempt.isCorrect
+      ? await manager.getRepository(ActivityOptionEntity).findOneBy({ id: attempt.selectedOptionId, activityId: activity.id })
+      : null;
+    const earnsMedal = correctOption && activityEmotionKey(correctOption.label) === activityEmotionKey(activity.emotion);
+    const medal = earnsMedal
+      ? await this.medalResults(manager.getRepository(ActivityResultEntity), 'child.id', activity.childId)
         .andWhere('LOWER(TRIM(activity.emotion)) = LOWER(TRIM(:emotion))', { emotion: activity.emotion })
         .orderBy('result.completedAt', 'ASC').addOrderBy('result.id', 'ASC').limit(1)
         .getRawOne<{ id: string }>()
       : undefined;
     return {
-      ...(attempt.isCorrect && { emotion: activity.emotion, unlockedMedal: medal?.id === resultId }),
+      ...(earnsMedal && { emotion: activity.emotion, unlockedMedal: medal?.id === resultId }),
       kind: attempt.isCorrect ? 'reward' as const : 'support' as const,
       attemptsUsed: attemptNumber,
       message: feedback.message,
@@ -166,11 +172,17 @@ export class ChildActivityService {
       .andWhere("result.status = 'completed'");
   }
 
+  private medalResults(results: Repository<ActivityResult>, scope: 'child.id' | 'child.accountId', id: string) {
+    return this.completedResults(results, scope, id)
+      .innerJoin(ActivityOptionEntity.options.name, 'correct', 'correct.activityId = activity.id AND correct.isCorrect = :correct', { correct: 1 })
+      .andWhere('LOWER(TRIM(correct.label)) = LOWER(TRIM(activity.emotion))')
+      .andWhere("result.outcome = 'correct'");
+  }
+
   async medals(context: SessionContext, after: string | null) {
     const pageSize = 25;
     const results = this.source.getRepository(ActivityResultEntity);
-    const ranked = this.completedResults(results, 'child.accountId', context.user.id)
-      .andWhere("result.outcome = 'correct'")
+    const ranked = this.medalResults(results, 'child.accountId', context.user.id)
       .addSelect('activity.id', 'activity_id')
       .addSelect('activity.emotion', 'emotion')
       .addSelect('LOWER(TRIM(activity.emotion))', 'emotion_key')

@@ -8,8 +8,6 @@ export class UnifyActivityResults1793520001000 implements MigrationInterface {
     queryRunner: Pick<QueryRunner, 'query'>,
     tables: readonly string[],
   ): Promise<void> {
-    // The identifiers are fixed literals supplied only by up/down, never user input.
-    // Abort before DDL if any affected table contains records.
     for (const table of tables) {
       const rows: unknown = await queryRunner.query(
         `SELECT COUNT(*) AS total FROM \`${table}\``,

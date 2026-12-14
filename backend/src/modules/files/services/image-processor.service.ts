@@ -22,8 +22,6 @@ function inputFormat(bytes: Buffer): ImageFormat {
   if (
     bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
   ) {
-    // libpng can decode only the first frame of APNG. Reject its animation
-    // control chunk explicitly instead of silently accepting it as a static PNG.
     let offset = 8;
     while (offset + 12 <= bytes.length) {
       const length = bytes.readUInt32BE(offset);
@@ -45,7 +43,6 @@ function inputFormat(bytes: Buffer): ImageFormat {
   throw new ImageProcessingError('unsupported_image');
 }
 
-// Kept independent of HTTP, persistence and Sharp types at the public boundary.
 export class ImageProcessorService {
   private active = 0;
 
@@ -89,7 +86,6 @@ export class ImageProcessorService {
           fit: 'inside',
           withoutEnlargement: true,
         })
-        // No keepMetadata/withMetadata: user metadata is deliberately discarded.
         .webp({ lossless: true, effort: 4 })
         .toBuffer({ resolveWithObject: true });
       if (data.length > imagePolicy.maxOutputBytes)
@@ -102,7 +98,6 @@ export class ImageProcessorService {
       };
     } catch (error) {
       if (error instanceof ImageProcessingError) throw error;
-      // Native decoder messages may contain input details; do not expose them.
       throw new ImageProcessingError('invalid_image');
     } finally {
       pipeline?.destroy();

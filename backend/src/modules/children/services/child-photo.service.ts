@@ -125,8 +125,6 @@ export class ChildPhotoService {
           storageKey,
         });
       } catch (error) {
-        // A lost connection can leave the commit result ambiguous. Preserve the
-        // bytes if the row exists or the database cannot confirm its absence.
         if (
           !(await this.source.getRepository(StoredFileEntity).existsBy({ id }))
         )

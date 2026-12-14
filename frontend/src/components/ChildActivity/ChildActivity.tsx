@@ -96,7 +96,6 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
       {imageStatus === 'error' ? (
         <p role="alert">Não foi possível abrir a imagem. Volte e abra a atividade novamente.</p>
       ) : (
-        // Dragging onto the image is optional. Each answer is a native keyboard-operable button.
         // oxlint-disable-next-line jsx-a11y/no-static-element-interactions
         <div className="child-activity-image"
           onDragOver={(event) => { if (draggedOption.current) event.preventDefault() }}
