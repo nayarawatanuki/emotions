@@ -5,7 +5,7 @@ import styled from 'styled-components';
 const Table = styled.table`
     width: auto;
     margin-top: 4%;
-    text-align: center;
+    text-align: start;
 
     .table-cell-label {
         display: none;
@@ -33,7 +33,6 @@ const Table = styled.table`
         &[data-compact-rows].table td {
             display: block;
             text-align: start;
-            overflow-wrap: anywhere;
         }
 
         &[data-compact-rows] :is(input, img) {
@@ -49,7 +48,9 @@ const Table = styled.table`
     &.table th,
     &.table td {
         vertical-align: middle;
-        overflow-wrap: anywhere;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
     }
 `;
 
@@ -88,7 +89,7 @@ export function DataCell({ label, children }) {
 
 const pageSize = 10;
 
-export default function DataTable({ title, columns, rows, renderRow, loading, error, emptyMessage, compactRows = false }) {
+export default function DataTable({ title, columns, rows, renderRow, loading, error, emptyMessage, pagination = null, compactRows = false }) {
     const [requestedPage, setPage] = useState(1);
     const scrollRegion = useRef(null);
     const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
@@ -116,6 +117,13 @@ export default function DataTable({ title, columns, rows, renderRow, loading, er
     }
 
     const start = (page - 1) * pageSize;
+    const controls = pagination ?? {
+        page,
+        busy: false,
+        hasNext: page < pages,
+        previous: () => setPage(Math.max(1, page - 1)),
+        next: () => setPage(Math.min(pages, page + 1)),
+    };
     return (
         <>
             <ScrollRegion className="table-responsive" role="region" aria-label={title}
@@ -131,16 +139,16 @@ export default function DataTable({ title, columns, rows, renderRow, loading, er
                         ))}
                     </tr>
                 </thead>
-                <tbody role="rowgroup">{rows.slice(start, start + pageSize).map(renderRow)}</tbody>
+                <tbody role="rowgroup">{(pagination ? rows : rows.slice(start, start + pageSize)).map(renderRow)}</tbody>
             </Table>
             </ScrollRegion>
-            {pages > 1 && (
+            {(controls.page > 1 || controls.hasNext) && (
                 <Pagination aria-label={`Paginação de ${title}`}>
-                    <ActionButton type="button" className="btn btn-outline-info" aria-disabled={page === 1}
-                        onClick={() => setPage(Math.max(1, page - 1))}>Anterior</ActionButton>
-                    <span role="status" aria-atomic="true">Página {page} de {pages}</span>
-                    <ActionButton type="button" className="btn btn-outline-info" aria-disabled={page === pages}
-                        onClick={() => setPage(Math.min(pages, page + 1))}>Próxima</ActionButton>
+                    <ActionButton type="button" className="btn btn-outline-info" aria-disabled={controls.busy || controls.page === 1}
+                        onClick={controls.previous}>Anterior</ActionButton>
+                    <span role="status" aria-atomic="true">{pagination ? `Página ${controls.page}` : `Página ${page} de ${pages}`}</span>
+                    <ActionButton type="button" className="btn btn-outline-info" aria-disabled={controls.busy || !controls.hasNext}
+                        onClick={controls.next}>Próxima</ActionButton>
                 </Pagination>
             )}
         </>

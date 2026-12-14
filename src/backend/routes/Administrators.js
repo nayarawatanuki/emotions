@@ -5,7 +5,6 @@ const routes = express.Router();
 
 const Administrator = require('../controllers/AdministratorController');
 
-//FUNCTIONS
 routes.get(apiRoutes.administrators, authenticated, professional, Administrator.list);
 
 routes.post(apiRoutes.professionalLogin, limitLogin, Administrator.login);

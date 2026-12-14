@@ -10,7 +10,6 @@ const RewardController = require('../controllers/RewardController');
 const Activity = require("../models/Activity");
 const Reward = require('../models/Reward');
 
-//FUNCTIONS
 routes.get(apiRoutes.activityRewards, authenticated, ownActivity, RewardController.list);
 
 routes.post(apiRoutes.activityRewards, authenticated, professional, multer(activityImageUpload).single("photo"), async (req, res) => {

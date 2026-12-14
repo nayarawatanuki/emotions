@@ -1,3 +1,4 @@
+import { readActivityFields } from '../../../../activity-fields.mjs';
 import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import { ActionButton, FormActions } from '../../../components/ActionButton';
@@ -28,7 +29,6 @@ function AddActivity () {
 
 
   const history = useHistory();
-  const activityId = useRef(null);
   const saving = useRef(false);
   const [busy, setBusy] = useState(false);
 
@@ -45,7 +45,6 @@ function AddActivity () {
       url: image.url,
     }));
 
-    //mostra preview
     setUploadedFilePreview(addedFile);
     setUploadedFile(addedFile[0]);
     
@@ -56,16 +55,6 @@ function AddActivity () {
     URL.revokeObjectURL(uploadedFile.preview);
     setUploadedFilePreview([]);
     setUploadedFile(undefined);
-  }
-
-  async function createdActivity(form) {
-    const data = new FormData(form);
-    data.delete('photo');
-    data.delete('message');
-    data.set('image', uploadedFile.image, uploadedFile.name);
-    data.set('status', 'Não realizada');
-    const { data: activity } = await api.post(routeWithParams(apiRoutes.kidActivities, { kid_id: kidId }), data);
-    return activity.id;
   }
 
   async function handleReward(image) {
@@ -81,7 +70,6 @@ function AddActivity () {
       url: image.url,
     }));
 
-    //mostra preview
     setRewardFilePreview(addedFile);
     setRewardFile(addedFile[0]);
   }
@@ -93,31 +81,28 @@ function AddActivity () {
     setRewardFile(undefined);
   }
 
-  async function createReward(activity, message) {
-    const data = new FormData();
-    data.set('photo', rewardFile.image, rewardFile.name);
-    data.set('message', message);
-    await api.post(routeWithParams(apiRoutes.activityRewards, { activity_id: activity }), data);
-  }
-
   async function submitActivity(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (saving.current || !form.reportValidity()) return;
-    if (!uploadedFile || !rewardFile) {
-      await swal('Escolha a imagem da atividade e a imagem da recompensa.');
+    const data = new FormData(form);
+    const { error, fields } = readActivityFields(Object.fromEntries(data));
+    if (error || !uploadedFile || !rewardFile) {
+      await swal(error || 'Escolha a imagem da atividade e a imagem da recompensa.');
       return;
     }
+
+    Object.entries(fields).forEach(([key, value]) => data.set(key, value));
+    data.set('image', uploadedFile.image, uploadedFile.name);
+    data.set('photo', rewardFile.image, rewardFile.name);
+
     saving.current = true;
     setBusy(true);
     try {
-      if (activityId.current === null) activityId.current = await createdActivity(form);
-      await createReward(activityId.current, form.elements.message.value);
+      await api.post(routeWithParams(apiRoutes.kidActivities, { kid_id: kidId }), data);
       history.push(pageRoutes.kids);
-    } catch {
-      await swal(activityId.current === null
-        ? 'Não foi possível salvar a atividade.'
-        : 'A atividade foi salva. Tente salvar a recompensa novamente.');
+    } catch (error) {
+      await swal(error.response?.data?.error || 'Não foi possível salvar a atividade.');
     } finally {
       saving.current = false;
       setBusy(false);
@@ -131,6 +116,7 @@ function AddActivity () {
         <Container>
           <Content>
             <form onSubmit={submitActivity}>
+              <p>Todos os campos são obrigatórios.</p>
               <div className="form-infoKid" style={{marginTop: "4%"}}>
                 <div className="form-group">
                   
@@ -138,11 +124,11 @@ function AddActivity () {
               </div>
               <div className="form-group" >
                 <label htmlFor="name">Nome</label>
-                <input type="text" id="name" name="name" className="form-control" placeholder="Nome da Atividade" />
+                <input type="text" id="name" name="name" className="form-control" required placeholder="Nome da Atividade" maxLength={255} />
               </div>
               <div className="form-group" >
                 <label htmlFor="emotion">Emoção (resposta correta)</label>
-                <input type="text" id="emotion" name="emotion" className="form-control" placeholder="Qual será a emoção trabalhada?" />
+                <input type="text" id="emotion" name="emotion" className="form-control" placeholder="Qual será a emoção trabalhada?" required maxLength={255} />
               </div>
               <div className="form-group" >
                 <label htmlFor="image">Escolha a imagem</label>
@@ -153,21 +139,26 @@ function AddActivity () {
                 )}
               </div>
 
+              <div className="form-group">
+                <label htmlFor="image-description">Descrição da imagem</label>
+                <textarea id="image-description" name="image_description" className="form-control" required maxLength={255} />
+              </div>
+
               <p style={{fontWeight: 'bold'}}>Entre as alternativas abaixo, insira UMA correta:</p>
               
               <div className="form-group">
                   <label htmlFor="response1">Alternativa 1</label>
-                  <input type="text" id="response1" name="response1" className="form-control" placeholder="Emoção Alternativa 1" />
+                  <input type="text" id="response1" name="response1" className="form-control" placeholder="Emoção Alternativa 1" required maxLength={255} />
               </div>  
 
               <div className="form-group">
                   <label htmlFor="response2">Alternativa 2</label>
-                  <input type="text" id="response2" name="response2" className="form-control" placeholder="Emoção Alternativa 2" />
+                  <input type="text" id="response2" name="response2" className="form-control" placeholder="Emoção Alternativa 2" required maxLength={255} />
               </div>
 
               <div className="form-group">
                   <label htmlFor="response3">Alternativa 3</label>
-                  <input type="text" id="response3" name="response3" className="form-control" placeholder="Emoção Alternativa 3" />
+                  <input type="text" id="response3" name="response3" className="form-control" placeholder="Emoção Alternativa 3" required maxLength={255} />
               </div>
 
               <div className="form-group" >
@@ -181,7 +172,7 @@ function AddActivity () {
 
               <div className="form-group">
                   <label htmlFor="message">Mensagem de resposta certa</label>
-                  <input type="text" id="message" name="message" className="form-control"/>
+                  <input type="text" id="message" name="message" className="form-control" required maxLength={255}/>
               </div>
 
               <FormActions>

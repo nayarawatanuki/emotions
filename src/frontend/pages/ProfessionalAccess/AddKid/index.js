@@ -32,7 +32,6 @@ class AddKid extends Component {
       url: photo.url,
     }));
 
-    //mostra preview
     this.setState({
       uploadedFilePreview: addedFiles,
       uploadedFile: addedFiles[0]

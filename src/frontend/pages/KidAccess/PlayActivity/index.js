@@ -9,7 +9,7 @@ import './reward.css';
 
 import api, { legacyMediaUrl } from '../../../services/api';
 import GlobalStyle from '../../../global/styles';
-import { Container, Content, Answer, Answers, ActivityImage, FinishActions } from './styles';
+import { Container, Content, Answer, Answers, ActivityImage, FinishActions, ActivityScreen } from './styles';
 import { useActivityContext } from "../../../context/activityContext";
 
 const arrowSteps = new Map([
@@ -181,49 +181,51 @@ function PlayActivity() {
 
   return (
     <>
-      <PageHeader title="Associando palavra a imagem >>" heading
-        start={<ActionButton variant="danger" type="button" disabled={busy}
-          aria-label="Sair da atividade" onClick={() => history.push(pageRoutes.kidActivities)}>SAIR</ActionButton>} />
-      <Container>
-        <Content>
-          {loadError && <p role="alert">Não foi possível carregar a atividade.</p>}
-          {!activityId && <p role="status">Selecione uma atividade para começar.</p>}
-          {activityId && !activity && !loadError && <p role="status">Carregando atividade…</p>}
-          {activity && (
-            <>
-              <ActivityImage src={legacyMediaUrl(activity.image)}
-                alt={activity.image_description || 'Imagem da atividade sem descrição disponível.'}
-                onDragOver={(event) => {
-                  if (draggedAnswer.current) event.preventDefault();
-                }}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  const answer = draggedAnswer.current;
-                  draggedAnswer.current = null;
-                  chooseAnswer(answer);
-                }}
-              />
-              <Answers aria-label="Qual é a emoção?" onKeyDown={moveAnswerFocus}>
-                {[activity.response1, activity.response2, activity.response3].map((answer, index) => (
-                  <Answer key={index} type="button" aria-disabled={busy}
-                    onClick={() => chooseAnswer(answer)}
-                    draggable={!busy}
-                    onDragStart={(event) => {
-                      draggedAnswer.current = answer;
-                      event.dataTransfer.setData('text/plain', answer);
-                    }}
-                    onDragEnd={() => { draggedAnswer.current = null; }}
-                  >{answer}</Answer>
-                ))}
-              </Answers>
-              <FinishActions>
-                <ActionButton variant="success" disabled={busy} onClick={finish}>Concluir</ActionButton>
-              </FinishActions>
-              <p className="tcc-activity-feedback" role="status">{feedback}</p>
-            </>
-          )}
-        </Content>
-      </Container>
+      <ActivityScreen>
+        <PageHeader title={activity?.name || 'Atividade'} heading
+          start={<ActionButton variant="danger" type="button" disabled={busy}
+            aria-label="Sair da atividade" onClick={() => history.push(pageRoutes.kidActivities)}>SAIR</ActionButton>} />
+        <Container>
+          <Content>
+            {loadError && <p role="alert">Não foi possível carregar a atividade.</p>}
+            {!activityId && <p role="status">Selecione uma atividade para começar.</p>}
+            {activityId && !activity && !loadError && <p role="status">Carregando atividade…</p>}
+            {activity && (
+              <>
+                <ActivityImage src={legacyMediaUrl(activity.image)}
+                  alt={activity.image_description || 'Imagem da atividade sem descrição disponível.'}
+                  onDragOver={(event) => {
+                    if (draggedAnswer.current) event.preventDefault();
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    const answer = draggedAnswer.current;
+                    draggedAnswer.current = null;
+                    chooseAnswer(answer);
+                  }}
+                />
+                <Answers aria-label="Qual é a emoção?" onKeyDown={moveAnswerFocus}>
+                  {[activity.response1, activity.response2, activity.response3].map((answer, index) => (
+                    <Answer key={index} type="button" aria-disabled={busy}
+                      onClick={() => chooseAnswer(answer)}
+                      draggable={!busy}
+                      onDragStart={(event) => {
+                        draggedAnswer.current = answer;
+                        event.dataTransfer.setData('text/plain', answer);
+                      }}
+                      onDragEnd={() => { draggedAnswer.current = null; }}
+                    >{answer}</Answer>
+                  ))}
+                </Answers>
+                <FinishActions>
+                  <ActionButton variant="success" disabled={busy} onClick={finish}>Concluir</ActionButton>
+                </FinishActions>
+                <p className="tcc-activity-feedback" role="status">{feedback}</p>
+              </>
+            )}
+          </Content>
+        </Container>
+      </ActivityScreen>
       <GlobalStyle />
     </>
   );
