@@ -69,30 +69,6 @@
   ],
   "activities": [
     {
-      "id": 2,
-      "name": "Reconhecendo emoções",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/activity.png",
-      "kid_id": 2,
-      "status": "Não realizada",
-      "emotion": "Alegria",
-      "response1": "Medo",
-      "response2": "Alegria",
-      "response3": "Raiva",
-      "image_description": "Ilustração de demonstração com cores vivas."
-    },
-    {
-      "id": 3,
-      "name": "Identificando alegria",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/activity.png",
-      "kid_id": 2,
-      "status": "realizada",
-      "emotion": "Alegria",
-      "response1": "Tristeza",
-      "response2": "Alegria",
-      "response3": "Surpresa",
-      "image_description": "Ilustração de demonstração com cores vivas."
-    },
-    {
       "id": 4,
       "name": "Atividade 1",
       "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/hulk.jpg",
@@ -227,18 +203,6 @@
   ],
   "rewards": [
     {
-      "id": 2,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/reward.png",
-      "message": "Parabéns por explorar as emoções!",
-      "activity_id": 2
-    },
-    {
-      "id": 3,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/reward-completed.png",
-      "message": "Parabéns por reconhecer a alegria!",
-      "activity_id": 3
-    },
-    {
       "id": 4,
       "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/recompensa.jpg",
       "message": "Olá, eu sou a raiva!",
@@ -305,13 +269,5 @@
       "activity_id": 14
     }
   ],
-  "results": [
-    {
-      "id": 2,
-      "time": "8",
-      "tries": 1,
-      "response": "Alegria",
-      "activity_id": 3
-    }
-  ]
+  "results": []
 }
