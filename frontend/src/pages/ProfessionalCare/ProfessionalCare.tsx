@@ -1,3 +1,4 @@
+import { demoMode } from '../../demo/mode'
 import { ActivityDirectory } from '../../components/ActivityDirectory/ActivityDirectory'
 import { ActionButton } from '../../components/ActionButton/ActionButton'
 import { InvitationCard } from '../../components/InvitationCard/InvitationCard'
@@ -262,8 +263,8 @@ export function ProfessionalCare({
           key={detail.id}
           child={detail}
           disabled={disabled || archiveRequest !== null}
-          onArchive={(opener) => setArchiveRequest({ child: detail, opener })}
-          onEdit={(opener) => { void startEditing(detail.id, opener) }}
+          onArchive={demoMode ? undefined : (opener) => setArchiveRequest({ child: detail, opener })}
+          onEdit={demoMode ? undefined : (opener) => { void startEditing(detail.id, opener) }}
           onClose={() => {
             setInvitation(null)
             nextFocus.current = 'add-child'
@@ -271,7 +272,7 @@ export function ProfessionalCare({
             changeChildLink(null)
           }}
         >
-          {!detail.archived && (
+          {!demoMode && !detail.archived && (
             invitation?.childId === detail.id ? (
               <InvitationCard key={invitation.activation.url} activation={invitation.activation}
                 child recipient={detail} visible={visible} onDismiss={() => {
@@ -283,7 +284,7 @@ export function ProfessionalCare({
                 onClick={() => { void invite(detail) }}>Gerar convite de acesso</ActionButton>
             )
           )}
-          {!detail.archived && (
+          {!demoMode && !detail.archived && (
             <ChildPhoto
               child={detail}
               visible={visible}

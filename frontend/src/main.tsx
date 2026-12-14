@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { prepareDemo } from './demo/mode'
 import { takeActivationToken } from './features/auth/activation-token'
 
 const initialActivationToken = takeActivationToken(
@@ -16,10 +17,12 @@ if (!container) {
   throw new Error('Elemento raiz da aplicação não encontrado.')
 }
 
-createRoot(container).render(
+const root = createRoot(container)
+
+void prepareDemo().then(() => root.render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App initialActivationToken={initialActivationToken} />
     </BrowserRouter>
   </StrictMode>
-)
+))

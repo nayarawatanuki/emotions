@@ -1,0 +1,272 @@
+{
+  "profiles": [
+    {
+      "id": 2,
+      "name": "Criança",
+      "note": "Registro fictício para demonstração.",
+      "rate": "Leve",
+      "user": "crianca-demo",
+      "birth": "2018-01-01",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/video-avatar.jpg",
+      "parent": "Responsável",
+      "treatment": "Sim"
+    },
+    {
+      "id": 4,
+      "name": "Ana",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-ana",
+      "birth": "2018-04-12",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 5,
+      "name": "João",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-joao",
+      "birth": "2017-09-21",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 6,
+      "name": "Clara",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-clara",
+      "birth": "2018-11-03",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 7,
+      "name": "Theo",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-theo",
+      "birth": "2017-06-17",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    },
+    {
+      "id": 8,
+      "name": "Bia",
+      "note": "Perfil fictício.",
+      "rate": "Leve",
+      "user": "demo-bia",
+      "birth": "2018-01-24",
+      "photo": null,
+      "parent": "Responsável da demonstração",
+      "treatment": "Sim"
+    }
+  ],
+  "activities": [
+    {
+      "id": 4,
+      "name": "Atividade 1",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/hulk.jpg",
+      "kid_id": 2,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Raiva",
+      "image_description": "Hulk com as sobrancelhas franzidas e a boca aberta, como se estivesse gritando."
+    },
+    {
+      "id": 21,
+      "name": "Cinderela no quarto",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-cinderela-sorriso.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Alegria",
+      "response3": "Raiva",
+      "image_description": "Cinderela sorri de leve com as mãos unidas."
+    },
+    {
+      "id": 22,
+      "name": "Mulan sob as flores",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-mulan.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Tristeza",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "Mulan sorri sob os galhos floridos."
+    },
+    {
+      "id": 23,
+      "name": "Ariel descobre seus pés",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
+      "kid_id": 8,
+      "status": "Não realizada",
+      "emotion": "Surpresa",
+      "response1": "Surpresa",
+      "response2": "Tristeza",
+      "response3": "Raiva",
+      "image_description": "Ariel olha para os pés com os olhos arregalados e a boca aberta."
+    },
+    {
+      "id": 24,
+      "name": "Chapeleiro Maluco na mesa de chá",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-chapeleiro.webp",
+      "kid_id": 8,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Tristeza",
+      "response3": "Alegria",
+      "image_description": "O Chapeleiro dá uma risada com os olhos fechados."
+    },
+    {
+      "id": 25,
+      "name": "Branca de Neve acena",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-branca-de-neve.webp",
+      "kid_id": 6,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Alegria",
+      "response2": "Medo",
+      "response3": "Tristeza",
+      "image_description": "Branca de Neve sorri e levanta as mãos para acenar."
+    },
+    {
+      "id": 26,
+      "name": "Mickey ao leme",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-alegria.webp",
+      "kid_id": 6,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Alegria",
+      "response3": "Tristeza",
+      "image_description": "Mickey segura o leme do barco com um sorriso aberto."
+    },
+    {
+      "id": 27,
+      "name": "Hércules olha para o céu",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-hercules.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Tristeza",
+      "response3": "Alegria",
+      "image_description": "Hércules olha para cima e abre um sorriso."
+    },
+    {
+      "id": 28,
+      "name": "O capitão do barco",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-raiva.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Tristeza",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "O capitão segura o leme com as sobrancelhas franzidas."
+    },
+    {
+      "id": 29,
+      "name": "Simba abaixa a cabeça",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-simba.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Tristeza",
+      "response1": "Tristeza",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "Simba abaixa as orelhas e tem uma lágrima no rosto."
+    },
+    {
+      "id": 30,
+      "name": "Gênio fora da lâmpada",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-genio.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Medo",
+      "response3": "Alegria",
+      "image_description": "O Gênio ri com os olhos fechados e uma mão levantada."
+    }
+  ],
+  "rewards": [
+    {
+      "id": 4,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/recompensa.jpg",
+      "message": "Olá, eu sou a raiva!",
+      "activity_id": 4
+    },
+    {
+      "id": 21,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=cinderela",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 21
+    },
+    {
+      "id": 22,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=mulan",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 22
+    },
+    {
+      "id": 23,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?atividade=ariel",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 23
+    },
+    {
+      "id": 24,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=chapeleiro",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 24
+    },
+    {
+      "id": 25,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=branca",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 25
+    },
+    {
+      "id": 26,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=mickey",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 26
+    },
+    {
+      "id": 27,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=hercules",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 27
+    },
+    {
+      "id": 28,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-raiva.webp?atividade=capitao",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 28
+    },
+    {
+      "id": 29,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-tristeza.webp?atividade=simba",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 29
+    },
+    {
+      "id": 30,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=genio",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 30
+    }
+  ]
+}

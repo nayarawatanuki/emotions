@@ -21,7 +21,7 @@
 
 ## :pencil: Descrição do Projeto
 
-O **Emotions** foi desenvolvido por Nayara Watanuki e Kevin Cavalheiro de Camargo como TCC, em 2021. A ferramenta permite que profissionais proponham atividades visuais de reconhecimento de emoções a crianças com transtorno do espectro autista (TEA). O catálogo, as respostas e os resultados dão suporte ao acompanhamento profissional.
+O **Emotions** foi desenvolvido por Nayara Watanuki e Kevin Cavalheiro de Camargo como TCC, em 2021. A ferramenta permite que profissionais proponham atividades visuais de reconhecimento de emoções a crianças com transtorno do espectro autista (TEA). As atividades, as respostas e os resultados dão suporte ao acompanhamento profissional.
 
 A retomada recuperou a experiência de 2021 depois da perda da hospedagem original. O Legacy reúne a versão que eu gostaria de ter entregue naquela época. A modernização parte dessa segunda versão e preserva a lógica das áreas da criança e do profissional, com uma API tipada, acessos separados, armazenamento privado e componentes compartilhados.
 
@@ -31,7 +31,7 @@ O TCC original foi orientado pelo [guia GAIA](https://talitapagani.com/gaia/). A
 
 > Legacy TCC e Legacy disponíveis para demonstração :white_check_mark:
 >
-> Modernização integrada à `main`. Publicação da aplicação autenticada em preparação :construction:
+> Modernização integrada à `main`. Demonstração pública com dados fictícios no GitHub Pages.
 
 | Versão | O que representa |
 | --- | --- |
@@ -64,8 +64,8 @@ Na recompensa, os confetes se espalham pelas laterais do modal em uma única seq
 | Exclusão direta de cadastro | Arquivamento reversível mantém o histórico e permite recuperar o cadastro quando necessário. |
 | Resultado associado ao exercício sem sequência de execuções | Resultados e tentativas são registros separados. Assim, a criança pode repetir a atividade e o profissional consultar cada execução. |
 | Dica visual automática com a resposta após o erro | O fluxo moderno usa feedback por tentativa e encerra após o acerto ou a terceira tentativa. |
-| URLs públicas de arquivos da aplicação autenticada | Imagens ficam em armazenamento privado e são entregues por rotas que verificam o acesso. As imagens das demos públicas pertencem ao catálogo fictício. |
-| Heroku, ClearDB, AWS e a implantação posterior na Oracle | A vitrine usa GitHub Pages e o catálogo das demos usa Supabase. Cada versão tem seu próprio schema, com o mesmo catálogo de demonstração. MySQL segue como opção de desenvolvimento onde documentado. |
+| URLs públicas de arquivos da aplicação autenticada | Imagens ficam em armazenamento privado e são entregues por rotas que verificam o acesso. As imagens das demos públicas são usadas com os dados fictícios. |
+| Heroku, ClearDB, AWS e a implantação posterior na Oracle | A vitrine usa GitHub Pages e os dados das demonstrações usa Supabase. Cada versão tem seu próprio schema, com os mesmos dados fictícios. MySQL segue como opção de desenvolvimento onde documentado. |
 | Componentes de interface repetidos e código JavaScript da implementação histórica | Componentes compartilhados e contratos em TypeScript concentram regras de interface e integração. As versões históricas ficam disponíveis em branches próprias. |
 
 ### Como usei IA
@@ -83,7 +83,7 @@ A IA foi usada durante o desenvolvimento. As respostas corretas e as recompensas
 ### Os desafios que mais exigiram revisão
 
 - **Modernizar sem descaracterizar.** A primeira revisão visual mudou demais algumas telas. Voltei ao Legacy como referência para as janelas, os fluxos e os confetes. A moldura compartilhada, o azul e a fitinha dão unidade à modernização.
-- **Manter a vitrine disponível.** A instabilidade da hospedagem anterior levou à separação entre tela, catálogo e aplicação autenticada. A vitrine passou a consultar o Supabase e usar o mesmo catálogo fictício em contingência.
+- **Manter a vitrine disponível.** A instabilidade da hospedagem anterior levou à separação entre a interface, os dados de demonstração e aplicação autenticada. A vitrine passou a consultar o Supabase e usar os mesmos dados fictícios em contingência.
 - **Migrar dados sem misturar versões.** Os schemas são independentes e os dados de demonstração foram comparados entre as três versões. Na aplicação autenticada, o histórico de resultados, as tentativas e as imagens privadas têm regras de acesso próprias.
 
 [Registro das decisões e entregas](https://github.com/nayarawatanuki/emotions/issues/2)
@@ -96,9 +96,9 @@ A IA foi usada durante o desenvolvimento. As respostas corretas e as recompensas
 | --- | --- | --- |
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [`legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [`legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Modernização | Publicação pendente | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
+| Modernização | [Abrir demonstração](https://nayarawatanuki.github.io/emotions/demos/modern/) | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-As duas demos públicas usam perfis fictícios e dispensam senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo da versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
+As três demonstrações públicas usam os mesmos perfis e atividades fictícios e dispensam senha. TCC e Legacy consultam os dados no Supabase, com uma cópia local de contingência. A demonstração moderna usa uma cópia desses dados e mantém as respostas em memória enquanto a página está aberta.
 
 🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
 
@@ -137,7 +137,7 @@ Abra o endereço exibido pelo Vite. O projeto usa um proxy local para a API. Con
 | Interface | React, TypeScript, React Router, Vite e CSS nativo. Componentes compartilhados incluem tabelas, abas, paginação, botões e o layout das áreas de acesso. |
 | API | NestJS com Express, módulos de domínio e TypeORM. A separação mantém os contratos HTTP, as regras de negócio e a persistência em camadas identificáveis. |
 | Dados | PostgreSQL no Supabase. A API usa paginação por cursor nas listagens modernas e armazenamento privado de imagens, com credenciais fornecidas pelo ambiente. |
-| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. O catálogo demonstrativo é servido por uma Edge Function de leitura. |
+| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. As demos Legacy consultam uma Edge Function de leitura. A demo moderna usa uma cópia dos mesmos dados fictícios e guarda o progresso apenas enquanto a página está aberta. |
 
 [Recomendações de acessibilidade WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) · [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
 

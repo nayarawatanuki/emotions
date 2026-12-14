@@ -16,7 +16,9 @@ const proxy = {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  define: { __EMOTIONS_PAGES_DEMO__: JSON.stringify(mode === 'pages-demo') },
+  base: mode === 'pages-demo' ? '/emotions/demos/modern/' : '/',
   plugins: [react(), localDevelopmentOnly()],
   server: {
     host: '127.0.0.1',
@@ -32,4 +34,4 @@ export default defineConfig({
     cors: false,
     proxy
   }
-})
+}))

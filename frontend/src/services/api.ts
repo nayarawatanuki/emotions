@@ -1,3 +1,9 @@
+import { demoTransport } from '../demo/mode.ts'
+
+export function apiImage(path: string) {
+  return demoTransport ? (demoTransport.demoImage(path) ?? undefined) : `/api${path}`
+}
+
 export class ApiError extends Error {
   readonly status: number
   readonly retryAfter: number | null
@@ -35,7 +41,7 @@ export async function apiRequest(
 
 export async function apiResponse(path: string, options: RequestInit): Promise<Response> {
   const timeout = AbortSignal.timeout(20_000)
-  const response = await fetch(`/api${path}`, {
+  const response = demoTransport ? await demoTransport.demoResponse(path, options) : await fetch(`/api${path}`, {
     ...options,
     credentials: 'same-origin',
     cache: 'no-store',

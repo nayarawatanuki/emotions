@@ -1,3 +1,4 @@
+import { demoMode } from '../../demo/mode'
 import { DataTable } from '../DataTable/DataTable'
 import { ProfessionalActivityHistory } from '../ProfessionalActivityHistory/ProfessionalActivityHistory'
 import { ApiError, requestError } from '../../services/api'
@@ -118,7 +119,7 @@ export function ActivityDirectory({
     <section ref={directory} className="activity-directory" aria-labelledby={titleId}>
       <div className="care-section-heading">
         <h3 id={titleId}>Atividades</h3>
-        {!archived && !creating && (
+        {!demoMode && !archived && !creating && (
           <ActionButton ref={addButton} variant="primary" className="care-primary" disabled={disabled}
             onClick={() => { setStatus(''); setCreating(true) }}>
             Criar atividade

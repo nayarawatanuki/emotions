@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { childPhotoPath } from '../../features/children/children-api'
+import { apiImage } from '../../services/api'
 import './ChildThumbnail.css'
 
 export function ChildThumbnail({ child }: { child: { id: string; hasPhoto: boolean } }) {
@@ -8,7 +9,7 @@ export function ChildThumbnail({ child }: { child: { id: string; hasPhoto: boole
   return (
     <span className="child-thumbnail" aria-hidden="true">
       {child.hasPhoto && !failed ? (
-        <img src={`/api${childPhotoPath(child.id)}`} alt="" width="44" height="44" loading="lazy"
+        <img src={apiImage(childPhotoPath(child.id))} alt="" width="44" height="44" loading="lazy"
           onError={() => setFailed(true)} />
       ) : (
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"

@@ -1,4 +1,4 @@
-import { ApiError, apiRequest, apiResponse, readJsonResponse } from '../../services/api.ts'
+import { ApiError, apiImage, apiRequest, apiResponse, readJsonResponse } from '../../services/api.ts'
 
 export const activityStatusLabels = {
   draft: 'Rascunho',
@@ -198,7 +198,7 @@ function parseMedalFeedback(value: Record<string, unknown>) {
 }
 
 export function childRewardImage(activityId: string, resultId: string) {
-  return `/api/child/activities/${activityId}/results/${resultId}/feedback-image`
+  return apiImage(`/child/activities/${activityId}/results/${resultId}/feedback-image`)
 }
 
 export async function loadReward(activityId: string, resultId: string, signal: AbortSignal): Promise<ActivityFeedback> {

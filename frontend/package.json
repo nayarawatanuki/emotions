@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "build:pages-demo": "tsc -b && vite build --mode pages-demo && node scripts/prepare-pages-demo.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

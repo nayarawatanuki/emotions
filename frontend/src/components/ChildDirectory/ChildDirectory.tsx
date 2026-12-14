@@ -1,3 +1,4 @@
+import { demoMode } from '../../demo/mode'
 import { WorkspacePanel } from '../WorkspacePanel/WorkspacePanel'
 import { DataTable } from '../DataTable/DataTable'
 import { ChildThumbnail } from '../ChildPhoto/ChildThumbnail'
@@ -99,7 +100,7 @@ export function ChildDirectory({
                   <ActionButton variant="secondary" disabled={busy} onClick={() => onSelect(child.id)}>
                     Ver cadastro<span className="visually-hidden"> de {child.name}</span>
                   </ActionButton>
-                  {!child.archived && (
+                  {!demoMode && !child.archived && (
                     <ActionButton id={`edit-child-${child.id}`} variant="secondary" disabled={busy}
                       onClick={(event) => onEdit(child.id, event.currentTarget)}>
                       Editar<span className="visually-hidden"> cadastro de {child.name}</span>
@@ -123,10 +124,10 @@ export function ChildDirectory({
           </h2>
         </div>
         <div className="care-directory-actions">
-          <RefreshListButton ref={updateButton} disabled={busy || state.status === 'loading'} onClick={refresh} />
-          <ActionButton id="add-child" data-session-focus variant="primary" className="care-primary" disabled={busy} onClick={onAdd}>
+          <RefreshListButton data-session-focus={demoMode ? true : undefined} ref={updateButton} disabled={busy || state.status === 'loading'} onClick={refresh} />
+          {!demoMode && <ActionButton id="add-child" data-session-focus variant="primary" className="care-primary" disabled={busy} onClick={onAdd}>
             Adicionar criança
-          </ActionButton>
+          </ActionButton>}
         </div>
       </div>
       <TabGroup labelledBy="children-directory-title" labels={archiveTabs} selected={archived ? 1 : 0}

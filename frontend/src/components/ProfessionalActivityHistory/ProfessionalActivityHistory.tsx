@@ -1,3 +1,4 @@
+import { demoMode } from '../../demo/mode'
 import { DataTable } from '../DataTable/DataTable'
 import { ActivityReport } from '../ActivityReport/ActivityReport'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
@@ -108,7 +109,7 @@ export function ProfessionalActivityHistory({
                 )
               ]
             }))} />
-          {latest?.status === 'completed' && !archived && activity.status === 'published' && (
+          {!demoMode && latest?.status === 'completed' && !archived && activity.status === 'published' && (
             <div>
               <p className="form-hint">Uma nova execução preserva as tentativas anteriores.</p>
               <ActionButton variant="secondary" disabled={disabled} onClick={() => { void release(latest.id) }}>
