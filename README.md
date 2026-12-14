@@ -21,7 +21,7 @@
 
 ## :pencil: Descrição do Projeto
 
-O **Emotions** foi desenvolvido por Nayara Watanuki e Kevin Cavalheiro de Camargo como TCC, em 2021. A ferramenta permite que profissionais proponham atividades visuais de reconhecimento de emoções a crianças com transtorno do espectro autista (TEA). As atividades, as respostas e os resultados dão suporte ao acompanhamento profissional.
+Nayara Watanuki e Kevin Cavalheiro de Camargo desenvolveram o projeto e o apresentaram como **Emoções** no TCC de 2021. No GitHub, o repositório se chama **Emotions**. A ferramenta permite que profissionais proponham atividades visuais de reconhecimento de emoções a crianças com transtorno do espectro autista (TEA). As atividades, as respostas e os resultados dão suporte ao acompanhamento profissional.
 
 A retomada recuperou a experiência de 2021 depois da perda da hospedagem original. O Legacy reúne a versão que eu gostaria de ter entregue naquela época. A modernização parte dessa segunda versão e preserva a lógica das áreas da criança e do profissional, com uma API tipada, acessos separados, armazenamento privado e componentes compartilhados.
 
