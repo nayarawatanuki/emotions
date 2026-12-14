@@ -7,7 +7,7 @@ import {
   type OpenActivity
 } from '../../features/activities/activities-api'
 import { emotionAppearance } from '../../features/activities/emotion-appearance'
-import { ApiError } from '../../services/api'
+import { ApiError, apiImage } from '../../services/api'
 import { ActivityFeedbackDialog } from './ActivityFeedbackDialog'
 import './ChildActivity.css'
 
@@ -107,7 +107,7 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
             void submit(optionId)
           }}>
           <img
-            src={`/api/child/activities/${activity.id}/image`}
+            src={apiImage(`/child/activities/${activity.id}/image`)}
             alt={activity.imageAlt}
             onLoad={() => setImageStatus('ready')}
             onError={() => setImageStatus('error')}

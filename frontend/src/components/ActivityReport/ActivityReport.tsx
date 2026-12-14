@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { loadActivityReport } from '../../features/activities/activities-api'
-import { ApiError } from '../../services/api'
+import { ApiError, apiImage } from '../../services/api'
 import './ActivityReport.css'
 
 type Report = Awaited<ReturnType<typeof loadActivityReport>>
@@ -72,7 +72,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
               <p>{report.childName} · Execução {report.sequence}</p>
               <p>Emoção: {report.emotion}</p>
               {report.activityImageAlt !== null && (
-                <img src={`/api${path}/images/activity`} alt={report.activityImageAlt} />
+                <img src={apiImage(`${path}/images/activity`)} alt={report.activityImageAlt} />
               )}
               <h4>Alternativas</h4>
               <ol>{report.options.map((option) => (
@@ -106,7 +106,7 @@ export function ActivityReport({ path, onDismiss, onUnauthorized }: {
               <h3>Recompensa</h3>
               <p>{report.rewardMessage}</p>
               {report.rewardImageAlt !== null && (
-                <img src={`/api${path}/images/reward`} alt={report.rewardImageAlt} />
+                <img src={apiImage(`${path}/images/reward`)} alt={report.rewardImageAlt} />
               )}
             </section>
           </>

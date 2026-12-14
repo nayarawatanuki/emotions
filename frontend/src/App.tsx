@@ -7,6 +7,12 @@ import { ChildSpace } from './pages/ChildSpace/ChildSpace'
 import { SiteMap } from './pages/SiteMap/SiteMap'
 import { NotFound } from './pages/NotFound/NotFound'
 
+import { demoMode } from './demo/mode'
+
+const DemoAccess = import.meta.env.MODE === 'pages-demo'
+  ? lazy(() => import('./demo/DemoAccess').then(({ DemoAccess }) => ({ default: DemoAccess })))
+  : Login
+
 const Workspace = lazy(() =>
   import('./pages/Workspace/Workspace').then(({ Workspace }) => ({
     default: Workspace
@@ -43,8 +49,8 @@ export default function App({
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/mapa" element={<SiteMap />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/child/login" element={<Login child />} />
+      <Route path="/login" element={demoMode ? <Suspense><DemoAccess /></Suspense> : <Login />} />
+      <Route path="/child/login" element={demoMode ? <Suspense><DemoAccess child /></Suspense> : <Login child />} />
       <Route path="/child" element={<ChildSpace />} />
       <Route
         path="/activate-account"
