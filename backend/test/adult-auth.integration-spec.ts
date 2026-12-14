@@ -112,7 +112,6 @@ describe('adult authentication HTTP with real database and rolled-back fixtures'
     runner = source.createQueryRunner();
     await runner.connect();
     await runner.startTransaction();
-    // All production services use this real connection; their transactions become nested savepoints.
     vi.spyOn(source, 'getRepository').mockImplementation(
       <Entity extends ObjectLiteral>(target: EntityTarget<Entity>) =>
         runner.manager.getRepository(target),

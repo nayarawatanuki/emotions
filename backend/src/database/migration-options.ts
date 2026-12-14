@@ -56,7 +56,6 @@ export function createMigrationOptions(
     poolSize: 1,
     migrations: databaseMigrations,
     migrationsTableName,
-    // MySQL DDL commits implicitly; a transaction cannot undo these table changes.
     migrationsTransactionMode: 'none',
   };
 }

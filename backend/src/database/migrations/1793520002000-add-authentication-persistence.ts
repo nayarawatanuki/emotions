@@ -33,7 +33,6 @@ export class AddAuthenticationPersistence1793520002000 implements MigrationInter
       'SELECT COUNT(*) AS total FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN (?, ?, ?)',
       ['auth_sessions', 'account_tokens', 'auth_rate_limits'],
     );
-    // MySQL DDL commits implicitly. Preflight is fail-closed, but does not make DDL transactional.
     await queryRunner.query(`ALTER TABLE \`accounts\` MODIFY COLUMN \`password_hash\` varchar(255) NULL,
       ADD CONSTRAINT \`ck_accounts_password_state\` CHECK ((password_hash IS NULL AND status <> 'active') OR (password_hash IS NOT NULL AND CHAR_LENGTH(password_hash) > 0))`);
     await queryRunner.query(`CREATE TABLE \`auth_sessions\` (
@@ -99,7 +98,6 @@ export class AddAuthenticationPersistence1793520002000 implements MigrationInter
   }
 
   async down(queryRunner: Pick<QueryRunner, 'query'>): Promise<void> {
-    // Fixed table names; refuse before the first DROP if any authentication record would be lost.
     for (const table of [
       'auth_sessions',
       'account_tokens',

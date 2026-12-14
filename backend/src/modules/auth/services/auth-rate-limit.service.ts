@@ -67,7 +67,6 @@ export class AuthRateLimitService {
   }
 
   private async consumeKeys(keys: readonly CounterKey[]): Promise<void> {
-    // Stable scope order prevents concurrent requests from locking counters in reverse order.
     const retryAfter = await this.source.transaction(async (manager) => {
       const now = await databaseNow(manager);
       const expiresAt = new Date(now.getTime() + windowMilliseconds);
@@ -120,7 +119,6 @@ export class AuthRateLimitService {
       }
       return 0;
     });
-    // Throw after commit so a rejected request cannot roll back the shared limit state.
     if (retryAfter > 0) throw new RateLimitException(retryAfter);
   }
 }

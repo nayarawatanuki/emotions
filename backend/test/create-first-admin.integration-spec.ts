@@ -74,7 +74,6 @@ describe('first administrator creation on a real database with rolled-back fixtu
   });
 
   it('persists a verifiable hash, keeps it hidden in default selects, and never replaces the first administrator', async () => {
-    // The service commits a nested savepoint; the enclosing fixture transaction is always rolled back.
     await service.create(runner, input);
     const accounts = runner.manager.getRepository(AccountEntity);
     const visible = await accounts.findOneByOrFail({ role: 'administrator' });

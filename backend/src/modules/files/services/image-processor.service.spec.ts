@@ -91,7 +91,6 @@ describe('ImageProcessorService using the installed native decoder', () => {
         code: 'invalid_image',
         message: 'Não foi possível validar a imagem.',
       });
-      // Failed decodes release their capacity as well.
       expect((await processor.normalize(png)).width).toBe(8);
     },
   );
@@ -144,8 +143,6 @@ describe('ImageProcessorService using the installed native decoder', () => {
   });
 
   it('refuses an APNG animation-control chunk even when libpng would decode a static first frame', async () => {
-    // Insert acTL after IHDR; it must be rejected before a native decode, even
-    // with an invalid CRC. No untrusted APNG is treated as a static PNG.
     const chunk = Buffer.alloc(20);
     chunk.writeUInt32BE(8, 0);
     chunk.write('acTL', 4, 'ascii');

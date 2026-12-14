@@ -28,7 +28,6 @@ function getStatus(exception: unknown): number {
     return exception.getStatus();
   }
 
-  // Body-parser errors are raised before a controller is reached.
   if (
     exception instanceof Error &&
     'status' in exception &&

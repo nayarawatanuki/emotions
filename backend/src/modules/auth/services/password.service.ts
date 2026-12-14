@@ -62,7 +62,6 @@ export class PasswordService {
   private parseHash(
     encoded: string,
   ): { salt: Buffer; expected: Buffer } | null {
-    // Only this bounded cost profile is accepted; stored input cannot raise KDF cost.
     if (!encoded.startsWith(prefix) || encoded.length !== prefix.length + 66)
       return null;
     const fields = encoded.slice(prefix.length).split('$');

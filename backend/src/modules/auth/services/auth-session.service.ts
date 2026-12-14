@@ -13,7 +13,6 @@ export class AuthSessionService {
   constructor(@Inject(DataSource) private readonly source: DataSource) {}
 
   async authenticate(token: string): Promise<SessionContext> {
-    // Lookup establishes the account; all writers then lock account -> profile -> session.
     const found = await this.source
       .getRepository(AuthSessionEntity)
       .findOneBy({ sessionDigest: sessionDigest(token) });
@@ -61,7 +60,6 @@ export class AuthSessionService {
         idleExpiresAt: session.idleExpiresAt,
       };
     });
-    // Revocation must commit even when the public response is 401.
     if (!context) throw new UnauthorizedException();
     return context;
   }

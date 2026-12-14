@@ -33,7 +33,6 @@ function normalizeLabel(value: string): string {
 export class CreateFirstAdminService {
   constructor(private readonly passwords = new PasswordService()) {}
 
-  // The caller owns this connected runner and must release it, including on failure.
   async create(
     queryRunner: QueryRunner,
     input: CreateFirstAdminInput,

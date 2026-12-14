@@ -60,7 +60,6 @@ export function Administration({
   }
   async function reissue() {
     if (!selected) return
-    // Never keep displaying a previous secret after an attempted rotation with an uncertain response.
     if (invitation?.professional.id === selected.id) setInvitation(null)
     const activation = await perform(() =>
       reissueInvitation(selected.id, session.csrfToken, window.location.origin)

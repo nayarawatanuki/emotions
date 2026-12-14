@@ -1,4 +1,3 @@
-// Bounds apply per singleton instance; HTTP upload limits remain necessary.
 export const imagePolicy = Object.freeze({
   maxInputBytes: 5 * 1024 * 1024,
   maxOutputBytes: 5 * 1024 * 1024,
