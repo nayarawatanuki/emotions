@@ -7,7 +7,6 @@
 <p align="center"><strong>Cada emoção, uma descoberta.</strong> ✨</p>
 
 > **Você está na branch Legacy TCC (`legacy-tcc`). Esta versão preserva a experiência da apresentação de 2021.**
-> [Repositório principal · `main`](https://github.com/nayarawatanuki/emotions/tree/main)
 
 ### Índice
 
@@ -59,19 +58,15 @@ seguem abertas.
 
 ## :open_file_folder: Acesso ao Projeto
 
-🌷 **Online:** [Abrir a vitrine do Emotions](https://nayarawatanuki.github.io/emotions/)
+🌷 **Online:** [Abrir a demonstração do Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/)
 
-| Versão | Demonstração | Código-fonte |
-| --- | --- | --- |
-| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [`legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [`legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Modernização | Publicação pendente | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
+💻 **Código-fonte:** [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc)
 
-As duas demos públicas usam perfis fictícios e dispensam senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo da versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
+A demonstração pública usa perfis fictícios e dispensa senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo desta versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
 
 🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
 
-[Créditos das imagens de demonstração](https://github.com/nayarawatanuki/emotions/blob/gh-pages/contingencia/media/CREDITOS.md) · [Histórico da evolução do projeto](https://github.com/nayarawatanuki/emotions/issues/2)
+[Créditos das imagens de demonstração](https://github.com/nayarawatanuki/emotions/blob/gh-pages/contingencia/media/CREDITOS.md)
 
 ## :rocket: Abrir e rodar o projeto
 
@@ -114,7 +109,5 @@ O perfil de produção usa `DB_DIALECT=postgres` e o schema `emotions_tcc`. Use 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
 :star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de Camargo desenvolveram juntos o Emotions como TCC.
-
-Nayara desenvolveu o Legacy e a Modernização após o TCC.
 
 O TCC contou com a orientação de Talita de Paula Cypriano de Souza e a coorientação de José Erick de Souza Lima.
