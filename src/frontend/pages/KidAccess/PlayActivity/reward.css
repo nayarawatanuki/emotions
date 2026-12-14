@@ -1,4 +1,3 @@
-/* Keep the reward controls legible from the moment the dialog opens. */
 .swal-overlay:has(.tcc-reward-modal) {
     transition: none;
 }

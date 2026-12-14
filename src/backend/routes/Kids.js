@@ -8,7 +8,6 @@ const { kidPhotoUpload } = require('../connection/localUploads');
 
 const kids = require("../controllers/KidController");
 
-//FUNCTIONS
 routes.get(apiRoutes.kids, authenticated, professional, kids.list);
 
 routes.get(apiRoutes.kid, authenticated, ownChild, kids.listOne);

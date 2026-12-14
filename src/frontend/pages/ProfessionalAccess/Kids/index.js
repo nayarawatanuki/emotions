@@ -2,7 +2,7 @@ import { apiRoutes, pageRoutes, routeWithParams } from '../../../../routes.mjs';
 import PageHeader from '../../../components/PageHeader';
 import { ActionButton, DirectoryActions } from '../../../components/ActionButton';
 import DataTable from '../../../components/DataTable';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom'
 import swal from 'sweetalert'
 
@@ -10,25 +10,11 @@ import GlobalStyle from '../../../global/styles';
 import { App, Container, Content } from './styles.js';
 
 import api from '../../../services/api';
+import useKidDirectory from '../../../services/kids/useKidDirectory';
 import KidList from "../../../components/mappings/KidList"
 
 function Kids() {
-    const [kids, setKids] = useState([]);
-
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-
-    useEffect(() => {
-        let active = true;
-        api.get(apiRoutes.kids).then(({ data }) => {
-            if (active) setKids(data);
-        }).catch(() => {
-            if (active) setError('Não foi possível carregar as fichas.');
-        }).finally(() => {
-            if (active) setLoading(false);
-        });
-        return () => { active = false; };
-    }, []);
+    const { kids, setKids, loading, error, pagination, removeKid } = useKidDirectory(apiRoutes.kids);
 
     async function updateKid({ id, ...fields }) {
         if ([fields.name, fields.rate, fields.birth, fields.parent, fields.note].some(value => value === '')) {
@@ -39,7 +25,8 @@ function Kids() {
         try {
             const { data } = await api.put(routeWithParams(apiRoutes.kid, { kid_id: id }), fields);
             if (data?.error) throw new Error('Falha ao atualizar o cadastro.');
-            setKids(previous => previous.map(kid => kid.id === id ? { ...kid, ...fields } : kid));
+            const { code, ...visibleFields } = fields;
+            setKids(previous => previous.map(kid => kid.id === id ? { ...kid, ...visibleFields } : kid));
             return true;
         } catch {
             window.alert('Não foi possível salvar o cadastro.');
@@ -59,8 +46,7 @@ function Kids() {
                 .then(() => {
                     swal("Cadastro excluído.");
 
-                    const newList = kids.filter((kid) => kid.id !== id);
-                    setKids(newList);
+                    removeKid(id);
                 })
                 .catch(() => {
                     swal('Não foi possível excluir o cadastro.');
@@ -87,7 +73,7 @@ function Kids() {
                         <DataTable compactRows title="Crianças"
                             columns={['Foto', 'Acompanhamento', 'Usuário', 'Código', 'Nome', 'Grau', 'Nascimento',
                                 'Responsável', 'Observações', 'Atividades', 'Ações']}
-                            rows={kids} loading={loading} error={error} emptyMessage="Nenhuma criança cadastrada."
+                            rows={kids} loading={loading && !kids.length} pagination={pagination} error={error} emptyMessage="Nenhuma criança cadastrada."
                             renderRow={(kid) => <KidList key={kid.id} kid={kid} updateKid={updateKid}
                                 deleteKid={deleteKid} />} />
                     </form>

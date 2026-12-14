@@ -5,7 +5,6 @@ const routes = express.Router();
 
 const ResultController = require('../controllers/ResultController');
 
-//FUNCTIONS
 routes.get(apiRoutes.kidActivityResults, authenticated, ownChild, ResultController.list);
 
 routes.post(apiRoutes.activityResults, authenticated, ownActivity, ResultController.create)

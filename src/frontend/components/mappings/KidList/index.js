@@ -25,10 +25,12 @@ function KidList({ kid, updateKid, deleteKid }){
     const [saving, setSaving] = useState(false);
     const editButton = useRef(null);
     const firstField = useRef(null);
+    const wasEditing = useRef(false);
 
     useEffect(() => {
       if (isEditing) firstField.current?.focus();
-      else editButton.current?.focus();
+      else if (wasEditing.current) editButton.current?.focus();
+      wasEditing.current = isEditing;
     }, [isEditing]);
     
     return(

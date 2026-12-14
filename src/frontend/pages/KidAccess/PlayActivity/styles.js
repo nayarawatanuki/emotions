@@ -1,19 +1,46 @@
 import styled from 'styled-components';
 import { ActionButton } from '../../../components/ActionButton';
 
+export const ActivityScreen = styled.div`
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvh;
+
+    > header {
+        flex-shrink: 0;
+    }
+`;
+
 export const Container = styled.main`
     display: flex;
+    flex: 1;
     justify-content: center;
-    margin: 5%;
+    min-block-size: 0;
+    padding: clamp(0.5rem, 2dvh, 1.5rem) clamp(0.75rem, 4vw, 2rem);
 `;
 
 export const Content = styled.div`
-    min-width: 0;
-    max-width: 100%;
-    padding: clamp(0.75rem, 4vw, 1.875rem);
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, 48rem);
+    min-inline-size: 0;
+    padding: clamp(0.75rem, 2dvh, 1.5rem) clamp(0.75rem, 3vw, 1.5rem);
+
+    > :not(img) {
+        flex-shrink: 0;
+    }
+
+    > img {
+        flex: 1 1 0;
+        inline-size: 100%;
+        min-block-size: 4rem;
+        max-block-size: 32rem;
+        margin: 0;
+        object-fit: contain;
+    }
     border-radius: 10px;
     background: #fff;
-    box-shadow: 20px 20px 0 rgb(0 0 0 / 10%);
+    box-shadow: clamp(0.25rem, 2vw, 1.25rem) clamp(0.25rem, 2dvh, 1.25rem) 0 rgb(0 0 0 / 10%);
 
     .tcc-activity-feedback {
         margin: 0;
@@ -33,11 +60,11 @@ export const ActivityImage = styled.img`
 
 export const Answers = styled.fieldset`
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 80px));
+    grid-template-columns: repeat(3, minmax(0, 5rem));
     justify-content: center;
-    gap: 6%;
+    gap: 0.5rem;
     min-width: 0;
-    margin-block-start: 10%;
+    margin-block-start: 0.5rem;
 `;
 
 export const Answer = styled(ActionButton).attrs({ appearance: 'custom' })`
@@ -69,7 +96,7 @@ export const Answer = styled(ActionButton).attrs({ appearance: 'custom' })`
 export const FinishActions = styled.div`
     display: flex;
     justify-content: flex-end;
-    margin-block-start: 15%;
+    margin-block-start: 0.5rem;
 
     > .action-outline {
         margin: 0;
