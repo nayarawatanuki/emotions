@@ -77,22 +77,23 @@ personagem por imagem. As fontes das imagens estão nos [créditos](contingencia
 | --- | --- | --- |
 | Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Modernização | Em desenvolvimento | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
+| Modernização | [Abrir demonstração](https://nayarawatanuki.github.io/emotions/demos/modern/) | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-O GitHub Pages hospeda a vitrine e as duas interfaces. O catálogo de
-demonstração vem de uma Supabase Edge Function de leitura. Se a consulta
-falhar, a mesma interface usa uma cópia do catálogo da versão, incluída no
-build. Essa cópia contém os mesmos perfis, atividades, recompensas e resultados
-de demonstração da base no momento da publicação.
+O GitHub Pages hospeda as três demonstrações. TCC e Legacy consultam uma
+Supabase Edge Function de leitura e usam os dados locais se a consulta falhar.
+A demonstração moderna usa uma cópia dos mesmos perfis, atividades e recompensas
+fictícios e guarda o progresso apenas na página aberta.
 
 ## :rocket: Abrir e rodar o projeto
 
 Para experimentar as atividades, escolha uma demo na tabela acima. Para
 rodar o código localmente, use a documentação da branch correspondente. Ao
-publicar mudanças no catálogo, rode `node contingencia/refresh-catalogs.mjs`
+publicar mudanças nos dados de demonstração, rode `node contingencia/refresh-demo-data.mjs`
 para atualizar as cópias de contingência. Gere os builds com
 `python3 contingencia/build-demos.py CAMINHO_LEGACY CAMINHO_TCC`, usando
-checkouts das respectivas branches com as dependências instaladas.
+checkouts das respectivas branches com as dependências instaladas. Na branch
+`main`, rode `yarn build:pages-demo` dentro de `frontend` e publique a saída
+de `frontend/dist` em `demos/modern`.
 
 ## :keyboard: Tecnologias utilizadas
 

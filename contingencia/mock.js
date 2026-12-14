@@ -1,15 +1,15 @@
 import api from './frontend/services/api';
-import legacyCatalog from './catalogs/legacy.json';
-import tccCatalog from './catalogs/tcc.json';
+import legacyDemoData from './demo-data/legacy.json';
+import tccDemoData from './demo-data/tcc.json';
 
 const media = new URL('/emotions/contingencia/media/', window.location.origin).href;
 const version = import.meta.env.BASE_URL === '/emotions/demos/tcc/' ? 'tcc' : 'legacy';
-const fallback = normalizeCatalog(version === 'tcc' ? tccCatalog : legacyCatalog);
+const fallback = normalizeDemoData(version === 'tcc' ? tccDemoData : legacyDemoData);
 const records = new Map();
 let role;
-let catalog = fallback;
+let demoData = fallback;
 let activeKidId;
-let selectedCatalog;
+let selectedDemoData;
 
 function mediaUrl(value) {
     if (typeof value !== 'string') return null;
@@ -22,7 +22,7 @@ function mediaUrl(value) {
     return /\.(jpg|png|webp)$/.test(parsed.pathname) ? new URL(parsed.pathname.split('/').pop(), media).href : null;
 }
 
-function normalizeCatalog(data) {
+function normalizeDemoData(data) {
     if (!Array.isArray(data.profiles) || !Array.isArray(data.activities) ||
         !Array.isArray(data.rewards) || !Array.isArray(data.results) ||
         !data.profiles.some(profile => profile.user === 'crianca-demo') || !data.activities.length) {
@@ -40,20 +40,20 @@ function normalizeCatalog(data) {
     return { profiles, activities, rewards, results: data.results };
 }
 
-async function loadCatalog() {
+async function loadDemoData() {
     try {
         const endpoint = 'https://btpfmbtlrabizqtstnkf.supabase.co/functions/v1/emotions-demo-catalog/';
         const response = await fetch(endpoint + version, {
             credentials: 'omit', signal: AbortSignal.timeout(4500),
         });
-        return response.ok ? normalizeCatalog(await response.json()) ?? fallback : fallback;
+        return response.ok ? normalizeDemoData(await response.json()) ?? fallback : fallback;
     } catch {
         return fallback;
     }
 }
 
 function accessibleProfile(id) {
-    return catalog.profiles.find(profile => profile.id === id && (role === 'professional' || id === activeKidId));
+    return demoData.profiles.find(profile => profile.id === id && (role === 'professional' || id === activeKidId));
 }
 
 function fail(status, config) {
@@ -68,19 +68,19 @@ api.defaults.adapter = async (config) => {
     const { method, url } = config;
     const respond = (data, status = 200) => ({ data, status, statusText: String(status), headers: {}, config });
     if (method === 'get' && url === '/api/demo/profiles') {
-        selectedCatalog = await loadCatalog();
-        return respond(selectedCatalog.profiles.map(({ id, name, user }) => ({
+        selectedDemoData = await loadDemoData();
+        return respond(selectedDemoData.profiles.map(({ id, name, user }) => ({
             id, name, original: user === 'crianca-demo',
         })));
     }
     if (method === 'post' && url === '/api/demo/session') {
         const payload = JSON.parse(config.data);
         if (!['professional', 'child'].includes(payload.role)) fail(400, config);
-        catalog = (payload.role === 'child' && selectedCatalog) || await loadCatalog();
-        selectedCatalog = undefined;
+        demoData = (payload.role === 'child' && selectedDemoData) || await loadDemoData();
+        selectedDemoData = undefined;
         const kid = payload.role === 'child' && payload.profileId !== undefined
-            ? catalog.profiles.find(profile => profile.id === payload.profileId)
-            : catalog.profiles.find(profile => profile.user === 'crianca-demo');
+            ? demoData.profiles.find(profile => profile.id === payload.profileId)
+            : demoData.profiles.find(profile => profile.user === 'crianca-demo');
         if (!kid) fail(404, config);
         role = payload.role;
         activeKidId = kid.id;
@@ -93,25 +93,25 @@ api.defaults.adapter = async (config) => {
         return respond(null, 204);
     }
     if (!role) fail(401, config);
-    if (method === 'get' && url === '/api/kids' && role === 'professional') return respond(catalog.profiles);
+    if (method === 'get' && url === '/api/kids' && role === 'professional') return respond(demoData.profiles);
     if (method === 'get' && url === '/api/administrators' && role === 'professional') return respond([]);
     const profileRoute = /^\/api\/kids\/(\d+)(?:\/(activities|activity-results))?$/.exec(url);
     if (method === 'get' && profileRoute) {
         const profile = accessibleProfile(Number(profileRoute[1]));
         if (!profile) fail(404, config);
         if (!profileRoute[2]) return respond(profile);
-        const activities = catalog.activities.filter(activity => activity.kid_id === profile.id);
+        const activities = demoData.activities.filter(activity => activity.kid_id === profile.id);
         if (profileRoute[2] === 'activities') return respond(activities.map(getActivity));
         const ids = new Set(activities.map(activity => activity.id));
-        return respond([...catalog.results, ...records.values()].filter(result => ids.has(result.activity_id)));
+        return respond([...demoData.results, ...records.values()].filter(result => ids.has(result.activity_id)));
     }
 
     const route = /^\/api\/activities\/(\d+)(?:\/(rewards|results))?$/.exec(url);
-    const activity = route && catalog.activities.find(item => item.id === Number(route[1]) && accessibleProfile(item.kid_id));
+    const activity = route && demoData.activities.find(item => item.id === Number(route[1]) && accessibleProfile(item.kid_id));
     if (!activity) fail(method === 'get' ? 404 : 403, config);
     const endpoint = route[2];
     if (method === 'get' && !endpoint) return respond(getActivity(activity));
-    if (method === 'get' && endpoint === 'rewards') return respond(catalog.rewards.filter(reward => reward.activity_id === activity.id));
+    if (method === 'get' && endpoint === 'rewards') return respond(demoData.rewards.filter(reward => reward.activity_id === activity.id));
     if (method === 'post' && endpoint === 'results' && role === 'child') {
         const { response, tries, time } = JSON.parse(config.data);
         if (getActivity(activity).status === 'realizada') fail(409, config);
