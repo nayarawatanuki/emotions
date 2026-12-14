@@ -20,7 +20,7 @@
 
 ## :pencil: Descrição do Projeto
 
-O **Legacy** é a versão que eu gostaria de ter entregue em 2021. Parte do [TCC original, preservado no Legacy TCC](https://github.com/nayarawatanuki/emotions/blob/legacy-tcc/README.md). O profissional ainda monta uma atividade de reconhecimento de emoções para cada criança, e a criança responde olhando uma imagem antes de receber sua recompensa.
+O **Legacy** é a versão que eu gostaria de ter entregue em 2021. Parte de **Emoções**, o projeto apresentado no [TCC original, preservado no Legacy TCC](https://github.com/nayarawatanuki/emotions/blob/legacy-tcc/README.md). No GitHub, o repositório se chama **Emotions**. O profissional ainda monta uma atividade de reconhecimento de emoções para cada criança, e a criança responde olhando uma imagem antes de receber sua recompensa.
 
 A evolução se concentra no uso diário. A área profissional reúne os dados necessários para decidir o próximo passo, enquanto a criança encontra um fluxo de resposta e recompensa sem precisar atravessar outras telas.
 
