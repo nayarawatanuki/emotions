@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Cada emoção, uma descoberta.</strong> ✨</p>
 
-> **Você está na branch Legacy TCC (`legacy-tcc`).** Esta versão preserva a apresentação original do TCC.
+> **Você está na branch Legacy TCC (`legacy-tcc`). Esta versão preserva a experiência da apresentação de 2021.**
 > [Repositório principal · `main`](https://github.com/nayarawatanuki/emotions/tree/main)
 
 ### Índice
@@ -21,50 +21,41 @@
 
 ## :pencil: Descrição do Projeto
 
-Desenvolvi o **Emotions** como trabalho de conclusão de curso. O projeto
-apoia atividades de reconhecimento de emoções com crianças com transtorno do
-espectro autista (TEA), sob orientação de profissionais. A criança observa
-uma imagem, escolhe a emoção que identifica e pode receber uma recompensa
-visual ao concluir a atividade. O profissional acompanha as atividades e
-consulta os resultados.
+O **Emotions** nasceu em 2021 como Trabalho de Conclusão de Curso em Análise e Desenvolvimento de Sistemas no IFSP, câmpus Bragança Paulista. A proposta era dar ao especialista uma ferramenta web responsiva para montar exercícios de reconhecimento de emoções para crianças com transtorno do espectro autista (TEA) e acompanhar sua realização também fora das sessões.
+
+Cada atividade é modular. O profissional escolhe qual emoção trabalhar, prepara a imagem e define as alternativas e a recompensa de acordo com os interesses da criança. A personalização permite trabalhar a mesma emoção com contextos visuais diferentes.
+
+A dupla levantou requisitos com um especialista, passou por protótipos em papel, wireframes e um protótipo navegável e incorporou seu feedback. O desenvolvimento seguiu Programação Extrema (XP) com acompanhamento em Kanban. A equipe adotou recomendações do [guia GAIA](https://talitapagani.com/gaia/) no trabalho original. A avaliação com o especialista tratou do protótipo e dos requisitos. O relatório deixou testes mais amplos de usabilidade como trabalho futuro.
 
 ## :white_circle: Status do Projeto
 
-> Legacy e Legacy TCC disponíveis para demonstração :white_check_mark:
->
-> Modernização em desenvolvimento :construction:
+> Experiência do TCC preservada e disponível para demonstração :white_check_mark:
 
-| Versão | Sobre |
-| --- | --- |
-| **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
-| **Legacy TCC** | O projeto original do TCC com os ajustes mínimos de acessibilidade orientados por ABNT e WCAG, preservando a identidade da apresentação, os botões dourados e o modal com confetes. |
-| **Modernização** | Nova implementação em TypeScript. Já inclui a base de autenticação, a ativação por convite, a administração de profissionais e o cadastro de crianças. A migração de atividades, recompensas e resultados segue em andamento. |
+O Legacy TCC reapresenta a interface de 2021 com os ajustes essenciais de acessibilidade, segurança e operação feitos na retomada. Os botões dourados, a sequência da atividade e o modal de recompensa com confetes continuam a identificar esta versão.
 
-Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawatanuki/emotions/blob/chore/typescript-migration/MIGRATION.md) e pela
-[issue Reviving Emotions 🦋🩵](https://github.com/nayarawatanuki/emotions/issues/2).
+A revisão posterior à apresentação usa a [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) e [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+como referências para teclado, foco, contraste, redimensionamento e conforto visual.
+A validação manual com leitores de tela e a verificação integral de conformidade
+seguem abertas.
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
 
-- `Acesso da criança` — Entra diretamente em **Atividades da Criança** e
-  permite escolher uma atividade e responder.
-- `Acesso profissional` — Abre a área de consulta do perfil fictício
-  **Criança**, com as atividades e os resultados de exemplo.
-- `Recompensa` — Apresenta a imagem e a mensagem da atividade após a
-  resposta correta. No Legacy, também é possível reabrir a recompensa de
-  uma atividade concluída quando ela está disponível.
+| Área | Funcionalidades |
+| --- | --- |
+| **Profissional** | Acesso com conta, cadastro e consulta de crianças, edição e exclusão de registros. O cadastro reúne identificação, código de acesso, grau, data de nascimento, responsável e observações. |
+| **Atividades** | Criação e exclusão de exercícios por criança. O profissional cadastra título, emoção, imagem, três alternativas com uma resposta correta e uma recompensa com imagem e mensagem. |
+| **Criança** | Acesso com código, lista de atividades e exercício visual. O fluxo original apresenta uma dica visual após uma tentativa incorreta e abre a recompensa após o acerto. |
+| **Acompanhamento** | Estado de realização e consulta à resposta registrada, à quantidade de tentativas e ao tempo decorrido. |
 
-🎀 **Experimente a atividade da apresentação.** Na demo, entre pelo acesso da
-criança, abra **Atividade 1** e escolha **Raiva** na imagem do Hulk. A
-recompensa exibe a mensagem **“Olá, eu sou a raiva!”**.
+### O que mudou na retomada
 
-Cada versão abre com **1 perfil fictício, 3 atividades, 1 resultado e 3
-recompensas**. Os botões da demo dispensam senha, e o progresso das novas
-respostas fica na sessão de quem está experimentando.
-
-O primeiro acesso, a lista de atividades e o modal da recompensa foram
-testados nas duas demos em uma janela anônima do Chrome. A revisão inclui
-teclado, foco, contraste e responsividade. A avaliação com leitor de tela e
-a verificação integral de WCAG e ABNT seguem em aberto.
+| Antes | Decisão e motivo |
+| --- | --- |
+| Implantação original no Heroku e banco ClearDB | A hospedagem original deixou de estar disponível. A vitrine no GitHub Pages voltou a abrir a experiência, com catálogo no Supabase e contingência para falhas de consulta. |
+| Uploads ligados à AWS | O backend passou a gerir os arquivos das atividades. A integração e as credenciais antigas saíram do fluxo atual para reduzir dependências de implantação. |
+| Credenciais e acesso da implementação original | A retomada acrescentou sessões, verificação de papéis e exclusão de credenciais das respostas da API. O armazenamento de credenciais da aplicação histórica segue o formato original. Use a demo pública com os perfis fictícios. |
+| Controles e tabelas da apresentação original | A estrutura visual foi preservada. A retomada adicionou controles reutilizáveis, rótulos, foco visível, navegação por teclado e ajustes para telas estreitas. |
+| Referência original de acessibilidade centrada no GAIA | ABNT e WCAG entraram anos depois para orientar melhorias graduais sem descaracterizar a apresentação. |
 
 ## :open_file_folder: Acesso ao Projeto
 
@@ -72,55 +63,58 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
+| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [`legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [`legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
+| Modernização | Publicação pendente | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-O GitHub Pages hospeda a vitrine e as demonstrações com dados de exemplo. O
-backend usa PostgreSQL no Supabase quando configurado para esse ambiente.
+As duas demos públicas usam perfis fictícios e dispensam senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo da versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
+
+🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
+
+[Créditos das imagens de demonstração](https://github.com/nayarawatanuki/emotions/blob/gh-pages/contingencia/media/CREDITOS.md) · [Histórico da evolução do projeto](https://github.com/nayarawatanuki/emotions/issues/2)
 
 ## :rocket: Abrir e rodar o projeto
 
-Abra a demo na tabela acima ou compile o frontend localmente com Node.js 24 e Yarn Classic.
+Use Node.js 24 e Yarn Classic 1.22.22. A demonstração pública pode ser usada diretamente pelo navegador.
 
 ```bash
 git clone --branch legacy-tcc https://github.com/nayarawatanuki/emotions.git
 cd emotions
 yarn install --frozen-lockfile
+yarn test
 yarn build
 ```
 
-Para rodar a API local, copie [`.env.example`](.env.example) para `.env`,
-configure uma base MySQL de desenvolvimento e rode `yarn startBack`.
+Para usar o aplicativo completo localmente, prepare uma base MySQL de desenvolvimento, copie [`.env.example`](.env.example) para `.env`, preencha as variáveis da base privada e aplique as migrations.
 
-## :keyboard: Tecnologias utilizadas
+```bash
+yarn sequelize-cli db:migrate
+yarn startBack
+```
 
-- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e PostgreSQL. O MySQL segue disponível no desenvolvimento local.
-- **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
-  TypeORM e PostgreSQL.
-- **Hospedagem e entrega:** GitHub Pages, Supabase e GitHub Actions.
-
-## :woman_technologist: Desenvolvedor(a) do Projeto
-
-:star: [Nayara Watanuki](https://github.com/nayarawatanuki)
-
+Em outro terminal, execute `yarn start` e abra o endereço indicado pelo Vite. Use somente contas e dados fictícios no ambiente local desta versão histórica.
 
 ### PostgreSQL no Supabase
 
-Em produção, configure `DB_DIALECT=postgres`. Esta versão usa o
-schema `emotions_tcc`, inclusive para o histórico de migrations.
+O perfil de produção usa `DB_DIALECT=postgres` e o schema `emotions_tcc`. Use a conexão direta ou o pooler em modo sessão, conforme a rede do servidor. Configure as variáveis `PG*` do exemplo e a CA em `PGSSLROOTCERT` para verificar o certificado TLS. Aplique as migrations com uma role administrativa separada e conceda à aplicação acesso limitado ao seu schema. Mantenha o schema fora da Data API pública.
 
-1. Provisione o schema com uma conta de migração e mantenha-o fora dos schemas
-   expostos pela Data API do Supabase. Use uma role de execução com acesso apenas
-   às tabelas e sequências deste schema.
-2. Configure `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` e
-   `PGSSLROOTCERT` no ambiente. O último campo aponta para o certificado CA do
-   banco. Use o endpoint direto ou o pooler em modo sessão conforme a rede do
-   backend.
-3. Execute `yarn sequelize-cli db:migrate` com a role de migração. Depois,
-   importe os dados da versão, valide a integridade e ajuste as sequências
-   antes de apontar o servidor para o PostgreSQL com a role de execução.
+[Conexões PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres)
 
-Consulte a [configuração de conexões do Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).
+## :keyboard: Tecnologias utilizadas
 
-As imagens das atividades de demonstração foram adaptadas de *Steamboat Willie* (1928), de Walt Disney e Ub Iwerks. [Quadro do Mickey](https://commons.wikimedia.org/wiki/File:Mickey_Mouse_as_he_appears_in_Steamboat_Willie_(1928).jpg), [quadro do capitão](https://commons.wikimedia.org/wiki/File:Earlypete.jpg) e [quadro do convés](https://commons.wikimedia.org/wiki/File:Pete_in_Steamboat_Willie_(1928)_(cropped).jpg). As recompensas ilustram personagens de *Divertida Mente*.
+| Camada | Tecnologia |
+| --- | --- |
+| Interface | React, React Router, Vite e componentes de interface em JavaScript |
+| API | Node.js, Express e Sequelize |
+| Dados | PostgreSQL no Supabase para produção e MySQL como opção de desenvolvimento local |
+| Entrega | GitHub Actions para validação e GitHub Pages para a demonstração pública |
+
+**Referências do trabalho:** CAMARGO, Kevin Cavalheiro de; WATANUKI, Nayara Marinho. *Ferramenta de gerenciamento de atividades modulares em reconhecimento de emoções para auxiliar no tratamento de pessoas com transtorno do espectro autista (TEA).* Relatório técnico-científico e apresentação de TCC, IFSP, câmpus Bragança Paulista, 2021. A descrição acompanha os requisitos da apresentação e as telas registradas no capítulo 4 do relatório.
+
+## :woman_technologist: Desenvolvedor(a) do Projeto
+
+:star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de Camargo desenvolveram juntos o Emotions como TCC.
+
+Nayara desenvolveu o Legacy e a Modernização após o TCC.
+
+O TCC contou com a orientação de Talita de Paula Cypriano de Souza e a coorientação de José Erick de Souza Lima.
