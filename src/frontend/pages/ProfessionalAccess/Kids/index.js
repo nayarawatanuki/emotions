@@ -1,33 +1,19 @@
 import ConfirmationDialog from '../../../components/ConfirmationDialog';
 import PageHeader from '../../../components/PageHeader';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom'
 
 import { App, Container, Content, Toolbar } from './styles.js';
 
 import api from '../../../services/api';
+import useKidDirectory from '../../../services/kids/useKidDirectory';
 import KidList, { kidColumns } from '../../../components/mappings/KidList';
 import DataTable from '../../../components/DataTable';
 
 function Kids() {
-    const [kids, setKids] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [loadError, setLoadError] = useState('');
-
+    const { kids, setKids, loading, error, pagination, removeKid } = useKidDirectory('/api/kids');
     const [pendingDelete, setPendingDelete] = useState(null);
     const [status, setStatus] = useState('');
-
-    useEffect(() => {
-        let active = true;
-        api.get('/api/kids').then(({ data }) => {
-            if (active) setKids(data);
-        }).catch(() => {
-            if (active) setLoadError('Não foi possível carregar as fichas.');
-        }).finally(() => {
-            if (active) setLoading(false);
-        });
-        return () => { active = false; };
-    }, []);
 
     async function updateKid(id, fields) {
         setStatus('');
@@ -51,7 +37,7 @@ function Kids() {
 
         try {
             await api.delete(`/api/kids/${id}`);
-            setKids((items) => items.filter((item) => item.id !== id));
+            removeKid(id);
             setStatus('Exclusão concluída.');
         } catch {
             setStatus('Não foi possível excluir. Tente novamente.');
@@ -73,7 +59,7 @@ function Kids() {
                             <Link to="/add-kid" className="btn legacy-primary-action">Adicionar criança</Link>
                         </Toolbar>
                         <DataTable title="Crianças" columns={kidColumns} rows={kids}
-                            loading={loading} error={loadError} emptyMessage="Nenhuma criança cadastrada."
+                            loading={loading && !kids.length} error={error} pagination={pagination} emptyMessage="Nenhuma criança cadastrada."
                             renderRow={(kid, columns) => (
                                 <KidList key={kid.id} columns={columns} kid={kid}
                                     updateKid={updateKid} deleteKid={setPendingDelete} />

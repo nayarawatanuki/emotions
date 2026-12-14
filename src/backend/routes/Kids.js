@@ -9,7 +9,6 @@ const Kids = require('../controllers/KidController');
 const Kid = require('../models/Kid');
 const { hashPassword } = require('../auth/password');
 
-//FUNCTIONS
 routes.get('/api/kids', authenticated, professional, Kids.list);
 
 routes.get('/api/kids/:kid_id', authenticated, ownChild, Kids.listOne);

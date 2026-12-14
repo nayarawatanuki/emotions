@@ -38,7 +38,7 @@ export function DataRow({ columns, cells }) {
 
 export default function DataTable({
     title, columns, rows, renderRow, variant = 'record', pageSize = 10,
-    loading = false, error = '', emptyMessage = 'Nenhum registro encontrado.',
+    loading = false, error = '', pagination = null, emptyMessage = 'Nenhum registro encontrado.',
 }) {
     const [requestedPage, setPage] = useState(1);
     const scrollRegion = useRef(null);
@@ -64,12 +64,19 @@ export default function DataTable({
     if (!loading && !error && requestedPage !== page) setPage(page);
 
     const start = pageSize ? (page - 1) * pageSize : 0;
-    const visibleRows = pageSize ? rows.slice(start, start + pageSize) : rows;
+    const visibleRows = pageSize && !pagination ? rows.slice(start, start + pageSize) : rows;
 
     if (!hasRows) {
         return <p role={error ? 'alert' : 'status'}>{loading ? 'Carregando…' : error || emptyMessage}</p>;
     }
 
+    const controls = pagination ?? {
+        page,
+        busy: false,
+        hasNext: page < pageCount,
+        previous: () => setPage(Math.max(1, page - 1)),
+        next: () => setPage(Math.min(pageCount, page + 1)),
+    };
     return (
         <>
             <ScrollRegion role="region" aria-label={title}
@@ -90,13 +97,13 @@ export default function DataTable({
                     </tbody>
                 </Table>
             </ScrollRegion>
-            {pageCount > 1 && (
+            {(controls.page > 1 || controls.hasNext) && (
                 <Pagination aria-label={`Paginação de ${title}`}>
-                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === 1}
-                        onClick={() => setPage(Math.max(1, page - 1))}>Anterior</ActionButton>
-                    <span role="status" aria-atomic="true">Página {page} de {pageCount} · {start + 1}–{start + visibleRows.length} de {rows.length}</span>
-                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={page === pageCount}
-                        onClick={() => setPage(Math.min(pageCount, page + 1))}>Próxima</ActionButton>
+                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={controls.busy || controls.page === 1}
+                        onClick={controls.previous}>Anterior</ActionButton>
+                    <span role="status" aria-atomic="true">{pagination ? `Página ${controls.page}` : `Página ${page} de ${pageCount} · ${start + 1}–${start + visibleRows.length} de ${rows.length}`}</span>
+                    <ActionButton appearance="custom" type="button" className="btn" aria-disabled={controls.busy || !controls.hasNext}
+                        onClick={controls.next}>Próxima</ActionButton>
                 </Pagination>
             )}
         </>

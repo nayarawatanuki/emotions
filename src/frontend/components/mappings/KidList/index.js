@@ -7,13 +7,13 @@ import { Preview, Input } from './styles';
 
 const fields = [
   { name: 'treatment', label: 'Tratamento' },
-  { name: 'user', label: 'Usuário', freeText: true },
+  { name: 'user', label: 'Usuário' },
   { name: 'code', label: 'Novo código', inputMode: 'numeric', type: 'password' },
   { name: 'name', label: 'Nome' },
   { name: 'rate', label: 'Grau' },
   { name: 'birth', label: 'Nascimento' },
   { name: 'parent', label: 'Responsável' },
-  { name: 'note', label: 'Observações', freeText: true },
+  { name: 'note', label: 'Observações' },
 ];
 
 export const kidColumns = [
@@ -42,7 +42,7 @@ function KidList({ columns, kid, updateKid, deleteKid }) {
     }
   }
 
-  const fieldCells = Object.fromEntries(fields.map(({ name, label, inputMode, type = 'text', freeText }) => [
+  const fieldCells = Object.fromEntries(fields.map(({ name, label, inputMode, type = 'text' }) => [
     name,
     draft ? (
       <Input aria-label={label} name={name} type={type} inputMode={inputMode}
@@ -52,7 +52,7 @@ function KidList({ columns, kid, updateKid, deleteKid }) {
           setDraft((previous) => ({ ...previous, [name]: value }));
         }} />
     ) : (
-      <span className={freeText ? 'legacy-cell-value legacy-cell-value--free-text' : 'legacy-cell-value'}>
+      <span className="legacy-cell-value">
         {name === 'code' ? '—' : kid[name] || '—'}
       </span>
     ),

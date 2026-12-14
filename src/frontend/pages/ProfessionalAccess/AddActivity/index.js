@@ -1,3 +1,4 @@
+import { readActivityFields } from '../../../../activity-fields.mjs';
 import { ActionButton, FormActions } from '../../../components/ActionButton';
 import FormField from '../../../components/FormField';
 import React, { useRef, useState } from 'react';
@@ -21,7 +22,6 @@ function AddActivity() {
   const { search } = useLocation();
   const childId = /^\?\d+$/.test(search) ? search.slice(1) : selectedChild;
   const history = useHistory();
-  const activityId = useRef(null);
   const saving = useRef(false);
   const [busy, setBusy] = useState(false);
 
@@ -31,39 +31,24 @@ function AddActivity() {
     if (saving.current || !childId) return;
 
     const data = new FormData(form);
-    const description = String(data.get('image_description')).trim();
-    if (!description) {
-      setStatus('Descreva a imagem da atividade.');
-      form.elements.image_description.focus();
-      return;
-    }
-    if (!activityImage || !rewardImage) {
-      setStatus('Escolha a imagem da atividade e a imagem da recompensa.');
+    const { error, fields } = readActivityFields(Object.fromEntries(data));
+    if (error || !activityImage || !rewardImage) {
+      setStatus(error || 'Escolha a imagem da atividade e a imagem da recompensa.');
       return;
     }
 
-    const reward = new FormData();
-    reward.set('photo', rewardImage);
-    reward.set('message', data.get('message'));
-    data.delete('message');
-    data.set('image_description', description);
+    Object.entries(fields).forEach(([key, value]) => data.set(key, value));
     data.set('image', activityImage);
-    data.set('status', 'Não realizada');
+    data.set('photo', rewardImage);
 
     saving.current = true;
     setBusy(true);
     setStatus('');
     try {
-      if (activityId.current === null) {
-        const { data: activity } = await api.post(`/api/kids/${childId}/activities`, data);
-        activityId.current = activity.id;
-      }
-      await api.post(`/api/activities/${activityId.current}/rewards`, reward);
+      await api.post(`/api/kids/${childId}/activities`, data);
       history.push('/kids');
-    } catch {
-      setStatus(activityId.current === null
-        ? 'Não foi possível salvar a atividade.'
-        : 'A atividade foi salva. Tente salvar a recompensa novamente.');
+    } catch (error) {
+      setStatus(error.response?.data?.error || 'Não foi possível salvar a atividade.');
     } finally {
       saving.current = false;
       setBusy(false);
@@ -76,12 +61,12 @@ function AddActivity() {
         <Container>
           <Content>
             <form className="legacy-form" onSubmit={sendActivity}>
-              <p>Campos com * são obrigatórios.</p>
+              <p>Todos os campos são obrigatórios.</p>
               <FormField label="Nome">
-                  <input type="text" id="name" name="name" className="form-control" required placeholder="Nome da Atividade" />
+                  <input type="text" id="name" name="name" className="form-control" required placeholder="Nome da Atividade" maxLength={255} />
               </FormField>
               <FormField label="Emoção (resposta correta)">
-                  <input type="text" id="emotion" name="emotion" className="form-control" required placeholder="Qual será a emoção trabalhada?" />
+                  <input type="text" id="emotion" name="emotion" className="form-control" required placeholder="Qual será a emoção trabalhada?" maxLength={255} />
               </FormField>
               <div className="form-group" >
                 <label htmlFor="image">Escolha a imagem</label>
@@ -92,21 +77,21 @@ function AddActivity() {
 
               <FormField label="Descrição da imagem"
                 help="Descreva os sinais visíveis, como a expressão ou a postura. Evite dizer o nome da emoção.">
-                <textarea id="image-description" name="image_description" className="form-control" required />
+                <textarea id="image-description" name="image_description" className="form-control" required maxLength={255} />
               </FormField>
 
               <p style={{fontWeight: 'bold'}}>Entre as alternativas abaixo, insira UMA correta:</p>
               
               <FormField label="Alternativa 1">
-                  <input type="text" id="response1" name="response1" className="form-control" required placeholder="Emoção Alternativa 1" />
+                  <input type="text" id="response1" name="response1" className="form-control" required placeholder="Emoção Alternativa 1" maxLength={255} />
               </FormField>
 
               <FormField label="Alternativa 2">
-                  <input type="text" id="response2" name="response2" className="form-control" required placeholder="Emoção Alternativa 2" />
+                  <input type="text" id="response2" name="response2" className="form-control" required placeholder="Emoção Alternativa 2" maxLength={255} />
               </FormField>
 
               <FormField label="Alternativa 3">
-                  <input type="text" id="response3" name="response3" className="form-control" required placeholder="Emoção Alternativa 3" />
+                  <input type="text" id="response3" name="response3" className="form-control" required placeholder="Emoção Alternativa 3" maxLength={255} />
               </FormField>
 
               <div className="form-group" >
@@ -117,7 +102,7 @@ function AddActivity() {
               </div>
 
               <FormField label="Mensagem de resposta certa">
-                  <input type="text" id="message" name="message" className="form-control" required/>
+                  <input type="text" id="message" name="message" className="form-control" required maxLength={255}/>
               </FormField>
 
               {!childId && <p role="alert">Selecione uma criança antes de cadastrar a atividade.</p>}
