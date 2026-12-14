@@ -76,10 +76,8 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
 | Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
 
-O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
-cada demo abre sua versão conectada a uma base MySQL privada. Quando o
-servidor fica indisponível, a vitrine abre as mesmas telas com dados de
-exemplo. O acesso público à demo dispensa login no console da Oracle.
+O GitHub Pages hospeda a vitrine e as demonstrações com dados de exemplo. O
+backend usa PostgreSQL no Supabase quando configurado para esse ambiente.
 
 ## :rocket: Abrir e rodar o projeto
 
@@ -97,12 +95,32 @@ configure uma base MySQL de desenvolvimento e rode `yarn startBack`.
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
+- **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e PostgreSQL. O MySQL segue disponível no desenvolvimento local.
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
-  TypeORM e MySQL.
-- **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
-  Actions.
+  TypeORM e PostgreSQL.
+- **Hospedagem e entrega:** GitHub Pages, Supabase e GitHub Actions.
 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
 :star: [Nayara Watanuki](https://github.com/nayarawatanuki)
+
+
+### PostgreSQL no Supabase
+
+Em produção, configure `DB_DIALECT=postgres`. Esta versão usa o
+schema `emotions_legacy`, inclusive para o histórico de migrations.
+
+1. Provisione o schema com uma conta de migração e mantenha-o fora dos schemas
+   expostos pela Data API do Supabase. Use uma role de execução com acesso apenas
+   às tabelas e sequências deste schema.
+2. Configure `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` e
+   `PGSSLROOTCERT` no ambiente. O último campo aponta para o certificado CA do
+   banco. Use o endpoint direto ou o pooler em modo sessão conforme a rede do
+   backend.
+3. Execute `yarn sequelize-cli db:migrate` com a role de migração. Depois,
+   importe os dados da versão, valide a integridade e ajuste as sequências
+   antes de apontar o servidor para o PostgreSQL com a role de execução.
+
+Consulte a [configuração de conexões do Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).
+
+As imagens das atividades de demonstração foram adaptadas de *Steamboat Willie* (1928), de Walt Disney e Ub Iwerks. [Quadro do Mickey](https://commons.wikimedia.org/wiki/File:Mickey_Mouse_as_he_appears_in_Steamboat_Willie_(1928).jpg), [quadro do capitão](https://commons.wikimedia.org/wiki/File:Earlypete.jpg) e [quadro do convés](https://commons.wikimedia.org/wiki/File:Pete_in_Steamboat_Willie_(1928)_(cropped).jpg). As recompensas ilustram personagens de *Divertida Mente*.
