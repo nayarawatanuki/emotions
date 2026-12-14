@@ -21,6 +21,12 @@ async function readCatalog(version) {
     }
     assert.ok(catalog.profiles.some(profile => profile.user === 'crianca-demo'));
     assert.ok(catalog.activities.length > 0);
+    for (const activity of catalog.activities) {
+        const choices = [activity.response1, activity.response2, activity.response3];
+        assert.equal(new Set(choices).size, choices.length, `${version}: duplicate choices in ${activity.name}`);
+        assert.equal(choices.filter(choice => choice === activity.emotion).length, 1,
+            `${version}: expected exactly one correct choice in ${activity.name}`);
+    }
     const assets = [
         ...catalog.profiles.map(profile => profile.photo).filter(Boolean),
         ...catalog.activities.map(activity => activity.image),

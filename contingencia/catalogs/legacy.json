@@ -166,75 +166,75 @@
     },
     {
       "id": 15,
-      "name": "Cinderela junto à lareira",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-cinderela.webp",
+      "name": "Cinderela e o vestido do baile",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-cinderela.webp",
       "kid_id": 4,
       "status": "Não realizada",
-      "emotion": "Tristeza",
+      "emotion": "Surpresa",
       "response1": "Alegria",
-      "response2": "Tristeza",
+      "response2": "Surpresa",
       "response3": "Raiva",
-      "image_description": "Cinderela está sozinha perto da lareira, com a cabeça baixa e os braços caídos."
+      "image_description": "Cinderela ergue as mãos enquanto seu vestido ganha brilho."
     },
     {
       "id": 16,
-      "name": "Alice e o pescoço comprido",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-alice.webp",
+      "name": "Chapeleiro Maluco na mesa de chá",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-chapeleiro.webp",
       "kid_id": 8,
       "status": "Não realizada",
-      "emotion": "Surpresa",
+      "emotion": "Alegria",
       "response1": "Surpresa",
       "response2": "Raiva",
       "response3": "Alegria",
-      "image_description": "Alice tem o pescoço muito comprido, a boca aberta e as mãos levantadas."
+      "image_description": "O Chapeleiro sorri de olhos fechados enquanto ergue um bule."
     },
     {
       "id": 17,
-      "name": "Branca de Neve acena",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-branca-de-neve.webp",
+      "name": "Ariel descobre seus pés",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
       "kid_id": 6,
       "status": "Não realizada",
-      "emotion": "Alegria",
+      "emotion": "Surpresa",
       "response1": "Medo",
-      "response2": "Tristeza",
+      "response2": "Surpresa",
       "response3": "Alegria",
-      "image_description": "Branca de Neve sorri e levanta as duas mãos para acenar."
+      "image_description": "Ariel olha para o pé com os olhos arregalados e a boca aberta."
     },
     {
       "id": 18,
-      "name": "Cinderela junto à lareira",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-cinderela.webp",
+      "name": "Cinderela e o vestido do baile",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-cinderela.webp",
       "kid_id": 5,
       "status": "Não realizada",
-      "emotion": "Tristeza",
+      "emotion": "Surpresa",
       "response1": "Alegria",
-      "response2": "Tristeza",
+      "response2": "Surpresa",
       "response3": "Raiva",
-      "image_description": "Cinderela está sozinha perto da lareira, com a cabeça baixa e os braços caídos."
+      "image_description": "Cinderela ergue as mãos enquanto seu vestido ganha brilho."
     },
     {
       "id": 19,
-      "name": "Branca de Neve acena",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-branca-de-neve.webp",
+      "name": "Ariel descobre seus pés",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
       "kid_id": 7,
       "status": "Não realizada",
-      "emotion": "Alegria",
+      "emotion": "Surpresa",
       "response1": "Medo",
-      "response2": "Tristeza",
+      "response2": "Surpresa",
       "response3": "Alegria",
-      "image_description": "Branca de Neve sorri e levanta as duas mãos para acenar."
+      "image_description": "Ariel olha para o pé com os olhos arregalados e a boca aberta."
     },
     {
       "id": 20,
-      "name": "Alice e o pescoço comprido",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-alice.webp",
+      "name": "Chapeleiro Maluco na mesa de chá",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-chapeleiro.webp",
       "kid_id": 4,
       "status": "Não realizada",
-      "emotion": "Surpresa",
+      "emotion": "Alegria",
       "response1": "Surpresa",
       "response2": "Raiva",
       "response3": "Alegria",
-      "image_description": "Alice tem o pescoço muito comprido, a boca aberta e as mãos levantadas."
+      "image_description": "O Chapeleiro sorri de olhos fechados enquanto ergue um bule."
     }
   ],
   "rewards": [
@@ -289,37 +289,37 @@
     {
       "id": 15,
       "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-ana",
-      "message": "Você reconheceu a tristeza!",
+      "message": "Você reconheceu a surpresa!",
       "activity_id": 15
     },
     {
       "id": 16,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-alice.webp?perfil=demo-bia",
-      "message": "Você reconheceu a surpresa!",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-chapeleiro.webp?perfil=demo-bia",
+      "message": "Você reconheceu a alegria!",
       "activity_id": 16
     },
     {
       "id": 17,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-branca-de-neve.webp?perfil=demo-clara",
-      "message": "Você reconheceu a alegria!",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?perfil=demo-clara",
+      "message": "Você reconheceu a surpresa!",
       "activity_id": 17
     },
     {
       "id": 18,
       "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-joao",
-      "message": "Você reconheceu a tristeza!",
+      "message": "Você reconheceu a surpresa!",
       "activity_id": 18
     },
     {
       "id": 19,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-branca-de-neve.webp?perfil=demo-theo",
-      "message": "Você reconheceu a alegria!",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?perfil=demo-theo",
+      "message": "Você reconheceu a surpresa!",
       "activity_id": 19
     },
     {
       "id": 20,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-alice.webp?perfil=demo-ana",
-      "message": "Você reconheceu a surpresa!",
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-chapeleiro.webp?perfil=demo-ana",
+      "message": "Você reconheceu a alegria!",
       "activity_id": 20
     }
   ],

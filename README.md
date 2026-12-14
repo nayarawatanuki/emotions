@@ -65,7 +65,7 @@ testados nas duas demos em uma janela anônima do Chrome. A revisão inclui
 teclado, foco, contraste e responsividade. A avaliação com leitor de tela e
 a verificação integral de WCAG e ABNT seguem em aberto.
 
-As novas atividades incluem Cinderela, Branca de Neve e Alice, com uma
+As novas atividades incluem Cinderela, Ariel e o Chapeleiro Maluco, com uma
 personagem por imagem. As fontes das imagens estão nos [créditos](contingencia/media/CREDITOS.md).
 
 ## :open_file_folder: Acesso ao Projeto

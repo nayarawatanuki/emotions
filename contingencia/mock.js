@@ -31,7 +31,12 @@ function normalizeCatalog(data) {
     const profiles = data.profiles.map(profile => ({ ...profile, photo: mediaUrl(profile.photo) }));
     const activities = data.activities.map(activity => ({ ...activity, image: mediaUrl(activity.image) }));
     const rewards = data.rewards.map(reward => ({ ...reward, photo: mediaUrl(reward.photo) }));
-    if (activities.some(activity => !activity.image) || rewards.some(reward => !reward.photo)) return null;
+    const invalidActivity = activities.some(activity => {
+        const choices = [activity.response1, activity.response2, activity.response3];
+        return !activity.image || new Set(choices).size !== choices.length ||
+            choices.filter(choice => choice === activity.emotion).length !== 1;
+    });
+    if (invalidActivity || rewards.some(reward => !reward.photo)) return null;
     return { profiles, activities, rewards, results: data.results };
 }
 
