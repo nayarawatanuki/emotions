@@ -6,7 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import type { EntityManager } from 'typeorm';
+import type { EntityManager, Repository } from 'typeorm';
 import { lockAccounts } from '../../accounts/services/locked-accounts.js';
 import type { SessionContext } from '../../auth/auth.types.js';
 import { AuthSessionEntity } from '../../auth/entities/auth-session.entity.js';
@@ -18,7 +18,7 @@ import type { ActivityAttempt } from '../../results/entities/activity-attempt.en
 import { RewardEntity } from '../entities/reward.entity.js';
 import type { AnswerActivityInput } from '../dto/answer-activity-input.js';
 import type { Activity } from '../entities/activity.entity.js';
-import { ActivityResultEntity } from '../../results/entities/activity-result.entity.js';
+import { ActivityResultEntity, type ActivityResult } from '../../results/entities/activity-result.entity.js';
 import { ActivityOptionEntity } from '../entities/activity-option.entity.js';
 import { ActivityEntity } from '../entities/activity.entity.js';
 import { ChildEntity } from '../../children/entities/child.entity.js';
@@ -137,7 +137,15 @@ export class ChildActivityService {
         .addSelect('file.alternativeText', 'alternativeText')
         .getRawOne<{ alternativeText: string | null }>()
       : undefined;
+    const medal = attempt.isCorrect
+      ? await this.completedResults(manager.getRepository(ActivityResultEntity), 'child.id', activity.childId)
+        .andWhere("result.outcome = 'correct'")
+        .andWhere('LOWER(TRIM(activity.emotion)) = LOWER(TRIM(:emotion))', { emotion: activity.emotion })
+        .orderBy('result.completedAt', 'ASC').addOrderBy('result.id', 'ASC').limit(1)
+        .getRawOne<{ id: string }>()
+      : undefined;
     return {
+      ...(attempt.isCorrect && { emotion: activity.emotion, unlockedMedal: medal?.id === resultId }),
       kind: attempt.isCorrect ? 'reward' as const : 'support' as const,
       attemptsUsed: attemptNumber,
       message: feedback.message,
@@ -146,21 +154,51 @@ export class ChildActivityService {
     };
   }
 
-  async history(context: SessionContext, after: string | null) {
-    const pageSize = 25;
-    const query = this.source.getRepository(ActivityResultEntity).createQueryBuilder('result')
+  private completedResults(results: Repository<ActivityResult>, scope: 'child.id' | 'child.accountId', id: string) {
+    return results.createQueryBuilder('result')
       .innerJoin(ActivityEntity.options.name, 'activity', 'activity.id = result.activityId')
       .innerJoin(ChildEntity.options.name, 'child', 'child.id = activity.childId')
       .innerJoin(ProfessionalEntity.options.name, 'professional', 'professional.id = child.professionalId')
       .select('result.id', 'id')
+      .where(`${scope} = :scopeId`, { scopeId: id })
+      .andWhere('child.archivedAt IS NULL AND professional.archivedAt IS NULL')
+      .andWhere("activity.status = 'published' AND activity.archivedAt IS NULL")
+      .andWhere("result.status = 'completed'");
+  }
+
+  async medals(context: SessionContext, after: string | null) {
+    const pageSize = 25;
+    const results = this.source.getRepository(ActivityResultEntity);
+    const ranked = this.completedResults(results, 'child.accountId', context.user.id)
+      .andWhere("result.outcome = 'correct'")
+      .addSelect('activity.id', 'activity_id')
+      .addSelect('activity.emotion', 'emotion')
+      .addSelect('LOWER(TRIM(activity.emotion))', 'emotion_key')
+      .addSelect('ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(activity.emotion)) ORDER BY result.completedAt, result.id)', 'earned_rank');
+    const query = results.manager.createQueryBuilder()
+      .addCommonTableExpression(ranked, 'ranked_medals')
+      .select('medal.id', 'id')
+      .addSelect('medal.activity_id', 'activityId')
+      .addSelect('medal.emotion', 'emotion')
+      .from('ranked_medals', 'medal')
+      .where('medal.earned_rank = 1')
+      .orderBy('medal.emotion_key', 'ASC')
+      .limit(pageSize + 1);
+    if (after) {
+      query.andWhere('medal.emotion_key > (SELECT cursor_medal.emotion_key FROM ranked_medals cursor_medal WHERE cursor_medal.id = :after AND cursor_medal.earned_rank = 1)', { after });
+    }
+    const rows = await query.getRawMany<{ id: string; activityId: string; emotion: string }>();
+    const items = rows.slice(0, pageSize);
+    return { items, nextCursor: rows.length > pageSize ? (items.at(-1)?.id ?? null) : null };
+  }
+
+  async history(context: SessionContext, after: string | null) {
+    const pageSize = 25;
+    const query = this.completedResults(this.source.getRepository(ActivityResultEntity), 'child.accountId', context.user.id)
       .addSelect('activity.id', 'activityId')
       .addSelect('activity.name', 'name')
       .addSelect('result.outcome', 'outcome')
       .addSelect('result.completedAt', 'completedAt')
-      .where('child.accountId = :accountId AND child.archivedAt IS NULL', { accountId: context.user.id })
-      .andWhere('professional.archivedAt IS NULL')
-      .andWhere("activity.status = 'published' AND activity.archivedAt IS NULL")
-      .andWhere("result.status = 'completed'")
       .orderBy('result.completedAt', 'DESC')
       .addOrderBy('result.id', 'DESC')
       .limit(pageSize + 1);

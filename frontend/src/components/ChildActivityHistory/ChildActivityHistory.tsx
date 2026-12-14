@@ -83,7 +83,7 @@ export function ChildActivityHistory({ visible, disabled, onUnauthorized, labell
           ) : 'Sem recompensa'
         }))} />
       )}
-      {reward && <ActivityFeedbackDialog {...reward} dismissLabel="Fechar recompensa" onDismiss={() => {
+      {reward && <ActivityFeedbackDialog {...reward} replay dismissLabel="Fechar recompensa" onDismiss={() => {
         setReward(null)
         requestAnimationFrame(() => opener.current?.focus())
       }} />}

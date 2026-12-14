@@ -145,3 +145,10 @@ h1, h2, h3, p {
 :where(.access-description, .form-hint, .form-feedback, .activity-report-notes) {
   max-inline-size: 75ch;
 }
+
+[data-emotion='joy'] { --emotion-color: #704600; --emotion-surface: #fff3cd; }
+[data-emotion='anger'] { --emotion-color: #8b292e; --emotion-surface: #ffe9e7; }
+[data-emotion='sadness'] { --emotion-color: #234d80; --emotion-surface: #e8f1ff; }
+[data-emotion='fear'] { --emotion-color: #5c387c; --emotion-surface: #f2eaff; }
+[data-emotion='surprise'] { --emotion-color: #773d19; --emotion-surface: #ffefdf; }
+[data-emotion='disgust'] { --emotion-color: #3f581e; --emotion-surface: #e9f5dd; }
