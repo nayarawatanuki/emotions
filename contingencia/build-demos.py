@@ -54,7 +54,7 @@ def build(version, repo, output):
         entry.write_text("import './demo-adapter';\n" + entry.read_text().replace('BrowserRouter', 'HashRouter'))
         copy2(SOURCE / 'mock.js', stage / 'src/demo-adapter.js')
         copy2(SOURCE / 'DemoProfilePicker.jsx', stage / 'src/DemoProfilePicker.jsx')
-        copytree(SOURCE / 'catalogs', stage / 'src/catalogs')
+        copytree(SOURCE / 'demo-data', stage / 'src/demo-data')
         configure_home(stage / 'src/frontend/pages/Home/index.js')
         (stage / '.env.production.local').write_text(
             f'PUBLIC_URL=/emotions/demos/{version}/\n'

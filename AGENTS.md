@@ -15,7 +15,7 @@ trabalhar no backend da modernização.
   a recompensa original do Hulk já aprovada no TCC.
 - Inclua exatamente uma alternativa correta por atividade e valide a mesma
   associação nas três bases.
-- Registre a fonte de cada imagem e mantenha o catálogo de demonstração
+- Registre a fonte de cada imagem e mantenha o conjunto de dados de demonstração
   equivalente nos três schemas do Supabase e nas cópias de contingência.
 
 ## Formulário e apresentação da atividade
@@ -26,7 +26,7 @@ trabalhar no backend da modernização.
 - Preserve a proporção original da imagem e o fundo neutro do card. Evite
   molduras coloridas ou preenchimento lateral no próprio arquivo.
 
-## Catálogo de demonstração por perfil
+## Atividades de demonstração por perfil
 
 - Atribua atividades e quadros diferentes a cada criança fictícia. Mantenha
   o Hulk no perfil Criança e use até duas atividades por perfil adicional.
