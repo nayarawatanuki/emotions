@@ -1,6 +1,9 @@
 const path = require('path');
+require('dotenv').config();
+
+const migrationDirectory = process.env.DB_DIALECT === 'postgres' ? 'postgres-migrations' : 'migrations';
 
 module.exports = {
     config: path.resolve(__dirname, 'src', 'backend', 'connection', 'db.js'),
-    'migrations-path': path.resolve(__dirname, 'src', 'backend', 'db', 'migrations'),
+    'migrations-path': path.resolve(__dirname, 'src', 'backend', 'db', migrationDirectory),
 };
