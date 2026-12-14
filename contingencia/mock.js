@@ -17,8 +17,9 @@ function mediaUrl(value) {
         return new URL(value.split('/').pop(), media).href;
     }
     const parsed = new URL(value, media);
-    return parsed.href.startsWith(media) && /\.(jpg|png|webp)$/.test(parsed.pathname)
-        ? parsed.href : null;
+    const pagesMedia = 'https://nayarawatanuki.github.io/emotions/contingencia/media/';
+    if (!parsed.href.startsWith(media) && !parsed.href.startsWith(pagesMedia)) return null;
+    return /\.(jpg|png|webp)$/.test(parsed.pathname) ? new URL(parsed.pathname.split('/').pop(), media).href : null;
 }
 
 function normalizeCatalog(data) {

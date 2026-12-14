@@ -93,18 +93,6 @@
       "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
     },
     {
-      "id": 6,
-      "name": "Mickey no convés",
-      "image": "/activityImage/emotions-disney-frame-medo.webp",
-      "kid_id": 4,
-      "status": "Não realizada",
-      "emotion": "Medo",
-      "response1": "Medo",
-      "response2": "Raiva",
-      "response3": "Alegria",
-      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
-    },
-    {
       "id": 7,
       "name": "O capitão do barco",
       "image": "/activityImage/emotions-disney-frame-raiva.webp",
@@ -127,18 +115,6 @@
       "response2": "Alegria",
       "response3": "Medo",
       "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
-    },
-    {
-      "id": 9,
-      "name": "Mickey no convés",
-      "image": "/activityImage/emotions-disney-frame-medo.webp",
-      "kid_id": 6,
-      "status": "Não realizada",
-      "emotion": "Medo",
-      "response1": "Raiva",
-      "response2": "Alegria",
-      "response3": "Medo",
-      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
     },
     {
       "id": 10,
@@ -177,18 +153,6 @@
       "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
     },
     {
-      "id": 13,
-      "name": "Mickey no convés",
-      "image": "/activityImage/emotions-disney-frame-medo.webp",
-      "kid_id": 8,
-      "status": "Não realizada",
-      "emotion": "Medo",
-      "response1": "Medo",
-      "response2": "Raiva",
-      "response3": "Alegria",
-      "image_description": "À direita, Mickey abaixa a cabeça e encolhe os ombros enquanto o capitão inclina o corpo em sua direção."
-    },
-    {
       "id": 14,
       "name": "Mickey ao leme",
       "image": "/activityImage/emotions-disney-frame-alegria.webp",
@@ -199,6 +163,78 @@
       "response2": "Alegria",
       "response3": "Medo",
       "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
+    },
+    {
+      "id": 15,
+      "name": "Cinderela junto à lareira",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-cinderela.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Tristeza",
+      "response1": "Alegria",
+      "response2": "Tristeza",
+      "response3": "Raiva",
+      "image_description": "Cinderela está sozinha perto da lareira, com a cabeça baixa e os braços caídos."
+    },
+    {
+      "id": 16,
+      "name": "Alice e o pescoço comprido",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-alice.webp",
+      "kid_id": 8,
+      "status": "Não realizada",
+      "emotion": "Surpresa",
+      "response1": "Surpresa",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "Alice tem o pescoço muito comprido, a boca aberta e as mãos levantadas."
+    },
+    {
+      "id": 17,
+      "name": "Branca de Neve acena",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-branca-de-neve.webp",
+      "kid_id": 6,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Tristeza",
+      "response3": "Alegria",
+      "image_description": "Branca de Neve sorri e levanta as duas mãos para acenar."
+    },
+    {
+      "id": 18,
+      "name": "Cinderela junto à lareira",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-cinderela.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Tristeza",
+      "response1": "Alegria",
+      "response2": "Tristeza",
+      "response3": "Raiva",
+      "image_description": "Cinderela está sozinha perto da lareira, com a cabeça baixa e os braços caídos."
+    },
+    {
+      "id": 19,
+      "name": "Branca de Neve acena",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-branca-de-neve.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Tristeza",
+      "response3": "Alegria",
+      "image_description": "Branca de Neve sorri e levanta as duas mãos para acenar."
+    },
+    {
+      "id": 20,
+      "name": "Alice e o pescoço comprido",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-classic-alice.webp",
+      "kid_id": 4,
+      "status": "Não realizada",
+      "emotion": "Surpresa",
+      "response1": "Surpresa",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "Alice tem o pescoço muito comprido, a boca aberta e as mãos levantadas."
     }
   ],
   "rewards": [
@@ -215,12 +251,6 @@
       "activity_id": 5
     },
     {
-      "id": 6,
-      "photo": "/activityImage/emotions-demo-reward-lia-medo.webp",
-      "message": "Você reconheceu o medo!",
-      "activity_id": 6
-    },
-    {
       "id": 7,
       "photo": "/activityImage/emotions-demo-reward-ravi-raiva.webp",
       "message": "Você reconheceu a raiva!",
@@ -231,12 +261,6 @@
       "photo": "/activityImage/emotions-demo-reward-ravi-alegria.webp",
       "message": "Você reconheceu a alegria!",
       "activity_id": 8
-    },
-    {
-      "id": 9,
-      "photo": "/activityImage/emotions-demo-reward-nina-medo.webp",
-      "message": "Você reconheceu o medo!",
-      "activity_id": 9
     },
     {
       "id": 10,
@@ -257,16 +281,46 @@
       "activity_id": 12
     },
     {
-      "id": 13,
-      "photo": "/activityImage/emotions-demo-reward-bia-medo.webp",
-      "message": "Você reconheceu o medo!",
-      "activity_id": 13
-    },
-    {
       "id": 14,
       "photo": "/activityImage/emotions-demo-reward-bia-alegria.webp",
       "message": "Você reconheceu a alegria!",
       "activity_id": 14
+    },
+    {
+      "id": 15,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-ana",
+      "message": "Você reconheceu a tristeza!",
+      "activity_id": 15
+    },
+    {
+      "id": 16,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-alice.webp?perfil=demo-bia",
+      "message": "Você reconheceu a surpresa!",
+      "activity_id": 16
+    },
+    {
+      "id": 17,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-branca-de-neve.webp?perfil=demo-clara",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 17
+    },
+    {
+      "id": 18,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-joao",
+      "message": "Você reconheceu a tristeza!",
+      "activity_id": 18
+    },
+    {
+      "id": 19,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-branca-de-neve.webp?perfil=demo-theo",
+      "message": "Você reconheceu a alegria!",
+      "activity_id": 19
+    },
+    {
+      "id": 20,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-alice.webp?perfil=demo-ana",
+      "message": "Você reconheceu a surpresa!",
+      "activity_id": 20
     }
   ],
   "results": []

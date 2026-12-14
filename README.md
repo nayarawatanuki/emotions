@@ -57,13 +57,16 @@ criança, escolha o perfil **Criança (atividade do Hulk)**, abra **Atividade 1*
 recompensa exibe a mensagem **“Olá, eu sou a raiva!”**.
 
 Cada versão consulta o próprio schema no Supabase, com **6 perfis fictícios,
-11 atividades e 11 recompensas**. Os botões dispensam senha, e o
+14 atividades e 14 recompensas**. Os botões dispensam senha, e o
 progresso das novas respostas fica na sessão de quem está experimentando.
 
 O primeiro acesso, a lista de atividades e o modal da recompensa foram
 testados nas duas demos em uma janela anônima do Chrome. A revisão inclui
 teclado, foco, contraste e responsividade. A avaliação com leitor de tela e
 a verificação integral de WCAG e ABNT seguem em aberto.
+
+As novas atividades incluem Cinderela, Branca de Neve e Alice, com uma
+personagem por imagem. As fontes das imagens estão nos [créditos](contingencia/media/CREDITOS.md).
 
 ## :open_file_folder: Acesso ao Projeto
 

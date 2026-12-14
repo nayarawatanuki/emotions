@@ -27,7 +27,7 @@ async function readCatalog(version) {
         ...catalog.rewards.map(reward => reward.photo),
     ];
     for (const asset of new Set(assets)) {
-        const filename = asset.split('/').at(-1);
+        const filename = new URL(asset, endpoint).pathname.split('/').at(-1);
         assert.match(filename, /^[a-z0-9-]+\.(jpg|png|webp)$/i);
         await access(new URL(`./media/${filename}`, import.meta.url));
     }
