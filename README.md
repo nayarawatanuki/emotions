@@ -74,12 +74,10 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 | --- | --- | --- |
 | Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Modernização | Em desenvolvimento | [Branch `chore/typescript-migration`](https://github.com/nayarawatanuki/emotions/tree/chore/typescript-migration) |
+| Modernização | Em desenvolvimento | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
-cada demo abre sua versão conectada a uma base MySQL privada. Quando o
-servidor fica indisponível, a vitrine abre as mesmas telas com dados de
-exemplo. O acesso público à demo dispensa login no console da Oracle.
+O GitHub Pages hospeda a vitrine e as duas demos estáticas, que usam dados
+fictícios. A conexão dos backends ao PostgreSQL do Supabase está em preparação.
 
 ## :rocket: Abrir e rodar o projeto
 
@@ -90,9 +88,8 @@ rodar o código localmente, use a documentação da branch correspondente.
 
 - **Legacy e Legacy TCC:** React, React Router, Vite, Express, Sequelize e MySQL.
 - **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
-  TypeORM e MySQL.
-- **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
-  Actions.
+  TypeORM e PostgreSQL (Supabase).
+- **Hospedagem e entrega:** GitHub Pages e GitHub Actions.
 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
