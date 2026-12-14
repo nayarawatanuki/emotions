@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Cada emoção, uma descoberta.</strong> ✨</p>
 
-> **Você está na branch principal (`main`).** Comece por aqui para conhecer o projeto e abrir as demos.
+> **Você está na branch principal (`main`). Aqui está a modernização do Emotions e a entrada para as três versões.**
 > [Repositório principal · `main`](https://github.com/nayarawatanuki/emotions/tree/main)
 
 ### Índice
@@ -21,53 +21,72 @@
 
 ## :pencil: Descrição do Projeto
 
-Desenvolvi o **Emotions** com Kevin Cavalheiro de Camargo como trabalho de
-conclusão de curso. O projeto apoia atividades de reconhecimento de emoções com crianças com transtorno do
-espectro autista (TEA), sob orientação de profissionais. A criança observa
-uma imagem, escolhe a emoção que identifica e pode receber uma recompensa
-visual ao concluir a atividade. O profissional acompanha as atividades e
-consulta os resultados.
+O **Emotions** foi desenvolvido por Nayara Watanuki e Kevin Cavalheiro de Camargo como TCC, em 2021. A ferramenta permite que profissionais proponham atividades visuais de reconhecimento de emoções a crianças com transtorno do espectro autista (TEA). O catálogo, as respostas e os resultados dão suporte ao acompanhamento profissional.
 
-No TCC original, seguimos recomendações do guia GAIA. Os ajustes orientados
-pela ABNT e pelas WCAG começaram anos depois, quando retomei o projeto.
+A retomada recuperou a experiência de 2021 depois da perda da hospedagem original. O Legacy reúne a versão que eu gostaria de ter entregue naquela época. A modernização parte dessa segunda versão e preserva a lógica das áreas da criança e do profissional, com uma API tipada, acessos separados, armazenamento privado e componentes compartilhados.
+
+O TCC original foi orientado pelo [guia GAIA](https://talitapagani.com/gaia/). ABNT e WCAG passaram a orientar a revisão anos depois, na retomada.
 
 ## :white_circle: Status do Projeto
 
 > Legacy TCC e Legacy disponíveis para demonstração :white_check_mark:
 >
-> Modernização integrada à `main`. Publicação e revisão final em andamento :construction:
+> Modernização integrada à `main`. Publicação da aplicação autenticada em preparação :construction:
 
-| Versão | Sobre |
+| Versão | O que representa |
 | --- | --- |
-| **Legacy TCC** | O projeto original do TCC, com ajustes pontuais de ABNT e WCAG feitos na retomada. Preserva a identidade da apresentação, os botões dourados e o modal com confetes. |
-| **Legacy** | A versão que eu gostaria de ter entregue na época do TCC, com melhorias nos componentes, na navegação e na apresentação das atividades. |
-| **Modernização** | O frontend continua em React, agora com TypeScript. A API em NestJS usa PostgreSQL no Supabase. Inclui convites, cadastros, atividades, recompensas, resultados e relatórios. |
+| **Legacy TCC** | A experiência universitária de 2021, com botões dourados, atividade do Hulk e recompensa com confetes. Recebeu ajustes essenciais na retomada. |
+| **Legacy** | A versão que eu gostaria de ter entregue no TCC. Melhora a navegação e a consulta de atividades e acrescenta reabertura de recompensa e relatório imprimível. |
+| **Modernização** | A evolução do Legacy para React com TypeScript e API NestJS. Acrescenta convites, papéis, cadastros protegidos, histórico de execuções e armazenamento privado. |
 
-Acompanhe a modernização pela [documentação da API](backend/README.md) e pela
-[issue Reviving Emotions 🦋🩵](https://github.com/nayarawatanuki/emotions/issues/2).
+A revisão posterior à apresentação usa a [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) e [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+como referências para teclado, foco, contraste, redimensionamento e conforto visual.
+A validação manual com leitores de tela e a verificação integral de conformidade
+seguem abertas.
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
 
-- `Acesso da criança` — Entra diretamente em **Atividades da Criança** e
-  permite escolher uma atividade e responder.
-- `Acesso profissional` — Abre a área de consulta do perfil fictício
-  **Criança**, com as atividades e os resultados de exemplo.
-- `Recompensa` — Apresenta a imagem e a mensagem da atividade após a
-  resposta correta. No Legacy, também é possível reabrir a recompensa de
-  uma atividade concluída quando ela está disponível.
+| Fluxo | Legacy TCC | Legacy | Modernização |
+| --- | --- | --- | --- |
+| **Acesso** | Conta profissional e código de acesso da criança, com o formato de credencial histórico. | Sessões protegidas e credenciais com hash no backend. | Administração, profissional e criança com acessos isolados. Convites de ativação de uso único. |
+| **Cadastro** | Cadastro, consulta, edição e exclusão. | Consulta com ações no contexto do perfil. | Abas **Ativas** e **Arquivadas**, edição em modal, restauração e fotos com acesso privado. |
+| **Atividade** | Imagem, três alternativas, dica visual e recompensa. | Controles compartilhados, melhor leitura em telas estreitas e reabertura da recompensa. | Exercício sem contagem regressiva, até três tentativas por execução, feedback e repetição com histórico preservado. A aba **Medalhinhas** mostra uma conquista por emoção reconhecida, com a imagem da recompensa. |
+| **Acompanhamento** | Estado, resposta, tentativas e tempo registrado. | Relatório imprimível e consulta à recompensa. | Histórico por execução e relatório com a atividade, as tentativas e a recompensa quando disponível. |
+| **Interface** | Estética da apresentação de 2021. | Componentes reutilizáveis e refinamento das áreas. | Moldura comum para criança e profissional, tema azul, foco visível e confetes que respeitam a preferência por movimento reduzido. |
 
-🎀 **Experimente a atividade da apresentação.** Na demo, entre pelo acesso da
-criança, abra **Atividade 1** e escolha **Raiva** na imagem do Hulk. A
-recompensa exibe a mensagem **“Olá, eu sou a raiva!”**.
+Na recompensa, os confetes se espalham pelas laterais do modal em uma única sequência de até 4,56 segundos. Com a preferência de movimento reduzido, a celebração tem confetes estáticos. [Controle de movimento](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) · [Pausar, parar ou ocultar](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 
-Cada versão abre com **1 perfil fictício, 3 atividades, 1 resultado e 3
-recompensas**. Os botões da demo dispensam senha, e o progresso das novas
-respostas fica na sessão de quem está experimentando.
+### O que saiu da arquitetura moderna
 
-O primeiro acesso, a lista de atividades e o modal da recompensa foram
-testados nas duas demos em uma janela anônima do Chrome. A revisão inclui
-teclado, foco, contraste e responsividade. A avaliação com leitor de tela e
-a verificação integral de WCAG e ABNT seguem em aberto.
+| Antes | Substituição e motivo |
+| --- | --- |
+| Código de acesso definido pelo profissional no cadastro | Convites com expiração e uso único separam o cadastro da ativação. A aplicação revoga acessos quando o cadastro é arquivado. |
+| Exclusão direta de cadastro | Arquivamento reversível mantém o histórico e permite recuperar o cadastro quando necessário. |
+| Resultado associado ao exercício sem sequência de execuções | Resultados e tentativas são registros separados. Assim, a criança pode repetir a atividade e o profissional consultar cada execução. |
+| Dica visual automática com a resposta após o erro | O fluxo moderno usa feedback por tentativa e encerra após o acerto ou a terceira tentativa. |
+| URLs públicas de arquivos da aplicação autenticada | Imagens ficam em armazenamento privado e são entregues por rotas que verificam o acesso. As imagens das demos públicas pertencem ao catálogo fictício. |
+| Heroku, ClearDB, AWS e a implantação posterior na Oracle | A vitrine usa GitHub Pages e o catálogo das demos usa Supabase. Cada versão tem seu próprio schema, com o mesmo catálogo de demonstração. MySQL segue como opção de desenvolvimento onde documentado. |
+| Componentes de interface repetidos e código JavaScript da implementação histórica | Componentes compartilhados e contratos em TypeScript concentram regras de interface e integração. As versões históricas ficam disponíveis em branches próprias. |
+
+### Como usei IA
+
+Usei o Codex como apoio de engenharia na retomada. Dividi o trabalho em entregas revisáveis por assunto, com requisitos e referências explícitos. Comparei propostas com o Legacy, revisei os diffs e usei testes e validação visual para conferir o resultado antes de integrar. As decisões de produto, identidade e aprovação das mudanças ficaram comigo.
+
+| Aplicação de IA | Método de validação |
+| --- | --- |
+| Mapear fluxos existentes, propor componentes e apoiar a refatoração | Comparar as telas em Chrome, percorrer os acessos por teclado e verificar se tabelas, ações e diálogos preservam os fluxos da criança e do profissional. |
+| Apoiar autenticação, migrations e integração com PostgreSQL | Revisar os contratos da API e as permissões, rodar testes HTTP e de integração e conferir os efeitos dos dados nos schemas de demonstração. |
+| Revisar acessibilidade, segurança e documentação | Conferir as fontes oficiais, distinguir verificações manuais das automatizadas e confrontar o README com o código, as demos e os registros de entrega. |
+
+A IA foi usada durante o desenvolvimento. As respostas corretas e as recompensas do produto são definidas pelo profissional ao montar a atividade.
+
+### Os desafios que mais exigiram revisão
+
+- **Modernizar sem descaracterizar.** A primeira revisão visual mudou demais algumas telas. Voltei ao Legacy como referência para as janelas, os fluxos e os confetes. A moldura compartilhada, o azul e a fitinha dão unidade à modernização.
+- **Manter a vitrine disponível.** A instabilidade da hospedagem anterior levou à separação entre tela, catálogo e aplicação autenticada. A vitrine passou a consultar o Supabase e usar o mesmo catálogo fictício em contingência.
+- **Migrar dados sem misturar versões.** Os schemas são independentes e os dados de demonstração foram comparados entre as três versões. Na aplicação autenticada, o histórico de resultados, as tentativas e as imagens privadas têm regras de acesso próprias.
+
+[Registro das decisões e entregas](https://github.com/nayarawatanuki/emotions/issues/2)
 
 ## :open_file_folder: Acesso ao Projeto
 
@@ -75,22 +94,19 @@ a verificação integral de WCAG e ABNT seguem em aberto.
 
 | Versão | Demonstração | Código-fonte |
 | --- | --- | --- |
-| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/abrir/?versao=tcc) | [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
-| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/abrir/?versao=legacy) | [Branch `legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
-| Modernização | Publicação pendente | [Branch `main`](https://github.com/nayarawatanuki/emotions/tree/main) |
+| Legacy TCC | [Abrir Legacy TCC](https://nayarawatanuki.github.io/emotions/demos/tcc/) | [`legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc) |
+| Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [`legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
+| Modernização | Publicação pendente | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-O GitHub Pages hospeda a vitrine. Quando o servidor Oracle está disponível,
-cada demo abre sua versão conectada a uma base MySQL privada. Quando o
-servidor fica indisponível, a vitrine abre as mesmas telas com dados de
-exemplo. O acesso público à demo dispensa login no console da Oracle.
+As duas demos públicas usam perfis fictícios e dispensam senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo da versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
+
+🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
+
+[Créditos das imagens de demonstração](https://github.com/nayarawatanuki/emotions/blob/gh-pages/contingencia/media/CREDITOS.md) · [Histórico da evolução do projeto](https://github.com/nayarawatanuki/emotions/issues/2)
 
 ## :rocket: Abrir e rodar o projeto
 
-Para experimentar a atividade do Hulk, abra uma das demos acima. Para
-executar a modernização localmente, use Node.js 24 e Yarn Classic 1.22.22.
-
-Configure o backend com a [documentação da API](backend/README.md) e abra
-um terminal para cada parte da aplicação:
+Use Node.js 24 e Yarn Classic 1.22.22. Configure o banco PostgreSQL, a autenticação e o armazenamento de imagens seguindo a [documentação da API](backend/README.md).
 
 ```bash
 # Backend
@@ -100,27 +116,33 @@ yarn start:dev
 ```
 
 ```bash
-# Frontend (em outro terminal, na raiz do projeto)
+# Frontend, em outro terminal na raiz do projeto
 cd frontend
 yarn install --frozen-lockfile
 yarn dev
 ```
 
-Abra o endereço exibido pelo Vite. Consulte a [documentação do frontend](frontend/README.md)
-para as rotas e os comandos de validação. Para rodar as versões históricas,
-use a documentação da branch correspondente.
+Abra o endereço exibido pelo Vite. O projeto usa um proxy local para a API. Consulte o [guia do frontend](frontend/README.md) para as rotas e a configuração da hospedagem.
+
+### Validação do código
+
+- **Backend:** em `backend/`, execute `yarn verify` para tipos, lint, testes unitários, testes HTTP e build.
+- **Frontend:** em `frontend/`, execute `yarn lint`, `yarn test` e `yarn build`.
+- **Dependências de produção:** execute `yarn audit --groups dependencies` em cada pacote. A CI da modernização repete essas verificações.
 
 ## :keyboard: Tecnologias utilizadas
 
-- **Legacy TCC e Legacy:** React, React Router, Vite, Express, Sequelize e MySQL.
-- **Modernização:** React, TypeScript, React Router, Vite, NestJS, Express,
-  TypeORM e PostgreSQL no Supabase.
-- **Hospedagem e entrega:** GitHub Pages, Oracle Cloud, MySQL HeatWave e GitHub
-  Actions.
+| Camada | Tecnologia e decisão |
+| --- | --- |
+| Interface | React, TypeScript, React Router, Vite e CSS nativo. Componentes compartilhados incluem tabelas, abas, paginação, botões e o layout das áreas de acesso. |
+| API | NestJS com Express, módulos de domínio e TypeORM. A separação mantém os contratos HTTP, as regras de negócio e a persistência em camadas identificáveis. |
+| Dados | PostgreSQL no Supabase. A API usa paginação por cursor nas listagens modernas e armazenamento privado de imagens, com credenciais fornecidas pelo ambiente. |
+| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. O catálogo demonstrativo é servido por uma Edge Function de leitura. |
+
+[Recomendações de acessibilidade WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) · [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
 
 ## :woman_technologist: Desenvolvedor(a) do Projeto
 
-:star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de
-Camargo desenvolveram juntos o Emotions como TCC.
+:star: [Nayara Watanuki](https://github.com/nayarawatanuki) e Kevin Cavalheiro de Camargo desenvolveram juntos o Emotions como TCC.
 
 Nayara desenvolveu o Legacy e a Modernização após o TCC.
