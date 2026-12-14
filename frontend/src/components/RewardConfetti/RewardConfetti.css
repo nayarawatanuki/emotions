@@ -1,42 +1,70 @@
 .reward-confetti {
   position: absolute;
   inset: 0 0 auto;
-  height: 2.5rem;
+  block-size: 5.5rem;
   overflow: clip;
   pointer-events: none;
 }
 
-.reward-confetti span {
-  --drift: 1.25rem;
+.reward-confetti-stream {
   position: absolute;
-  inset-block-start: 0.25rem;
-  inset-inline-start: 8%;
-  inline-size: 0.375rem;
-  block-size: 0.625rem;
+  inset-block: 0;
+  inline-size: clamp(0.875rem, 4%, 1.25rem);
+  overflow: clip;
+}
+
+.reward-confetti-stream--start { inset-inline-start: 0.25rem; }
+.reward-confetti-stream--end { inset-inline-end: 0.25rem; }
+
+.reward-confetti-stream > span {
+  --drift: 0.125rem;
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 20%;
+  inline-size: 0.25rem;
+  block-size: 0.5rem;
   border-radius: 0.125rem;
   background: var(--color-brand-accent);
   opacity: 0;
-  animation: reward-confetti-fall 1.5s ease-out both;
+  animation: reward-confetti-fall 3.2s cubic-bezier(0.2, 0.55, 0.45, 1) var(--confetti-delay, 0ms) both;
 }
 
-.reward-confetti span:nth-child(2) { inset-inline-start: 16%; background: #d19a32; animation-delay: 100ms; }
-.reward-confetti span:nth-child(3) { inset-inline-start: 27%; background: #aa5a73; animation-delay: 220ms; }
-.reward-confetti span:nth-child(4) { inset-inline-start: 67%; background: #77559a; animation-delay: 180ms; }
-.reward-confetti span:nth-child(5) { inset-inline-start: 79%; background: #d19a32; animation-delay: 320ms; }
-.reward-confetti span:nth-child(6) { inset-inline-start: 90%; animation-delay: 80ms; }
-.reward-confetti span:nth-child(n + 4) { --drift: -1.25rem; }
+.reward-confetti-stream > span:nth-child(3n + 2) {
+  --drift: -0.125rem;
+  inset-inline-start: 48%;
+  background: #d19a32;
+}
+
+.reward-confetti-stream > span:nth-child(3n) {
+  inset-inline-start: 62%;
+  background: #77559a;
+}
+
+.reward-confetti-stream > span:nth-child(2) { --confetti-delay: 160ms; }
+.reward-confetti-stream > span:nth-child(3) { --confetti-delay: 320ms; }
+.reward-confetti-stream > span:nth-child(4) { --confetti-delay: 520ms; }
+.reward-confetti-stream > span:nth-child(5) { --confetti-delay: 720ms; }
+.reward-confetti-stream > span:nth-child(6) { --confetti-delay: 920ms; }
+.reward-confetti-stream > span:nth-child(7) { --confetti-delay: 1120ms; }
+.reward-confetti-stream > span:nth-child(8) { --confetti-delay: 1360ms; }
 
 @keyframes reward-confetti-fall {
-  0% { opacity: 0; transform: translateY(-0.5rem) rotate(-30deg); }
-  20% { opacity: 1; }
-  70% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(var(--drift), 1.75rem) rotate(100deg); }
+  0% { opacity: 0; transform: translateY(-0.35rem) rotate(-30deg); }
+  24% { opacity: 0.88; }
+  65% { opacity: 0.76; }
+  100% { opacity: 0; transform: translate(var(--drift), 4.25rem) rotate(80deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reward-confetti span {
+  .reward-confetti-stream > span {
     animation: none;
-    opacity: 1;
     transform: rotate(25deg);
   }
+
+  .reward-confetti-stream > span:nth-child(-n + 3) {
+    opacity: 0.8;
+  }
+
+  .reward-confetti-stream > span:nth-child(2) { inset-block-start: 1.45rem; }
+  .reward-confetti-stream > span:nth-child(3) { inset-block-start: 2.15rem; }
 }
