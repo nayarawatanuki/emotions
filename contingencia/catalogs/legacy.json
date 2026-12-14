@@ -81,160 +81,124 @@
       "image_description": "Hulk com as sobrancelhas franzidas e a boca aberta, como se estivesse gritando."
     },
     {
-      "id": 5,
-      "name": "Mickey ao leme",
-      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "id": 21,
+      "name": "Cinderela no quarto",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-cinderela-sorriso.webp",
       "kid_id": 4,
       "status": "Não realizada",
       "emotion": "Alegria",
-      "response1": "Alegria",
-      "response2": "Medo",
-      "response3": "Raiva",
-      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
-    },
-    {
-      "id": 7,
-      "name": "O capitão do barco",
-      "image": "/activityImage/emotions-disney-frame-raiva.webp",
-      "kid_id": 5,
-      "status": "Não realizada",
-      "emotion": "Raiva",
       "response1": "Medo",
-      "response2": "Raiva",
-      "response3": "Alegria",
-      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
-    },
-    {
-      "id": 8,
-      "name": "Mickey ao leme",
-      "image": "/activityImage/emotions-disney-frame-alegria.webp",
-      "kid_id": 5,
-      "status": "Não realizada",
-      "emotion": "Alegria",
-      "response1": "Raiva",
       "response2": "Alegria",
-      "response3": "Medo",
-      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
-    },
-    {
-      "id": 10,
-      "name": "O capitão do barco",
-      "image": "/activityImage/emotions-disney-frame-raiva.webp",
-      "kid_id": 6,
-      "status": "Não realizada",
-      "emotion": "Raiva",
-      "response1": "Alegria",
-      "response2": "Medo",
       "response3": "Raiva",
-      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
+      "image_description": "Cinderela sorri de leve com as mãos unidas."
     },
     {
-      "id": 11,
-      "name": "Mickey ao leme",
-      "image": "/activityImage/emotions-disney-frame-alegria.webp",
-      "kid_id": 7,
+      "id": 22,
+      "name": "Mulan sob as flores",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-mulan.webp",
+      "kid_id": 4,
       "status": "Não realizada",
       "emotion": "Alegria",
-      "response1": "Alegria",
-      "response2": "Medo",
-      "response3": "Raiva",
-      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
-    },
-    {
-      "id": 12,
-      "name": "O capitão do barco",
-      "image": "/activityImage/emotions-disney-frame-raiva.webp",
-      "kid_id": 7,
-      "status": "Não realizada",
-      "emotion": "Raiva",
-      "response1": "Medo",
+      "response1": "Tristeza",
       "response2": "Raiva",
       "response3": "Alegria",
-      "image_description": "O capitão Pete aperta os olhos, franze o rosto e segura o leme com o corpo tenso."
+      "image_description": "Mulan sorri sob os galhos floridos."
     },
     {
-      "id": 14,
-      "name": "Mickey ao leme",
-      "image": "/activityImage/emotions-disney-frame-alegria.webp",
+      "id": 23,
+      "name": "Ariel descobre seus pés",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
       "kid_id": 8,
       "status": "Não realizada",
-      "emotion": "Alegria",
-      "response1": "Raiva",
-      "response2": "Alegria",
-      "response3": "Medo",
-      "image_description": "Mickey sorri com a boca aberta enquanto segura o leme do barco."
-    },
-    {
-      "id": 15,
-      "name": "Cinderela e o vestido do baile",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-cinderela-transformacao.webp",
-      "kid_id": 4,
-      "status": "Não realizada",
       "emotion": "Surpresa",
-      "response1": "Alegria",
-      "response2": "Surpresa",
+      "response1": "Surpresa",
+      "response2": "Tristeza",
       "response3": "Raiva",
-      "image_description": "Cinderela olha para o vestido com a boca entreaberta enquanto faíscas cercam a saia."
+      "image_description": "Ariel olha para os pés com os olhos arregalados e a boca aberta."
     },
     {
-      "id": 16,
+      "id": 24,
       "name": "Chapeleiro Maluco na mesa de chá",
       "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-chapeleiro.webp",
       "kid_id": 8,
       "status": "Não realizada",
       "emotion": "Alegria",
-      "response1": "Surpresa",
-      "response2": "Raiva",
+      "response1": "Raiva",
+      "response2": "Tristeza",
       "response3": "Alegria",
-      "image_description": "O Chapeleiro sorri de olhos fechados enquanto ergue um bule."
+      "image_description": "O Chapeleiro dá uma risada com os olhos fechados."
     },
     {
-      "id": 17,
-      "name": "Ariel descobre seus pés",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
+      "id": 25,
+      "name": "Branca de Neve acena",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-branca-de-neve.webp",
       "kid_id": 6,
       "status": "Não realizada",
-      "emotion": "Surpresa",
-      "response1": "Medo",
-      "response2": "Surpresa",
-      "response3": "Alegria",
-      "image_description": "Ariel olha para o pé com os olhos arregalados e a boca aberta."
-    },
-    {
-      "id": 18,
-      "name": "Cinderela e o vestido do baile",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-cinderela-transformacao.webp",
-      "kid_id": 5,
-      "status": "Não realizada",
-      "emotion": "Surpresa",
+      "emotion": "Alegria",
       "response1": "Alegria",
-      "response2": "Surpresa",
-      "response3": "Raiva",
-      "image_description": "Cinderela olha para o vestido com a boca entreaberta enquanto faíscas cercam a saia."
+      "response2": "Medo",
+      "response3": "Tristeza",
+      "image_description": "Branca de Neve sorri e levanta as mãos para acenar."
     },
     {
-      "id": 19,
-      "name": "Ariel descobre seus pés",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-ariel.webp",
-      "kid_id": 7,
-      "status": "Não realizada",
-      "emotion": "Surpresa",
-      "response1": "Medo",
-      "response2": "Surpresa",
-      "response3": "Alegria",
-      "image_description": "Ariel olha para o pé com os olhos arregalados e a boca aberta."
-    },
-    {
-      "id": 20,
-      "name": "Chapeleiro Maluco na mesa de chá",
-      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-chapeleiro.webp",
-      "kid_id": 4,
+      "id": 26,
+      "name": "Mickey ao leme",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-alegria.webp",
+      "kid_id": 6,
       "status": "Não realizada",
       "emotion": "Alegria",
-      "response1": "Surpresa",
+      "response1": "Raiva",
+      "response2": "Alegria",
+      "response3": "Tristeza",
+      "image_description": "Mickey segura o leme do barco com um sorriso aberto."
+    },
+    {
+      "id": 27,
+      "name": "Hércules olha para o céu",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-hercules.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Medo",
+      "response2": "Tristeza",
+      "response3": "Alegria",
+      "image_description": "Hércules olha para cima e abre um sorriso."
+    },
+    {
+      "id": 28,
+      "name": "O capitão do barco",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-raiva.webp",
+      "kid_id": 5,
+      "status": "Não realizada",
+      "emotion": "Raiva",
+      "response1": "Tristeza",
       "response2": "Raiva",
       "response3": "Alegria",
-      "image_description": "O Chapeleiro sorri de olhos fechados enquanto ergue um bule."
+      "image_description": "O capitão segura o leme com as sobrancelhas franzidas."
+    },
+    {
+      "id": 29,
+      "name": "Simba abaixa a cabeça",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-simba.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Tristeza",
+      "response1": "Tristeza",
+      "response2": "Raiva",
+      "response3": "Alegria",
+      "image_description": "Simba abaixa as orelhas e tem uma lágrima no rosto."
+    },
+    {
+      "id": 30,
+      "name": "Gênio fora da lâmpada",
+      "image": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-frame-genio.webp",
+      "kid_id": 7,
+      "status": "Não realizada",
+      "emotion": "Alegria",
+      "response1": "Raiva",
+      "response2": "Medo",
+      "response3": "Alegria",
+      "image_description": "O Gênio ri com os olhos fechados e uma mão levantada."
     }
   ],
   "rewards": [
@@ -245,82 +209,64 @@
       "activity_id": 4
     },
     {
-      "id": 5,
-      "photo": "/activityImage/emotions-demo-reward-lia-alegria.webp",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 5
+      "id": 21,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=cinderela",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 21
     },
     {
-      "id": 7,
-      "photo": "/activityImage/emotions-demo-reward-ravi-raiva.webp",
-      "message": "Você reconheceu a raiva!",
-      "activity_id": 7
+      "id": 22,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=mulan",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 22
     },
     {
-      "id": 8,
-      "photo": "/activityImage/emotions-demo-reward-ravi-alegria.webp",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 8
+      "id": 23,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?atividade=ariel",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 23
     },
     {
-      "id": 10,
-      "photo": "/activityImage/emotions-demo-reward-nina-raiva.webp",
-      "message": "Você reconheceu a raiva!",
-      "activity_id": 10
+      "id": 24,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=chapeleiro",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 24
     },
     {
-      "id": 11,
-      "photo": "/activityImage/emotions-demo-reward-theo-alegria.webp",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 11
+      "id": 25,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=branca",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 25
     },
     {
-      "id": 12,
-      "photo": "/activityImage/emotions-demo-reward-theo-raiva.webp",
-      "message": "Você reconheceu a raiva!",
-      "activity_id": 12
+      "id": 26,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=mickey",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 26
     },
     {
-      "id": 14,
-      "photo": "/activityImage/emotions-demo-reward-bia-alegria.webp",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 14
+      "id": 27,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=hercules",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 27
     },
     {
-      "id": 15,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-ana",
-      "message": "Você reconheceu a surpresa!",
-      "activity_id": 15
+      "id": 28,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-raiva.webp?atividade=capitao",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 28
     },
     {
-      "id": 16,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-chapeleiro.webp?perfil=demo-bia",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 16
+      "id": 29,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-tristeza.webp?atividade=simba",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 29
     },
     {
-      "id": 17,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?perfil=demo-clara",
-      "message": "Você reconheceu a surpresa!",
-      "activity_id": 17
-    },
-    {
-      "id": 18,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-cinderela.webp?perfil=demo-joao",
-      "message": "Você reconheceu a surpresa!",
-      "activity_id": 18
-    },
-    {
-      "id": 19,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-ariel.webp?perfil=demo-theo",
-      "message": "Você reconheceu a surpresa!",
-      "activity_id": 19
-    },
-    {
-      "id": 20,
-      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-demo-reward-chapeleiro.webp?perfil=demo-ana",
-      "message": "Você reconheceu a alegria!",
-      "activity_id": 20
+      "id": 30,
+      "photo": "https://nayarawatanuki.github.io/emotions/contingencia/media/emotions-disney-reward-alegria.webp?atividade=genio",
+      "message": "Você reconheceu a emoção!",
+      "activity_id": 30
     }
   ],
   "results": []

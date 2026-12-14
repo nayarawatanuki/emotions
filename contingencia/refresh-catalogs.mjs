@@ -20,7 +20,15 @@ async function readCatalog(version) {
         }
     }
     assert.ok(catalog.profiles.some(profile => profile.user === 'crianca-demo'));
-    assert.ok(catalog.activities.length > 0);
+    const names = new Set(catalog.activities.map(activity => activity.name));
+    const frames = new Set(catalog.activities.map(activity => new URL(activity.image, endpoint).pathname));
+    assert.equal(names.size, catalog.activities.length, `${version}: repeated activity title`);
+    assert.equal(frames.size, catalog.activities.length, `${version}: repeated activity frame`);
+    for (const profile of catalog.profiles) {
+        const activities = catalog.activities.filter(activity => activity.kid_id === profile.id);
+        const limit = profile.user === 'crianca-demo' ? 1 : 2;
+        assert.equal(activities.length, limit, `${version}: unexpected activity count for ${profile.user}`);
+    }
     for (const activity of catalog.activities) {
         const choices = [activity.response1, activity.response2, activity.response3];
         assert.equal(new Set(choices).size, choices.length, `${version}: duplicate choices in ${activity.name}`);
