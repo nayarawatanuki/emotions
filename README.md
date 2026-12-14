@@ -20,7 +20,7 @@
 
 ## :pencil: Descrição do Projeto
 
-O **Emotions** nasceu em 2021 como Trabalho de Conclusão de Curso em Análise e Desenvolvimento de Sistemas no IFSP, câmpus Bragança Paulista. A proposta era dar ao especialista uma ferramenta web responsiva para montar exercícios de reconhecimento de emoções para crianças com transtorno do espectro autista (TEA) e acompanhar sua realização também fora das sessões.
+A dupla apresentou o projeto **Emoções** em 2021 como Trabalho de Conclusão de Curso em Análise e Desenvolvimento de Sistemas no IFSP, câmpus Bragança Paulista. No GitHub, o repositório se chama **Emotions**. A proposta era dar ao especialista uma ferramenta web responsiva para montar exercícios de reconhecimento de emoções para crianças com transtorno do espectro autista (TEA) e acompanhar sua realização também fora das sessões.
 
 Cada atividade é modular. O profissional escolhe qual emoção trabalhar, prepara a imagem e define as alternativas e a recompensa de acordo com os interesses da criança. A personalização permite trabalhar a mesma emoção com contextos visuais diferentes.
 
