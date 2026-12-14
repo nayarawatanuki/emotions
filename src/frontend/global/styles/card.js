@@ -63,6 +63,9 @@ export const BaseTable = styled.table`
 
     &.table th, &.table td {
         vertical-align: middle;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
         padding: 0.75rem;
         border-color: #c4d7db;
     }
@@ -70,8 +73,6 @@ export const BaseTable = styled.table`
     thead th {
         background: #edf7f8;
         color: #153f48;
-        overflow-wrap: normal;
-        word-break: normal;
     }
 
     tbody tr:nth-child(even) {
@@ -82,14 +83,7 @@ export const BaseTable = styled.table`
 
     .legacy-cell-label,
     .legacy-cell-value {
-        overflow-wrap: normal;
-        word-break: normal;
-        hyphens: none;
         text-wrap: pretty;
-    }
-
-    .legacy-cell-value--free-text {
-        overflow-wrap: break-word;
     }
 `;
 
@@ -119,10 +113,17 @@ const stackedRows = css`
 
     td {
         display: grid;
-        grid-template-columns: minmax(0, 7.25rem) minmax(0, 1fr);
+        grid-template-columns: minmax(min-content, 7.25rem) minmax(min-content, 1fr);
         align-items: center;
         gap: 0.6rem;
         padding: 0.5rem 0.25rem;
+    }
+
+    @media (width < 480px) {
+        td {
+            grid-template-columns: minmax(min-content, 1fr);
+            gap: 0.25rem;
+        }
     }
 
     td:first-child {

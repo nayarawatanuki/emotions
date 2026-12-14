@@ -30,7 +30,7 @@ function moveAnswerFocus(event) {
 }
 
 export default function EmotionActivity({ activity, getAnswerProps, imageEvents }) {
-  const Heading = getAnswerProps ? 'h1' : 'h3';
+  const Heading = getAnswerProps ? 'h2' : 'h3';
 
   return (
     <>

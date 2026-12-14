@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const Kid = require('../models/Kid');
 const { startSession } = require('../auth/session');
 const { hashPassword, verifyPassword } = require('../auth/password');
@@ -5,9 +6,24 @@ const { hashPassword, verifyPassword } = require('../auth/password');
 module.exports = {
 
     async list(req, res) {
-        const kids = await Kid.findAll({ attributes: { exclude: ['code'] } });
+        const attributes = { exclude: ['code'] };
+        const { after } = req.query;
 
-        return res.json(kids);
+        if (after === undefined) return res.json(await Kid.findAll({ attributes }));
+        if (typeof after !== 'string' || !/^(0|[1-9]\d{0,9})$/.test(after) || Number(after) > 2_147_483_647) {
+            return res.sendStatus(400);
+        }
+
+        const pageSize = 10;
+        const rows = await Kid.findAll({
+            attributes,
+            where: { id: { [Op.gt]: Number(after) } },
+            order: [['id', 'ASC']],
+            limit: pageSize + 1,
+        });
+        const items = rows.slice(0, pageSize);
+
+        return res.json({ items, nextCursor: rows.length > pageSize ? items.at(-1).id : null });
     },
 
     async listOne(req, res) {

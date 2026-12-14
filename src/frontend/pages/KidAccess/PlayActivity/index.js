@@ -7,7 +7,7 @@ import api from '../../../services/api';
 import ConfirmationDialog from '../../../components/ConfirmationDialog';
 import ActivityReward from '../../../components/ActivityReward';
 import EmotionActivity from '../../../components/EmotionActivity';
-import { Container, Content } from './styles';
+import { Container, Content, ActivityScreen } from './styles';
 import { useKidContext } from '../../../context/kidContext';
 import { useActivityContext } from '../../../context/activityContext';
 
@@ -88,47 +88,48 @@ function PlayActivity() {
 
   return (
     <>
-      <PageHeader>
-        <ActionButton appearance="custom" type="button" className="button button-danger" disabled={busy}
-          onClick={() => history.push('/kid-activities')}>Sair da atividade</ActionButton>
-      </PageHeader>
-      <Container>
-        <Content>
-          {!activity && <h1>Associe a emoção à imagem</h1>}
-          {loadError && <p role="alert">Não foi possível carregar a atividade.</p>}
-          {!activity && !loadError && <p role="status">Carregando atividade…</p>}
-          {activity && (
-            <>
-              <EmotionActivity activity={activity} getAnswerProps={(answer) => ({
-                type: 'button',
-                'aria-disabled': busy,
-                onClick: () => chooseAnswer(answer),
-                draggable: !busy,
-                onDragStart(event) {
-                  draggedAnswer.current = answer;
-                  event.dataTransfer.setData('text/plain', answer);
-                },
-                onDragEnd() { draggedAnswer.current = null; },
-              })} imageEvents={{
-                onDragOver(event) {
-                  if (draggedAnswer.current) event.preventDefault();
-                },
-                onDrop(event) {
-                  event.preventDefault();
-                  const answer = draggedAnswer.current;
-                  draggedAnswer.current = null;
-                  chooseAnswer(answer);
-                },
-              }} />
-              <p role="status">{feedback}</p>
-              {response && response !== activity.emotion && (
-                <ActionButton appearance="custom" type="button" className="button button-save" disabled={busy}
-                  onClick={() => setConfirming(true)}>Concluir</ActionButton>
-              )}
-            </>
-          )}
-        </Content>
-      </Container>
+      <ActivityScreen>
+        <PageHeader title={activity?.name || 'Atividade'}>
+          <ActionButton appearance="custom" type="button" className="button button-danger" disabled={busy}
+            onClick={() => history.push('/kid-activities')}>Sair da atividade</ActionButton>
+        </PageHeader>
+        <Container>
+          <Content>
+            {loadError && <p role="alert">Não foi possível carregar a atividade.</p>}
+            {!activity && !loadError && <p role="status">Carregando atividade…</p>}
+            {activity && (
+              <>
+                <EmotionActivity activity={activity} getAnswerProps={(answer) => ({
+                  type: 'button',
+                  'aria-disabled': busy,
+                  onClick: () => chooseAnswer(answer),
+                  draggable: !busy,
+                  onDragStart(event) {
+                    draggedAnswer.current = answer;
+                    event.dataTransfer.setData('text/plain', answer);
+                  },
+                  onDragEnd() { draggedAnswer.current = null; },
+                })} imageEvents={{
+                  onDragOver(event) {
+                    if (draggedAnswer.current) event.preventDefault();
+                  },
+                  onDrop(event) {
+                    event.preventDefault();
+                    const answer = draggedAnswer.current;
+                    draggedAnswer.current = null;
+                    chooseAnswer(answer);
+                  },
+                }} />
+                <p role="status">{feedback}</p>
+                {response && response !== activity.emotion && (
+                  <ActionButton appearance="custom" type="button" className="button button-save" disabled={busy}
+                    onClick={() => setConfirming(true)}>Concluir</ActionButton>
+                )}
+              </>
+            )}
+          </Content>
+        </Container>
+      </ActivityScreen>
       {confirming && (
         <ConfirmationDialog title="Finalizar atividade?"
           message="Depois de finalizar, você não poderá refazer esta atividade."
