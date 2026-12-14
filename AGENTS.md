@@ -17,3 +17,11 @@ trabalhar no backend da modernização.
   associação nas três bases.
 - Registre a fonte de cada imagem e mantenha o catálogo de demonstração
   equivalente nos três schemas do Supabase e nas cópias de contingência.
+
+## Formulário e apresentação da atividade
+
+- Exija todos os campos do cadastro, incluindo as duas imagens, a descrição
+  da imagem da atividade e a mensagem da recompensa.
+- Exiba o nome cadastrado como título da atividade durante a resposta.
+- Preserve a proporção original da imagem e o fundo neutro do card. Evite
+  molduras coloridas ou preenchimento lateral no próprio arquivo.

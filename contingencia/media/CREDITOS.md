@@ -3,8 +3,8 @@
 As atividades de demonstração usam quadros de produções Disney ou Marvel,
 com um personagem e uma expressão clara por imagem.
 
-- **Cinderela e o vestido do baile.** *Cinderela* (1950), reprodução de um
-  quadro da restauração publicado pela Disney. [D23](https://d23.com/as-brilliant-as-ever-the-restoration-of-cinderella/)
+- **Cinderela e o vestido do baile.** *Cinderela* (1950), quadro da transformação do vestido na galeria oficial.
+  [Disney Movies](https://movies.disney.com/cinderella-1950)
 - **Ariel descobre seus pés.** *A Pequena Sereia* (1989), quadro da galeria
   oficial da personagem. [Disney Princess](https://princess.disney.com/ariel)
 - **Chapeleiro Maluco na mesa de chá.** *Alice no País das Maravilhas* (1951),
