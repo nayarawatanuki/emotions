@@ -50,7 +50,7 @@ seguem abertas.
 
 | Antes | Decisão e motivo |
 | --- | --- |
-| Implantação original no Heroku e banco ClearDB | A hospedagem original deixou de estar disponível. A vitrine no GitHub Pages voltou a abrir a experiência, com catálogo no Supabase e contingência para falhas de consulta. |
+| Implantação original no Heroku e banco ClearDB | A hospedagem original deixou de estar disponível. A vitrine no GitHub Pages voltou a abrir a experiência, com dados fictícios no Supabase e contingência para falhas de consulta. |
 | Uploads ligados à AWS | O backend passou a gerir os arquivos das atividades. A integração e as credenciais antigas saíram do fluxo atual para reduzir dependências de implantação. |
 | Credenciais e acesso da implementação original | A retomada acrescentou sessões, verificação de papéis e exclusão de credenciais das respostas da API. O armazenamento de credenciais da aplicação histórica segue o formato original. Use a demo pública com os perfis fictícios. |
 | Controles e tabelas da apresentação original | A estrutura visual foi preservada. A retomada adicionou controles reutilizáveis, rótulos, foco visível, navegação por teclado e ajustes para telas estreitas. |
@@ -62,7 +62,7 @@ seguem abertas.
 
 💻 **Código-fonte:** [Branch `legacy-tcc`](https://github.com/nayarawatanuki/emotions/tree/legacy-tcc)
 
-A demonstração pública usa perfis fictícios e dispensa senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta o catálogo desta versão no Supabase. Se a consulta falhar, a interface usa uma cópia local do mesmo catálogo. As respostas da visita ficam na sessão do navegador.
+A demonstração pública usa perfis fictícios e dispensa senha. O GitHub Pages entrega as telas, e uma Edge Function de leitura consulta os dados fictícios desta versão no Supabase. Se a consulta falhar, a interface usa uma cópia local dos mesmos dados. As respostas da visita ficam na sessão do navegador.
 
 🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
 
