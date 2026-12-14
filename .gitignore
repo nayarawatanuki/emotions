@@ -31,9 +31,6 @@ Thumbs.db
 *.temp
 *.swp
 
-# Private local uploads
-/src/backend/uploads/
-
 # Modern build artifacts
 /backend/dist/
 /backend/*.tsbuildinfo
