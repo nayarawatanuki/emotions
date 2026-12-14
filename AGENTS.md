@@ -25,3 +25,12 @@ trabalhar no backend da modernização.
 - Exiba o nome cadastrado como título da atividade durante a resposta.
 - Preserve a proporção original da imagem e o fundo neutro do card. Evite
   molduras coloridas ou preenchimento lateral no próprio arquivo.
+
+## Catálogo de demonstração por perfil
+
+- Atribua atividades e quadros diferentes a cada criança fictícia. Mantenha
+  o Hulk no perfil Criança e use até duas atividades por perfil adicional.
+- Adeque os personagens aos perfis fictícios aprovados. Reserve as princesas
+  aos perfis Ana, Bia e Clara.
+- Escolha fotogramas em que a expressão seja reconhecível na imagem parada.
+  Evite quadros de transição que tornem a emoção ambígua.
