@@ -45,15 +45,15 @@ Acompanhe a modernização pelo [roteiro técnico](https://github.com/nayarawata
 
 ## :hammer: Funcionalidades e Demonstração da Aplicação
 
-- `Acesso da criança` — Entra diretamente em **Atividades da Criança** e
-  permite escolher uma atividade e responder.
+- `Acesso da criança` — Permite escolher um perfil de demonstração e
+  entrar em suas atividades sem senha.
 - `Acesso profissional` — Abre a área de consulta com os perfis fictícios, atividades e resultados de exemplo.
 - `Recompensa` — Apresenta a imagem e a mensagem da atividade após a
   resposta correta. No Legacy, também é possível reabrir a recompensa de
   uma atividade concluída quando ela está disponível.
 
 🎀 **Experimente a atividade da apresentação.** Na demo, entre pelo acesso da
-criança, abra **Atividade 1** e escolha **Raiva** na imagem do Hulk. A
+criança, escolha o perfil **Criança (atividade do Hulk)**, abra **Atividade 1** e escolha **Raiva** na imagem do Hulk. A
 recompensa exibe a mensagem **“Olá, eu sou a raiva!”**.
 
 Cada versão consulta o próprio schema no Supabase, com **6 perfis fictícios,
@@ -86,7 +86,9 @@ de demonstração da base no momento da publicação.
 Para experimentar as atividades, escolha uma demo na tabela acima. Para
 rodar o código localmente, use a documentação da branch correspondente. Ao
 publicar mudanças no catálogo, rode `node contingencia/refresh-catalogs.mjs`
-para atualizar as cópias de contingência antes de gerar os builds.
+para atualizar as cópias de contingência. Gere os builds com
+`python3 contingencia/build-demos.py CAMINHO_LEGACY CAMINHO_TCC`, usando
+checkouts das respectivas branches com as dependências instaladas.
 
 ## :keyboard: Tecnologias utilizadas
 

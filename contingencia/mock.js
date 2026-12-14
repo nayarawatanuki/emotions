@@ -9,6 +9,7 @@ const records = new Map();
 let role;
 let catalog = fallback;
 let activeKidId;
+let selectedCatalog;
 
 function mediaUrl(value) {
     if (typeof value !== 'string') return null;
@@ -60,12 +61,22 @@ function getActivity(activity) {
 api.defaults.adapter = async (config) => {
     const { method, url } = config;
     const respond = (data, status = 200) => ({ data, status, statusText: String(status), headers: {}, config });
+    if (method === 'get' && url === '/api/demo/profiles') {
+        selectedCatalog = await loadCatalog();
+        return respond(selectedCatalog.profiles.map(({ id, name, user }) => ({
+            id, name, original: user === 'crianca-demo',
+        })));
+    }
     if (method === 'post' && url === '/api/demo/session') {
         const payload = JSON.parse(config.data);
         if (!['professional', 'child'].includes(payload.role)) fail(400, config);
-        catalog = await loadCatalog();
+        catalog = (payload.role === 'child' && selectedCatalog) || await loadCatalog();
+        selectedCatalog = undefined;
+        const kid = payload.role === 'child' && payload.profileId !== undefined
+            ? catalog.profiles.find(profile => profile.id === payload.profileId)
+            : catalog.profiles.find(profile => profile.user === 'crianca-demo');
+        if (!kid) fail(404, config);
         role = payload.role;
-        const kid = catalog.profiles.find(profile => profile.user === 'crianca-demo');
         activeKidId = kid.id;
         records.clear();
         return respond({ id: kid.id, name: kid.name });
