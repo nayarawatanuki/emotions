@@ -133,6 +133,8 @@ export interface ActivityAnswerInput {
 
 export interface ActivityFeedback {
   kind: 'reward' | 'support'
+  emotion?: string
+  unlockedMedal?: boolean
   attemptsUsed: number
   resultId: string
   message: string
@@ -155,7 +157,7 @@ export async function answerActivity(
   ) throw new ApiError(502)
   return {
     kind: value.kind, attemptsUsed: input.attempt, resultId: input.resultId,
-    message: value.message, imageAlt: value.imageAlt
+    message: value.message, imageAlt: value.imageAlt, ...parseMedalFeedback(value)
   }
 }
 
@@ -181,13 +183,31 @@ export function loadChildActivityHistory(after: string | null, signal: AbortSign
   })
 }
 
+export function loadChildMedals(after: string | null, signal: AbortSignal) {
+  return loadActivityPage('/child/activities/medals', after, signal, (value) => {
+    if (!isRecord(value) || !isUuid(value.id) || !isUuid(value.activityId) || typeof value.emotion !== 'string')
+      throw new ApiError(502)
+    return { id: value.id, activityId: value.activityId, emotion: value.emotion }
+  })
+}
+
+function parseMedalFeedback(value: Record<string, unknown>) {
+  if (value.kind !== 'reward' || value.emotion === undefined) return {}
+  if (typeof value.emotion !== 'string' || typeof value.unlockedMedal !== 'boolean') throw new ApiError(502)
+  return { emotion: value.emotion, unlockedMedal: value.unlockedMedal }
+}
+
+export function childRewardImage(activityId: string, resultId: string) {
+  return `/api/child/activities/${activityId}/results/${resultId}/feedback-image`
+}
+
 export async function loadReward(activityId: string, resultId: string, signal: AbortSignal): Promise<ActivityFeedback> {
   if (!isUuid(activityId) || !isUuid(resultId)) throw new ApiError(400)
   const value = await apiRequest(`/child/activities/${activityId}/results/${resultId}/reward`, { signal })
   if (!isRecord(value) || value.kind !== 'reward' || value.resultId !== resultId ||
     !isCount(value.attemptsUsed) || typeof value.message !== 'string' ||
     !(value.imageAlt === null || typeof value.imageAlt === 'string')) throw new ApiError(502)
-  return { kind: value.kind, resultId, attemptsUsed: value.attemptsUsed, message: value.message, imageAlt: value.imageAlt }
+  return { kind: value.kind, resultId, attemptsUsed: value.attemptsUsed, message: value.message, imageAlt: value.imageAlt, ...parseMedalFeedback(value) }
 }
 
 function professionalActivityPath(childId: string, activityId: string) {

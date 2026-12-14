@@ -1,0 +1,72 @@
+.emotion-medal {
+  --medal-size: min(12rem, 48vw, 36vh);
+  --ribbon-color: var(--emotion-color, var(--color-theme));
+  --ribbon-shadow: color-mix(in srgb, var(--ribbon-color) 74%, #160d18);
+  --ribbon-light: color-mix(in srgb, var(--ribbon-color) 66%, var(--emotion-surface, #bae2e5));
+  display: inline-grid;
+  position: relative;
+  box-sizing: content-box;
+  inline-size: var(--medal-size);
+  padding-block-start: calc(var(--medal-size) * 0.2);
+}
+
+.emotion-medal[data-size="small"] {
+  --medal-size: 4.5rem;
+}
+
+.emotion-medal::before {
+  content: "";
+  position: absolute;
+  inset: 0 22% auto;
+  block-size: 42%;
+  background: linear-gradient(110deg, var(--ribbon-shadow), var(--ribbon-light) 35%, var(--ribbon-color) 63%, var(--ribbon-shadow));
+  clip-path: polygon(0 0, 34% 0, 50% 32%, 66% 0, 100% 0, 74% 100%, 26% 100%);
+}
+
+.emotion-medal-medallion {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: max(2px, calc(var(--medal-size) * 0.045)) solid transparent;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 36%, #fffdf6 28%, #fff4d8 76%) padding-box,
+    linear-gradient(145deg, #85551b 5%, #f4d795 23%, #b57a2b 49%, #8b591e 64%, #e2b565 86%) border-box;
+  box-shadow:
+    inset 0 0 0 1px rgb(116 69 18 / 34%),
+    0 0.14rem 0.34rem rgb(63 41 18 / 19%);
+  color: #774513;
+  font-size: calc(var(--medal-size) * 0.37);
+}
+
+.emotion-medal-medallion::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border: 1px solid rgb(132 84 27 / 32%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.emotion-medal .emotion-medal-medallion img {
+  display: block;
+  inline-size: 82%;
+  block-size: 82%;
+  max-block-size: 100%;
+  margin: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (forced-colors: active) {
+  .emotion-medal-medallion {
+    border-color: CanvasText;
+  }
+
+  .emotion-medal .emotion-medal-medallion img {
+    mix-blend-mode: normal;
+  }
+}

@@ -64,8 +64,8 @@
 }
 
 .child-answer-options button {
-  --answer-color: var(--color-action);
-  --answer-surface: #edf7f8;
+  --answer-color: var(--emotion-color, var(--color-action));
+  --answer-surface: var(--emotion-surface, #edf7f8);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -80,12 +80,6 @@
   cursor: pointer;
 }
 
-.child-answer-options button[data-emotion='joy'] { --answer-color: #704600; --answer-surface: #fff3cd; }
-.child-answer-options button[data-emotion='anger'] { --answer-color: #8b292e; --answer-surface: #ffe9e7; }
-.child-answer-options button[data-emotion='sadness'] { --answer-color: #234d80; --answer-surface: #e8f1ff; }
-.child-answer-options button[data-emotion='fear'] { --answer-color: #5c387c; --answer-surface: #f2eaff; }
-.child-answer-options button[data-emotion='surprise'] { --answer-color: #773d19; --answer-surface: #ffefdf; }
-.child-answer-options button[data-emotion='disgust'] { --answer-color: #3f581e; --answer-surface: #e9f5dd; }
 
 .child-answer-options button:is(:hover, :focus-visible):not(:disabled) {
   box-shadow: inset 0 0 0 1px var(--answer-color);

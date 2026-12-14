@@ -699,7 +699,7 @@ describe('child records isolated by professional on real database with rollback'
     await open(childSession).expect(200, { ...expectedOpen, attemptsUsed: 1 });
     const successful = { ...incorrect, optionId: correct.id, operationId: randomUUID(), attempt: 2 };
     const rewardView = {
-      kind: 'reward', attemptsUsed: 2, message: 'Parabéns!', imageAlt: 'Fundo turquesa', resultId: started.id,
+      kind: 'reward', emotion: 'Alegria', unlockedMedal: true, attemptsUsed: 2, message: 'Parabéns!', imageAlt: 'Fundo turquesa', resultId: started.id,
     };
     await answer(childSession, successful).expect(200, rewardView);
     await answer(childSession, successful).expect(200, rewardView);
@@ -770,6 +770,12 @@ describe('child records isolated by professional on real database with rollback'
     await get(`${activityPath}/results/${started.id}/reward`, otherSession).expect(404);
     await get(`${anotherPath}/results/${anotherResultId}/reward`, childSession).expect(404);
 
+    const medalsPath = available + '/medals';
+    const medals = { items: [{ id: started.id, activityId: id, emotion: 'Alegria' }], nextCursor: null };
+    await get(medalsPath, childSession).expect(200, medals);
+    await get(medalsPath, otherSession).expect(200, empty);
+    await get(medalsPath + '?after=' + started.id, childSession).expect(200, empty);
+
     const professionalHistory = `${path}/${id}/results`;
     const firstHistory = await get(professionalHistory).expect(200);
     expect(firstHistory.body.items).toEqual([expect.objectContaining({
@@ -800,6 +806,12 @@ describe('child records isolated by professional on real database with rollback'
     await get(available, childSession).expect(200, { items: [{ id, name, status: 'ready' }], nextCursor: null });
     await answer(childSession, { ...successful, operationId: randomUUID() }).expect(409);
     await get(`${activityPath}/results/${started.id}/reward`, childSession).expect(200, rewardView);
+
+    await open(childSession).expect(200);
+    await answer(childSession, {
+      resultId: String(repetition.body.id), optionId: correct.id, operationId: randomUUID(), attempt: 1,
+    }).expect(200, { ...rewardView, resultId: repetition.body.id, attemptsUsed: 1, unlockedMedal: false });
+    await get(medalsPath, childSession).expect(200, medals);
 
     const current = await get(`/children/${child.id}`).expect(200);
     await archive(current.body as ChildView).expect(200);

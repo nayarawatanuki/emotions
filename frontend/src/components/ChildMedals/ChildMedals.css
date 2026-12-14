@@ -1,0 +1,19 @@
+.child-medals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.child-medals li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-theme);
+  border-radius: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

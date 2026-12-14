@@ -111,6 +111,12 @@ export class ChildActivitiesController {
     return this.childActivity.history(request.auth, parseUuidCursor(query));
   }
 
+  @Get('medals')
+  medals(@Req() request: AuthenticatedRequest, @Query() query: unknown) {
+    if (!request.auth) throw new UnauthorizedException();
+    return this.childActivity.medals(request.auth, parseUuidCursor(query));
+  }
+
   @Get(':activityId/results/:resultId/reward')
   reward(
     @Req() request: AuthenticatedRequest,
