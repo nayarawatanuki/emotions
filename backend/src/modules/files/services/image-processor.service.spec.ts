@@ -25,6 +25,17 @@ describe('ImageProcessorService using the installed native decoder', () => {
     });
   });
 
+  it('reads the signature within a Buffer view with an offset', async () => {
+    const framed = Buffer.concat([Buffer.alloc(4), png, Buffer.alloc(4)]);
+    const input = framed.subarray(4, framed.byteLength - 4);
+
+    await expect(processor.normalize(input)).resolves.toMatchObject({
+      mediaType: 'image/webp',
+      width: 8,
+      height: 4,
+    });
+  });
+
   it.each(['png', 'jpeg', 'webp'] as const)(
     'decodes %s and returns a small static WebP without enlarging it',
     async (format) => {
