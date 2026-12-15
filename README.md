@@ -82,7 +82,9 @@ personagem por imagem. As fontes das imagens estão nos [créditos](contingencia
 O GitHub Pages hospeda as três demonstrações. TCC e Legacy consultam uma
 Supabase Edge Function de leitura e usam os dados locais se a consulta falhar.
 A demonstração moderna usa uma cópia dos mesmos perfis, atividades e recompensas
-fictícios e guarda o progresso apenas na página aberta.
+fictícios. As três demonstrações guardam respostas e progresso no localStorage
+do navegador, com armazenamento separado por versão. Os cadastros fictícios
+das vitrines ficam disponíveis para consulta.
 
 ## :rocket: Abrir e rodar o projeto
 
