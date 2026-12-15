@@ -13,6 +13,18 @@ describe('ImageProcessorService using the installed native decoder', () => {
     png = await create().png().toBuffer();
   });
 
+  it.each([
+    { input: undefined, kind: 'undefined' },
+    { input: null, kind: 'null' },
+    { input: 'image', kind: 'text' },
+    { input: [137, 80, 78, 71], kind: 'array' },
+    { input: new Uint8Array(8), kind: 'typed array' },
+  ])('rejects $kind instead of an upload Buffer', async ({ input }) => {
+    await expect(processor.normalize(input)).rejects.toMatchObject({
+      code: 'invalid_image',
+    });
+  });
+
   it.each(['png', 'jpeg', 'webp'] as const)(
     'decodes %s and returns a small static WebP without enlarging it',
     async (format) => {

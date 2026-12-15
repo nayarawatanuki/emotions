@@ -46,8 +46,8 @@ function inputFormat(bytes: Buffer): ImageFormat {
 export class ImageProcessorService {
   private active = 0;
 
-  async normalize(bytes: Buffer): Promise<NormalizedImage> {
-    if (!Buffer.isBuffer(bytes) || bytes.length === 0)
+  async normalize(bytes: unknown): Promise<NormalizedImage> {
+    if (!(bytes instanceof Buffer) || bytes.length === 0)
       throw new ImageProcessingError('invalid_image');
     if (bytes.length > imagePolicy.maxInputBytes)
       throw new ImageProcessingError('image_too_large');
