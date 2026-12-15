@@ -42,7 +42,29 @@ type Progress = {
 export const demoProfiles = profiles.map(({ id, name }) => ({ id, name }))
 let childId: string | null = null
 let professional = false
-const progress = new Map<string, Progress>()
+const progressKey = 'emotions:demo:modern:progress:v1'
+let localProgress = new Map<string, Progress>()
+let canPersistProgress = true
+
+function readProgress() {
+  if (!canPersistProgress) return localProgress
+  try {
+    localProgress = new Map(JSON.parse(localStorage.getItem(progressKey) ?? '[]'))
+  } catch {
+    return localProgress
+  }
+  return localProgress
+}
+
+function saveProgress(progress: Map<string, Progress>, activityId: string, result: Progress) {
+  progress.set(activityId, result)
+  if (!canPersistProgress) return
+  try {
+    localStorage.setItem(progressKey, JSON.stringify([...progress]))
+  } catch {
+    canPersistProgress = false
+  }
+}
 
 export function enterDemo(profileId?: string) {
   childId = profileId ?? null
@@ -110,6 +132,8 @@ export async function demoResponse(path: string, options: RequestInit): Promise<
     })
   }
 
+  const progress = readProgress()
+
   if (professional && method === 'GET') {
     if (route === '/children') return page(url.searchParams.has('archived') ? [] : profiles)
     const [, , profileId, resource] = route.split('/')
@@ -167,7 +191,7 @@ export async function demoResponse(path: string, options: RequestInit): Promise<
   let result = progress.get(activityId)
   if (action === 'open' && method === 'POST' && !result?.outcome) {
     result ??= { resultId: crypto.randomUUID(), attemptsUsed: 0, answers: [] }
-    progress.set(activityId, result)
+    saveProgress(progress, activityId, result)
     return Response.json({ ...activityLabel(activity), ...result, imageAlt: activity.imageAlt, options: activity.options })
   }
   if (!result) return unavailable()
@@ -183,14 +207,18 @@ export async function demoResponse(path: string, options: RequestInit): Promise<
   const isCorrect = option.label === activity.emotion
   result.answers.push({ selectedOptionId: option.id, isCorrect })
   result.attemptsUsed = input.attempt
-  if (!isCorrect && input.attempt < 3)
+  if (!isCorrect && input.attempt < 3) {
+    saveProgress(progress, activityId, result)
     return Response.json({ kind: 'retry', attemptsUsed: result.attemptsUsed })
+  }
   result.completedAt = new Date().toISOString()
   if (!isCorrect) {
     result.outcome = 'attempts_exhausted'
+    saveProgress(progress, activityId, result)
     return Response.json({ kind: 'support', ...result, message: 'Cada tentativa é uma descoberta.', imageAlt: null })
   }
   result.unlockedMedal = !completed.some((item) => item.emotion === activity.emotion && item.outcome === 'correct')
   result.outcome = 'correct'
+  saveProgress(progress, activityId, result)
   return Response.json(rewardFeedback(activity, result))
 }
