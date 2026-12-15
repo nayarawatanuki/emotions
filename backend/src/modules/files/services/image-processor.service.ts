@@ -11,35 +11,46 @@ export interface NormalizedImage {
 
 type ImageFormat = 'jpeg' | 'png' | 'webp';
 
+const pngSignature = 0x89504e47;
+const pngSignatureTail = 0x0d0a1a0a;
+const pngAnimationControl = 0x6163544c;
+const pngEnd = 0x49454e44;
+const riffSignature = 0x52494646;
+const webpSignature = 0x57454250;
+
 function inputFormat(bytes: Buffer): ImageFormat {
-  if (
-    bytes.length >= 3 &&
-    bytes[0] === 0xff &&
-    bytes[1] === 0xd8 &&
-    bytes[2] === 0xff
-  )
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const size = view.byteLength;
+
+  if (size >= 3 && view.getUint16(0) === 0xffd8 && view.getUint8(2) === 0xff)
     return 'jpeg';
+
   if (
-    bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    size >= 8 &&
+    view.getUint32(0) === pngSignature &&
+    view.getUint32(4) === pngSignatureTail
   ) {
     let offset = 8;
-    while (offset + 12 <= bytes.length) {
-      const length = bytes.readUInt32BE(offset);
-      if (length > bytes.length - offset - 12)
+    while (offset + 12 <= size) {
+      const length = view.getUint32(offset);
+      if (length > size - offset - 12)
         throw new ImageProcessingError('invalid_image');
-      const chunk = bytes.toString('ascii', offset + 4, offset + 8);
-      if (chunk === 'acTL') throw new ImageProcessingError('unsupported_image');
-      if (chunk === 'IEND') return 'png';
+      const chunk = view.getUint32(offset + 4);
+      if (chunk === pngAnimationControl)
+        throw new ImageProcessingError('unsupported_image');
+      if (chunk === pngEnd) return 'png';
       offset += length + 12;
     }
     throw new ImageProcessingError('invalid_image');
   }
+
   if (
-    bytes.length >= 12 &&
-    bytes.toString('ascii', 0, 4) === 'RIFF' &&
-    bytes.toString('ascii', 8, 12) === 'WEBP'
+    size >= 12 &&
+    view.getUint32(0) === riffSignature &&
+    view.getUint32(8) === webpSignature
   )
     return 'webp';
+
   throw new ImageProcessingError('unsupported_image');
 }
 
@@ -47,9 +58,9 @@ export class ImageProcessorService {
   private active = 0;
 
   async normalize(bytes: unknown): Promise<NormalizedImage> {
-    if (!(bytes instanceof Buffer) || bytes.length === 0)
+    if (!(bytes instanceof Buffer) || bytes.byteLength === 0)
       throw new ImageProcessingError('invalid_image');
-    if (bytes.length > imagePolicy.maxInputBytes)
+    if (bytes.byteLength > imagePolicy.maxInputBytes)
       throw new ImageProcessingError('image_too_large');
     if (this.active >= imagePolicy.maxConcurrent)
       throw new ImageProcessingError('image_capacity');
