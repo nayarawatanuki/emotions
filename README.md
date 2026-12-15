@@ -98,7 +98,7 @@ A IA foi usada durante o desenvolvimento. As respostas corretas e as recompensas
 | Legacy | [Abrir Legacy](https://nayarawatanuki.github.io/emotions/demos/legacy/) | [`legacy`](https://github.com/nayarawatanuki/emotions/tree/legacy) |
 | Modernização | [Abrir demonstração](https://nayarawatanuki.github.io/emotions/demos/modern/) | [`main`](https://github.com/nayarawatanuki/emotions/tree/main) |
 
-As três demonstrações públicas usam os mesmos perfis e atividades fictícios e dispensam senha. TCC e Legacy consultam os dados no Supabase, com uma cópia local de contingência. A demonstração moderna usa uma cópia desses dados e mantém as respostas em memória enquanto a página está aberta.
+As três demonstrações públicas usam os mesmos perfis e atividades fictícios e dispensam senha. TCC e Legacy consultam os dados no Supabase, com uma cópia local de contingência. A demonstração moderna usa uma cópia desses dados. As três vitrines guardam o progresso no navegador, em localStorage, com armazenamento separado por versão.
 
 🎀 **Experimente o exemplo da apresentação.** Entre no acesso da criança, escolha **Criança**, abra **Atividade 1** e selecione **Raiva** na imagem do Hulk. A recompensa apresenta a mensagem **“Olá, eu sou a raiva!”**. Os outros cinco perfis têm duas atividades exclusivas cada.
 
@@ -137,7 +137,7 @@ Abra o endereço exibido pelo Vite. O projeto usa um proxy local para a API. Con
 | Interface | React, TypeScript, React Router, Vite e CSS nativo. Componentes compartilhados incluem tabelas, abas, paginação, botões e o layout das áreas de acesso. |
 | API | NestJS com Express, módulos de domínio e TypeORM. A separação mantém os contratos HTTP, as regras de negócio e a persistência em camadas identificáveis. |
 | Dados | PostgreSQL no Supabase. A API usa paginação por cursor nas listagens modernas e armazenamento privado de imagens, com credenciais fornecidas pelo ambiente. |
-| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. As demos Legacy consultam uma Edge Function de leitura. A demo moderna usa uma cópia dos mesmos dados fictícios e guarda o progresso apenas enquanto a página está aberta. |
+| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. As demos Legacy consultam uma Edge Function de leitura. A demo moderna usa uma cópia dos mesmos dados fictícios. Respostas e medalhinhas permanecem no navegador. |
 
 [Recomendações de acessibilidade WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) · [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
 
