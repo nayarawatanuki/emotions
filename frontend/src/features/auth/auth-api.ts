@@ -68,7 +68,7 @@ export async function confirmLogout(csrfToken: string): Promise<string | undefin
     await logout(csrfToken)
   } catch (failure) {
     if (!(failure instanceof ApiError && [401, 403].includes(failure.status)))
-      return requestError(failure) + ' Sua saída ainda não foi confirmada. Tente novamente.'
+      return requestError(failure) + ' Sua saída ainda não foi confirmada.'
   }
 }
 
