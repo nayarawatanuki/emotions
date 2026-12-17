@@ -4,12 +4,13 @@ import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
 import { prepareDemo } from './demo/mode'
-import { takeActivationToken } from './features/auth/activation-token'
+import { reloadOnActivationLink, takeActivationToken } from './features/auth/activation-token'
 
 const initialActivationToken = takeActivationToken(
   window.location,
   window.history
 )
+reloadOnActivationLink(window)
 
 const container = document.getElementById('root')
 

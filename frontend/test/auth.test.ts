@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { takeActivationToken } from '../src/features/auth/activation-token.ts'
+import { reloadOnActivationLink, takeActivationToken } from '../src/features/auth/activation-token.ts'
 import { passwordError } from '../src/features/auth/password-policy.ts'
 import {
   parseSession,
@@ -76,6 +76,24 @@ test('leaves unrelated page anchors alone', () => {
     ),
     null
   )
+})
+test('reloads only for an invitation opened in a tab already on the activation page', () => {
+  let reloads = 0
+  let changed = () => {}
+  const location = { pathname: '/activate-account', hash: '', reload: () => { reloads++ } }
+  reloadOnActivationLink({
+    location,
+    addEventListener: (_type: string, listener: () => void) => { changed = listener }
+  } as unknown as Window)
+  for (const [pathname, hash, expected] of [
+    ['/activate-account', '#conteudo', 0],
+    ['/', '#token=synthetic', 0],
+    ['/activate-account', '#token=synthetic', 1]
+  ] as const) {
+    Object.assign(location, { pathname, hash })
+    changed()
+    assert.equal(reloads, expected)
+  }
 })
 test('password policy counts Unicode code points and preserves spaces', () => {
   assert.equal(passwordError('🎀'.repeat(15)), null)

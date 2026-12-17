@@ -9,3 +9,10 @@ export function takeActivationToken(
   const token = fragment.slice(7)
   return /^[AEIMQUYcgkosw048]$/.test(token.at(-1) ?? '') ? token : null
 }
+
+export function reloadOnActivationLink(target: Pick<Window, 'addEventListener' | 'location'>) {
+  target.addEventListener('hashchange', () => {
+    const { pathname, hash } = target.location
+    if (pathname === '/activate-account' && hash.startsWith('#token=')) target.location.reload()
+  })
+}
