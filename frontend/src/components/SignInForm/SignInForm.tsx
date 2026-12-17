@@ -8,7 +8,7 @@ import { ApiError, requestError } from '../../services/api'
 export function SignInForm({ child, onAuthenticated, onDiscard }: {
   child: boolean
   onAuthenticated: (session: AdultSession | ChildSession) => void | Promise<string | void>
-  onDiscard?: () => void
+  onDiscard?: () => Promise<string | undefined>
 }) {
   const id = useId()
   const usernameId = id + '-username'
@@ -16,6 +16,7 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
   const feedbackId = id + '-error'
   const pending = useRef(false)
   const [busy, setBusy] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState('')
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -61,6 +62,19 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
     }
   }
 
+  async function discard() {
+    if (!onDiscard || pending.current) return
+    pending.current = true
+    setBusy(true)
+    setLeaving(true)
+    setError('')
+    const problem = await onDiscard()
+    if (problem) setError(problem)
+    pending.current = false
+    setLeaving(false)
+    setBusy(false)
+  }
+
   return (
     <form onSubmit={submit} aria-busy={busy}>
       <div className="form-field">
@@ -93,14 +107,14 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
         {error}
       </p>
       <output className="visually-hidden">
-        {busy ? 'Conferindo seu acesso.' : ''}
+        {leaving ? 'Encerrando sua sessão.' : busy ? 'Conferindo seu acesso.' : ''}
       </output>
       <ActionButton variant="primary" type="submit" disabled={busy}>
-        {busy ? 'Entrando…' : 'Entrar'}
+        {busy && !leaving ? 'Entrando…' : 'Entrar'}
       </ActionButton>
       {onDiscard && (
-        <ActionButton className="sign-in-discard" variant="secondary" onClick={onDiscard} disabled={busy}>
-          Descartar trabalho e sair
+        <ActionButton className="sign-in-discard" variant="secondary" onClick={() => { void discard() }} disabled={busy}>
+          {leaving ? 'Saindo…' : 'Descartar trabalho e sair'}
         </ActionButton>
       )}
     </form>
