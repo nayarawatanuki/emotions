@@ -4,7 +4,7 @@ import { ChildActivities } from '../../components/ChildActivities/ChildActivitie
 import { ChildActivity } from '../../components/ChildActivity/ChildActivity'
 import { useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
-import { leaveSession } from '../../features/auth/auth-api'
+import { confirmLogout } from '../../features/auth/auth-api'
 import { useChildSession } from '../../features/auth/useAdultSession'
 import type { OpenActivity } from '../../features/activities/activities-api'
 
@@ -31,7 +31,7 @@ export function ChildSpace() {
     if (!session || pending.current) return
     changeBusy(true)
     setError('')
-    const problem = await leaveSession(session.csrfToken)
+    const problem = await confirmLogout(session.csrfToken)
     changeBusy(false)
     if (problem) setError(problem)
     else navigate('/child/login', { replace: true })

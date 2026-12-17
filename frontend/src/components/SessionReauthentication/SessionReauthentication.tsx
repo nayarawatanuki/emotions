@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { SignInForm } from '../SignInForm/SignInForm'
-import { leaveSession, logout, type AdultSession, type ChildSession } from '../../features/auth/auth-api'
+import { confirmLogout, logout, type AdultSession, type ChildSession } from '../../features/auth/auth-api'
 import './SessionReauthentication.css'
 
 export function SessionReauthentication({ child, csrfToken, resume, onExit }: {
@@ -21,7 +21,7 @@ export function SessionReauthentication({ child, csrfToken, resume, onExit }: {
   }, [])
 
   async function discard() {
-    const problem = await leaveSession(csrfToken)
+    const problem = await confirmLogout(csrfToken)
     if (problem) return problem
     onExit()
   }

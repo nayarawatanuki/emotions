@@ -8,7 +8,7 @@ import {
   login,
   activateAccount,
   logout,
-  leaveSession,
+  confirmLogout,
   loadSession
 } from '../src/features/auth/auth-api.ts'
 import { ApiError, apiRequest, requestError } from '../src/services/api.ts'
@@ -191,17 +191,17 @@ test('leaving is confirmed only when the server no longer accepts the session', 
   let reply = () => new Response(null, { status: 204 })
   globalThis.fetch = async () => reply()
   try {
-    assert.equal(await leaveSession(session.csrfToken), undefined)
+    assert.equal(await confirmLogout(session.csrfToken), undefined)
     for (const status of [401, 403]) {
       reply = () => new Response(null, { status })
-      assert.equal(await leaveSession(session.csrfToken), undefined)
+      assert.equal(await confirmLogout(session.csrfToken), undefined)
     }
     for (const status of [429, 500]) {
       reply = () => new Response(null, { status })
-      assert.match(await leaveSession(session.csrfToken) ?? '', /ainda não foi confirmada/)
+      assert.match(await confirmLogout(session.csrfToken) ?? '', /ainda não foi confirmada/)
     }
     reply = () => { throw new TypeError('offline') }
-    assert.match(await leaveSession(session.csrfToken) ?? '', /ainda não foi confirmada/)
+    assert.match(await confirmLogout(session.csrfToken) ?? '', /ainda não foi confirmada/)
   } finally {
     globalThis.fetch = original
   }

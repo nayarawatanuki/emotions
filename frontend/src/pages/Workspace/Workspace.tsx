@@ -3,7 +3,7 @@ import { WorkspaceLayout } from '../../components/WorkspaceLayout/WorkspaceLayou
 import { ProfessionalCare } from '../ProfessionalCare/ProfessionalCare'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
-import { leaveSession } from '../../features/auth/auth-api'
+import { confirmLogout } from '../../features/auth/auth-api'
 import { useAdultSession } from '../../features/auth/useAdultSession'
 import { Administration } from '../Administration/Administration'
 
@@ -27,7 +27,7 @@ export function Workspace() {
     if (!session || pending.current || status !== 'ready') return
     changeBusy(true)
     setError('')
-    const problem = await leaveSession(session.csrfToken)
+    const problem = await confirmLogout(session.csrfToken)
     changeBusy(false)
     if (problem) setError(problem)
     else navigate('/login', { replace: true })

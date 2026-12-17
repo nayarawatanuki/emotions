@@ -63,7 +63,7 @@ export async function logout(csrfToken: string): Promise<void> {
   await apiRequest('/auth/logout', { body: {}, csrfToken })
 }
 
-export async function leaveSession(csrfToken: string): Promise<string | undefined> {
+export async function confirmLogout(csrfToken: string): Promise<string | undefined> {
   try {
     await logout(csrfToken)
   } catch (failure) {
