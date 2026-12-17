@@ -13,12 +13,13 @@ import './ChildActivity.css'
 
 const directionByKey = new Map([['ArrowLeft', -1], ['ArrowUp', -1], ['ArrowRight', 1], ['ArrowDown', 1]])
 
-export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnauthorized, onBack }: {
+export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnauthorized, onSessionRefresh, onBack }: {
   activity: OpenActivity
   csrfToken: string
   busy: boolean
   onBusyChange: (busy: boolean) => void
   onUnauthorized: () => void
+  onSessionRefresh: () => void
   onBack: () => void
 }) {
   const title = useId()
@@ -58,6 +59,7 @@ export function ChildActivity({ activity, csrfToken, busy, onBusyChange, onUnaut
     try {
       const result = await answerActivity(activity.id, input, csrfToken, controller.signal)
       if (controller.signal.aborted) return
+      onSessionRefresh()
       setAttemptsUsed(result.attemptsUsed)
       setPending(null)
       if (result.kind !== 'retry') setFeedback(result)

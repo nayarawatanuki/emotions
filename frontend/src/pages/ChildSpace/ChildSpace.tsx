@@ -11,11 +11,16 @@ import type { OpenActivity } from '../../features/activities/activities-api'
 
 export function ChildSpace() {
   const pending = useRef(false)
-  const { session, status, refresh, end, lock, resume } = useChildSession(pending)
+  const { session, status, refresh, refreshInBackground, end, lock, resume } = useChildSession(pending)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [activity, setActivity] = useState<OpenActivity | null>(null)
   const [returnCount, setReturnCount] = useState(0)
+
+  function startActivity(opened: OpenActivity) {
+    setActivity(opened)
+    refreshInBackground()
+  }
 
   function returnToActivities() {
     setReturnCount((count) => count + 1)
@@ -57,14 +62,15 @@ export function ChildSpace() {
         onLeave: returnToActivities,
         content: (
           <ChildActivity activity={activity} csrfToken={session.csrfToken} busy={busy}
-            onBusyChange={changeBusy} onUnauthorized={lock} onBack={returnToActivities} />
+            onBusyChange={changeBusy} onUnauthorized={lock} onSessionRefresh={refreshInBackground}
+            onBack={returnToActivities} />
         )
       } : undefined}
       reauthentication={<SessionReauthentication child resume={resume} onExit={end} />}>
       {session && (
         <ChildActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'}
           visible={status === 'ready' && activity === null} onUnauthorized={lock}
-          onOpen={setActivity} returnCount={returnCount} />
+          onOpen={startActivity} returnCount={returnCount} />
       )}
     </WorkspaceLayout>
   )
