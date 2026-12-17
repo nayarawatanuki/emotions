@@ -79,23 +79,7 @@ module.exports = {
     },
 
     async delete(req, res) {
-        const {
-            id
-        } = req.params;
-        try {
-            const administrator = Administrator.findByPk(id);
-            if (!administrator) {
-                res.json({
-                    error: true
-                });
-            } else {
-                (await administrator).destroy;
-            }
-        } catch {
-
-            res.json({
-                error: true
-            });
-        }
+        const deleted = await Administrator.destroy({ where: { id: req.params.id } });
+        return res.sendStatus(deleted ? 204 : 404);
     }
 }
