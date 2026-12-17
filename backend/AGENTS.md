@@ -22,5 +22,6 @@ Seguir integralmente `../.codex/agents.md` e as instruções da desenvolvedora.
 
 ## Estado atual
 
-A base oferece somente liveness em `/health`; esse endpoint não verifica o banco.
-Autenticação, autorização e persistência ainda não estão implementadas.
+Autenticação, autorização, persistência e imagens privadas estão implementadas.
+Elas são carregadas conforme a configuração do ambiente. Sem ela, a API oferece
+somente liveness em `/health`; esse endpoint não verifica o banco.
