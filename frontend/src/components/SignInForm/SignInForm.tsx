@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { PasswordField } from '../PasswordField/PasswordField'
 import { login, type AdultSession, type ChildSession } from '../../features/auth/auth-api'
@@ -15,14 +15,22 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
   const passwordId = id + '-password'
   const feedbackId = id + '-error'
   const pending = useRef(false)
+  const focusWhenReady = useRef<HTMLElement | null>(null)
   const [busy, setBusy] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (busy) return
+    focusWhenReady.current?.focus()
+    focusWhenReady.current = null
+  }, [busy])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
     const form = event.currentTarget
+    const input = form.elements.namedItem(passwordId) as HTMLInputElement
     const fields = new FormData(form)
     const username = String(fields.get('username') ?? '')
       .trim()
@@ -45,8 +53,10 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
       const problem = await onAuthenticated(await login(username, password, child))
       if (problem) {
         setError(problem)
+        focusWhenReady.current = input
       }
     } catch (failure) {
+      focusWhenReady.current = input
       setError(
         failure instanceof ApiError && [400, 401, 403].includes(failure.status)
           ? child
@@ -55,8 +65,7 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
           : requestError(failure)
       )
     } finally {
-      const input = form.elements.namedItem(passwordId)
-      if (input instanceof HTMLInputElement) input.value = ''
+      input.value = ''
       pending.current = false
       setBusy(false)
     }
@@ -74,7 +83,7 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
     setBusy(false)
     if (problem) {
       setError(problem)
-      requestAnimationFrame(() => button.focus())
+      focusWhenReady.current = button
     }
   }
 
