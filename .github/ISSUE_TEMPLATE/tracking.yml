@@ -1,0 +1,20 @@
+name: Tracking issue
+description: An initiative made of increments (sub-issues), tracked in My Golden Code Garden 🌷.
+title: "<Initiative name> 🎀"
+assignees: [nayarawatanuki]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What the initiative achieves and why.
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: 🌷 Checklist
+      description: One item per deliverable. Check an item only after it is validated, and cite its commits.
+      placeholder: "- [ ] Deliverable — <commit>"
+    validations:
+      required: true
