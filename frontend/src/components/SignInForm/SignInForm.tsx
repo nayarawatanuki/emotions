@@ -62,17 +62,20 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
     }
   }
 
-  async function discard() {
+  async function discard(button: HTMLButtonElement) {
     if (!onDiscard || pending.current) return
     pending.current = true
     setBusy(true)
     setLeaving(true)
     setError('')
     const problem = await onDiscard()
-    if (problem) setError(problem)
     pending.current = false
     setLeaving(false)
     setBusy(false)
+    if (problem) {
+      setError(problem)
+      requestAnimationFrame(() => button.focus())
+    }
   }
 
   return (
@@ -113,7 +116,8 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
         {busy && !leaving ? 'Entrando…' : 'Entrar'}
       </ActionButton>
       {onDiscard && (
-        <ActionButton className="sign-in-discard" variant="secondary" onClick={() => { void discard() }} disabled={busy}>
+        <ActionButton className="sign-in-discard" variant="secondary" disabled={busy}
+          onClick={(event) => { void discard(event.currentTarget) }}>
           {leaving ? 'Saindo…' : 'Descartar trabalho e sair'}
         </ActionButton>
       )}
