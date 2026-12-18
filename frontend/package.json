@@ -23,7 +23,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.7"
   },
   "engines": {
     "node": "24.x"
