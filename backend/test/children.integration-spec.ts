@@ -1053,6 +1053,23 @@ describe('child records isolated by professional on real database with rollback'
       'First saved revision',
     );
   });
+  it('keeps the revision valid when the child account changes only its access state', async () => {
+    const child = await create();
+    const { accountId } = await runner.manager
+      .getRepository(ChildEntity)
+      .findOneByOrFail({ id: child.id });
+    await runner.manager.getRepository(AccountEntity).update(accountId, {
+      lastSignedInAt: new Date(),
+      updatedAt: new Date(Date.now() + 60000),
+    });
+    expect((await get('/children/' + child.id)).body.revision).toBe(
+      child.revision,
+    );
+    await patch(child.id, {
+      ...editBody(child),
+      notes: 'Saved after the child signed in',
+    }).expect(200);
+  });
   it('does not allow update by another professional, administrator or visitor', async () => {
     const child = await create();
     const body = editBody(child);

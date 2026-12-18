@@ -1,0 +1,29 @@
+name: Increment
+description: A deliverable piece of a tracking issue, closed by one pull request.
+title: "<Increment name> 🎀"
+assignees: [nayarawatanuki]
+body:
+  - type: markdown
+    attributes:
+      value: After creating it, add this issue as a sub-issue of its tracking issue.
+  - type: textarea
+    id: delivered
+    attributes:
+      label: 🌷 Delivered
+      description: What this increment delivers. Cite the commits once they exist.
+      placeholder: "- Implement … — <commit>"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: ☁️ Scope
+      description: What is out of scope or left for later increments.
+    validations:
+      required: true
+  - type: textarea
+    id: delivery
+    attributes:
+      label: 🔗 Delivery
+      description: Pull request, branch and integration commit.
+      placeholder: "PR #… · branch: type/description · integration commit: …"
