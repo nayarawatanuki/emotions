@@ -50,21 +50,19 @@ module.exports = {
     },
 
     async update(req, res) {
-        const { id } = req.params;
-        const { type } = req.body;
-
-        try {
-            const activity = await Activity.update(
-                { type },
-                {where: {
-                    id: id
-                }}
-            );
-            return res.json(activity);
-        }catch(error){
-
-                res.json({error: true});
+        const { response, tries, time } = req.body;
+        if (typeof response !== 'string' || !Number.isInteger(tries) ||
+            tries < 1 || !Number.isInteger(time) || time < 0) {
+            return res.status(400).json({ error: 'Invalid activity result' });
         }
+        const result = await Result.findByPk(req.params.id, { include: 'activities' });
+        if (!result) return res.status(404).json({ error: 'Activity result not found' });
+        const { response1, response2, response3 } = result.activities;
+        if (![response1, response2, response3].includes(response)) {
+            return res.status(400).json({ error: 'Invalid activity response' });
+        }
+        await result.update({ response, tries, time });
+        return res.json({ id: result.id, activity_id: result.activity_id, response, tries, time });
     },
 
     async delete(req, res) {

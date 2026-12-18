@@ -39,36 +39,17 @@ module.exports = {
     },
     
     async update(req, res) {
-        const { id } = req.params;
-        const { type } = req.body;
-
-        try {
-            const activity = await Activity.update(
-                { type },
-                {where: {
-                    id: id
-                }}
-            );
-            return res.json(activity);
-        }catch(error){
-
-                res.json({error: true});
+        const { message } = req.body;
+        if (typeof message !== 'string' || !message.trim()) {
+            return res.status(400).json({ error: 'Invalid reward message' });
         }
+        const reward = await Reward.findByPk(req.params.id);
+        if (!reward) return res.status(404).json({ error: 'Reward not found' });
+        return res.json(await reward.update({ message }));
     },
 
     async delete(req, res) {
-        const { id } = req.params;
-
-        try {
-            const result = await Result.destroy({ 
-                where: {
-                    id: id
-                } 
-            });
-            return res.json(result);
-        }catch(error){
-
-                res.json({error: true});
-        }
+        const deleted = await Reward.destroy({ where: { id: req.params.id } });
+        return res.sendStatus(deleted ? 204 : 404);
     }
 }
