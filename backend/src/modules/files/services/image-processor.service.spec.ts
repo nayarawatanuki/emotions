@@ -134,6 +134,14 @@ describe('ImageProcessorService using the installed native decoder', () => {
     },
   );
 
+  it('accepts a 12-megapixel phone photo and reduces it to the output side', async () => {
+    const input = await create(4032, 3024).jpeg().toBuffer();
+    await expect(processor.normalize(input)).resolves.toMatchObject({
+      width: 2048,
+      height: 1536,
+    });
+  });
+
   it('rejects oversized compressed input before decoding', async () => {
     await expect(
       processor.normalize(Buffer.alloc(imagePolicy.maxInputBytes + 1)),
@@ -141,7 +149,7 @@ describe('ImageProcessorService using the installed native decoder', () => {
   });
 
   it.each([
-    [4000, 3001],
+    [4096, 3907],
     [8193, 1],
   ])('rejects excessive decoded dimensions %s by %s', async (width, height) => {
     const input = await create(width, height).png().toBuffer();
