@@ -3,10 +3,9 @@ import { WorkspaceLayout } from '../../components/WorkspaceLayout/WorkspaceLayou
 import { ProfessionalCare } from '../ProfessionalCare/ProfessionalCare'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
-import { logout } from '../../features/auth/auth-api'
+import { confirmLogout } from '../../features/auth/auth-api'
 import { useAdultSession } from '../../features/auth/useAdultSession'
 import { Administration } from '../Administration/Administration'
-import { ApiError, requestError } from '../../services/api'
 
 export function Workspace() {
   const pending = useRef(false)
@@ -28,20 +27,10 @@ export function Workspace() {
     if (!session || pending.current || status !== 'ready') return
     changeBusy(true)
     setError('')
-    try {
-      await logout(session.csrfToken)
-      navigate('/login', { replace: true })
-    } catch (failure) {
-      if (failure instanceof ApiError && [401, 403].includes(failure.status))
-        end()
-      else
-        setError(
-          requestError(failure) +
-            ' Sua saída ainda não foi confirmada. Tente novamente.'
-        )
-    } finally {
-      changeBusy(false)
-    }
+    const problem = await confirmLogout(session.csrfToken)
+    changeBusy(false)
+    if (problem) setError(problem)
+    else navigate('/login', { replace: true })
   }
   if (status === 'anonymous')
     return <Navigate to="/login" replace state={{ reason: 'session-ended' }} />
@@ -56,7 +45,9 @@ export function Workspace() {
           : 'Um espaço para acolher e acompanhar cada percurso.',
         busy, error, onSignOut: leave
       } : undefined}
-      reauthentication={<SessionReauthentication child={false} resume={resume} onExit={end} />}>
+      reauthentication={session && (
+        <SessionReauthentication child={false} csrfToken={session.csrfToken} resume={resume} onExit={end} />
+      )}>
       {session && (administrator ? (
         <Administration visible={status === 'ready'} session={session} disabled={busy}
           onBusyChange={changeBusy} onUnauthorized={lock} onSessionRefresh={refreshInBackground} />
