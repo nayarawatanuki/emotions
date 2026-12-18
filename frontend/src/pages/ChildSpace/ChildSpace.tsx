@@ -3,10 +3,9 @@ import { WorkspaceLayout } from '../../components/WorkspaceLayout/WorkspaceLayou
 import { ChildActivities } from '../../components/ChildActivities/ChildActivities'
 import { ChildActivity } from '../../components/ChildActivity/ChildActivity'
 import { useRef, useState } from 'react'
-import { Navigate } from 'react-router'
-import { logout } from '../../features/auth/auth-api'
+import { Navigate, useNavigate } from 'react-router'
+import { confirmLogout } from '../../features/auth/auth-api'
 import { useChildSession } from '../../features/auth/useAdultSession'
-import { requestError } from '../../services/api'
 import type { OpenActivity } from '../../features/activities/activities-api'
 
 export function ChildSpace() {
@@ -16,6 +15,7 @@ export function ChildSpace() {
   const [error, setError] = useState('')
   const [activity, setActivity] = useState<OpenActivity | null>(null)
   const [returnCount, setReturnCount] = useState(0)
+  const navigate = useNavigate()
 
   function startActivity(opened: OpenActivity) {
     setActivity(opened)
@@ -36,14 +36,10 @@ export function ChildSpace() {
     if (!session || pending.current) return
     changeBusy(true)
     setError('')
-    try {
-      await logout(session.csrfToken)
-      end()
-    } catch (failure) {
-      setError(requestError(failure))
-    } finally {
-      changeBusy(false)
-    }
+    const problem = await confirmLogout(session.csrfToken)
+    changeBusy(false)
+    if (problem) setError(problem)
+    else navigate('/child/login', { replace: true })
   }
 
   if (status === 'anonymous') {
@@ -66,7 +62,9 @@ export function ChildSpace() {
             onBack={returnToActivities} />
         )
       } : undefined}
-      reauthentication={<SessionReauthentication child resume={resume} onExit={end} />}>
+      reauthentication={session && (
+        <SessionReauthentication child csrfToken={session.csrfToken} resume={resume} onExit={end} />
+      )}>
       {session && (
         <ChildActivities csrfToken={session.csrfToken} disabled={busy || status === 'checking'}
           visible={status === 'ready' && activity === null} onUnauthorized={lock}

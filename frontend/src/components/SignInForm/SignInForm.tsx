@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { ActionButton } from '../ActionButton/ActionButton'
 import { PasswordField } from '../PasswordField/PasswordField'
 import { login, type AdultSession, type ChildSession } from '../../features/auth/auth-api'
@@ -8,20 +8,29 @@ import { ApiError, requestError } from '../../services/api'
 export function SignInForm({ child, onAuthenticated, onDiscard }: {
   child: boolean
   onAuthenticated: (session: AdultSession | ChildSession) => void | Promise<string | void>
-  onDiscard?: () => void
+  onDiscard?: () => Promise<string | undefined>
 }) {
   const id = useId()
   const usernameId = id + '-username'
   const passwordId = id + '-password'
   const feedbackId = id + '-error'
   const pending = useRef(false)
+  const focusWhenReady = useRef<HTMLElement | null>(null)
   const [busy, setBusy] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (busy) return
+    focusWhenReady.current?.focus()
+    focusWhenReady.current = null
+  }, [busy])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
     const form = event.currentTarget
+    const input = form.elements.namedItem(passwordId) as HTMLInputElement
     const fields = new FormData(form)
     const username = String(fields.get('username') ?? '')
       .trim()
@@ -44,8 +53,10 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
       const problem = await onAuthenticated(await login(username, password, child))
       if (problem) {
         setError(problem)
+        focusWhenReady.current = input
       }
     } catch (failure) {
+      focusWhenReady.current = input
       setError(
         failure instanceof ApiError && [400, 401, 403].includes(failure.status)
           ? child
@@ -54,10 +65,25 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
           : requestError(failure)
       )
     } finally {
-      const input = form.elements.namedItem(passwordId)
-      if (input instanceof HTMLInputElement) input.value = ''
+      input.value = ''
       pending.current = false
       setBusy(false)
+    }
+  }
+
+  async function discard(button: HTMLButtonElement) {
+    if (!onDiscard || pending.current) return
+    pending.current = true
+    setBusy(true)
+    setLeaving(true)
+    setError('')
+    const problem = await onDiscard()
+    pending.current = false
+    setLeaving(false)
+    setBusy(false)
+    if (problem) {
+      setError(problem)
+      focusWhenReady.current = button
     }
   }
 
@@ -93,14 +119,15 @@ export function SignInForm({ child, onAuthenticated, onDiscard }: {
         {error}
       </p>
       <output className="visually-hidden">
-        {busy ? 'Conferindo seu acesso.' : ''}
+        {leaving ? 'Encerrando sua sessão.' : busy ? 'Conferindo seu acesso.' : ''}
       </output>
       <ActionButton variant="primary" type="submit" disabled={busy}>
-        {busy ? 'Entrando…' : 'Entrar'}
+        {busy && !leaving ? 'Entrando…' : 'Entrar'}
       </ActionButton>
       {onDiscard && (
-        <ActionButton className="sign-in-discard" variant="secondary" onClick={onDiscard} disabled={busy}>
-          Descartar trabalho e sair
+        <ActionButton className="sign-in-discard" variant="secondary" disabled={busy}
+          onClick={(event) => { void discard(event.currentTarget) }}>
+          {leaving ? 'Saindo…' : 'Descartar trabalho e sair'}
         </ActionButton>
       )}
     </form>
