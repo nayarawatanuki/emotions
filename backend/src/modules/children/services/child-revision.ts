@@ -3,7 +3,6 @@ import type { ChildView } from '../dto/child-view.js';
 export function childRevision(
   view: Omit<ChildView, 'revision'>,
   childUpdatedAt: string,
-  accountUpdatedAt: string,
   photoFileId: string | null,
 ): string {
   return createHash('sha256')
@@ -20,7 +19,6 @@ export function childRevision(
         view.reportedLevel,
         view.notes,
         childUpdatedAt,
-        accountUpdatedAt,
         photoFileId,
       ]),
     )

@@ -38,7 +38,6 @@ type DetailRow = SummaryRow &
   Pick<ChildView, 'guardianName' | 'reportedLevel' | 'notes'> & {
     photoFileId: string | null;
     childUpdatedAt: string;
-    accountUpdatedAt: string;
   };
 function summary(row: SummaryRow): ChildSummary {
   return {
@@ -109,23 +108,16 @@ export class ChildrenService {
     id: string,
     manager?: EntityManager,
   ): Promise<ChildView> {
-    const timestamp = (column: 'child.updatedAt' | 'account.updatedAt') =>
+    const childUpdatedAt =
       this.source.options.type === 'postgres'
-        ? `TO_CHAR(${column} AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US')`
-        : `DATE_FORMAT(${column}, '%Y-%m-%d %H:%i:%s.%f')`;
+        ? `TO_CHAR(child.updatedAt AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US')`
+        : `DATE_FORMAT(child.updatedAt, '%Y-%m-%d %H:%i:%s.%f')`;
     const row = await this.ownedQuery(context, manager)
       .addSelect('child.guardianName', 'guardianName')
       .addSelect('child.reportedGrade', 'reportedLevel')
       .addSelect('child.notes', 'notes')
       .addSelect('child.photoFileId', 'photoFileId')
-      .addSelect(
-        timestamp('child.updatedAt'),
-        'childUpdatedAt',
-      )
-      .addSelect(
-        timestamp('account.updatedAt'),
-        'accountUpdatedAt',
-      )
+      .addSelect(childUpdatedAt, 'childUpdatedAt')
       .andWhere('child.id = :id', { id })
       .limit(1)
       .getRawOne<DetailRow>();
@@ -141,7 +133,6 @@ export class ChildrenService {
       revision: childRevision(
         view,
         row.childUpdatedAt,
-        row.accountUpdatedAt,
         row.photoFileId,
       ),
     };
