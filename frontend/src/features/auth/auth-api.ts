@@ -1,4 +1,4 @@
-import { apiRequest, ApiError } from '../../services/api.ts'
+import { apiRequest, ApiError, requestError } from '../../services/api.ts'
 
 type AdultRole = 'administrator' | 'professional'
 type SessionRole = AdultRole | 'child'
@@ -61,6 +61,15 @@ export async function loadSession(signal: AbortSignal): Promise<AdultSession> {
 
 export async function logout(csrfToken: string): Promise<void> {
   await apiRequest('/auth/logout', { body: {}, csrfToken })
+}
+
+export async function confirmLogout(csrfToken: string): Promise<string | undefined> {
+  try {
+    await logout(csrfToken)
+  } catch (failure) {
+    if (!(failure instanceof ApiError && [401, 403].includes(failure.status)))
+      return requestError(failure) + ' Sua saída ainda não foi confirmada.'
+  }
 }
 
 export async function activateAccount(

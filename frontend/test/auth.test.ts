@@ -1,13 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { takeActivationToken } from '../src/features/auth/activation-token.ts'
+import { reloadOnActivationLink, takeActivationToken } from '../src/features/auth/activation-token.ts'
 import { passwordError } from '../src/features/auth/password-policy.ts'
 import {
   parseSession,
   login,
   activateAccount,
   logout,
+  confirmLogout,
   loadSession
 } from '../src/features/auth/auth-api.ts'
 import { ApiError, apiRequest, requestError } from '../src/services/api.ts'
@@ -76,6 +77,24 @@ test('leaves unrelated page anchors alone', () => {
     ),
     null
   )
+})
+test('reloads only for an invitation opened in a tab already on the activation page', () => {
+  let reloads = 0
+  let changed = () => {}
+  const location = { pathname: '/activate-account', hash: '', reload: () => { reloads++ } }
+  reloadOnActivationLink({
+    location,
+    addEventListener: (_type: string, listener: () => void) => { changed = listener }
+  } as unknown as Window)
+  for (const [pathname, hash, expected] of [
+    ['/activate-account', '#conteudo', 0],
+    ['/', '#token=synthetic', 0],
+    ['/activate-account', '#token=synthetic', 1]
+  ] as const) {
+    Object.assign(location, { pathname, hash })
+    changed()
+    assert.equal(reloads, expected)
+  }
 })
 test('password policy counts Unicode code points and preserves spaces', () => {
   assert.equal(passwordError('🎀'.repeat(15)), null)
@@ -181,6 +200,26 @@ test('rejects HTML fallback returned instead of API JSON', async () => {
     })
   try {
     await assert.rejects(apiRequest('/auth/session'), ApiError)
+  } finally {
+    globalThis.fetch = original
+  }
+})
+test('leaving is confirmed only when the server no longer accepts the session', async () => {
+  const original = globalThis.fetch
+  let reply = () => new Response(null, { status: 204 })
+  globalThis.fetch = async () => reply()
+  try {
+    assert.equal(await confirmLogout(session.csrfToken), undefined)
+    for (const status of [401, 403]) {
+      reply = () => new Response(null, { status })
+      assert.equal(await confirmLogout(session.csrfToken), undefined)
+    }
+    for (const status of [429, 500]) {
+      reply = () => new Response(null, { status })
+      assert.match(await confirmLogout(session.csrfToken) ?? '', /ainda não foi confirmada/)
+    }
+    reply = () => { throw new TypeError('offline') }
+    assert.match(await confirmLogout(session.csrfToken) ?? '', /ainda não foi confirmada/)
   } finally {
     globalThis.fetch = original
   }
