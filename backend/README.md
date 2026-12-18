@@ -160,9 +160,10 @@ avaliada conforme as próximas funcionalidades forem implementadas.
 - Encerramento de aplicação habilitado nos sinais de parada pelo Nest.
 - Não há CORS liberado, arquivos estáticos ou telemetria externa configurados.
 
-Esta base não contém autenticação, autorização, controle de tentativas,
-persistência, validação de DTOs ou processamento de uploads. Não deve ser
-apresentada como pronta para atender dados de crianças. HTTPS e configuração
+A autenticação, a persistência e as rotas da aplicação só são carregadas com
+`DB_ENABLED=true` e `AUTH_ENABLED=true`. Sem essa configuração, a API oferece
+apenas `GET /health`. A modernização ainda não deve ser apresentada como pronta
+para atender dados reais de crianças. HTTPS e configuração
 de proxy serão definidos para o ambiente de implantação; não se deve presumir
 que estes cabeçalhos substituam esses controles.
 
