@@ -137,7 +137,7 @@ Abra o endereço exibido pelo Vite. O projeto usa um proxy local para a API. Con
 | Interface | React, TypeScript, React Router, Vite e CSS nativo. Componentes compartilhados incluem tabelas, abas, paginação, botões e o layout das áreas de acesso. |
 | API | NestJS com Express, módulos de domínio e TypeORM. A separação mantém os contratos HTTP, as regras de negócio e a persistência em camadas identificáveis. |
 | Dados | PostgreSQL no Supabase. A API usa paginação por cursor nas listagens modernas e armazenamento privado de imagens, com credenciais fornecidas pelo ambiente. |
-| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. As demos Legacy consultam uma Edge Function de leitura. A demo moderna usa uma cópia dos mesmos dados fictícios. Respostas e medalhinhas permanecem no navegador. |
+| Entrega | GitHub Actions, Dependabot e vitrine no GitHub Pages. As demos Legacy consultam uma Edge Function de leitura, que um workflow agendado também chama três vezes por dia para o plano Free do Supabase não pausar o projeto. A demo moderna usa uma cópia dos mesmos dados fictícios. Respostas e medalhinhas permanecem no navegador. |
 
 [Recomendações de acessibilidade WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ABNT NBR 17225](https://abnt.org.br/lancamento-da-abnt-nbr-17225/) · [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
 

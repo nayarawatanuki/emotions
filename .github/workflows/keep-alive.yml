@@ -1,0 +1,30 @@
+name: Keep database active
+
+# The Supabase Free plan pauses projects after a week with little activity.
+# The Legacy demos read their catalog through an Edge Function that queries the
+# database on every request. Reading both catalogs keeps the project active and
+# fails when the data cannot be loaded.
+on:
+  schedule:
+    - cron: "17 3,11,19 * * *" # 00:17, 08:17 and 16:17 in Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Read the demo catalogs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the Legacy and Legacy TCC catalogs
+        shell: bash
+        env:
+          CATALOG_URL: https://btpfmbtlrabizqtstnkf.supabase.co/functions/v1/emotions-demo-catalog
+        run: |
+          for version in legacy tcc; do
+            curl --fail --silent --show-error --max-time 60 \
+              --retry 3 --retry-delay 20 --retry-all-errors "$CATALOG_URL/$version" \
+              | jq -e '.profiles | length > 0' > /dev/null \
+              || { echo "::error::The $version catalog could not be read. Check whether the Supabase project is paused."; exit 1; }
+          done
